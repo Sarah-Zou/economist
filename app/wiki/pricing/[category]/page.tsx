@@ -30,6 +30,13 @@ interface CategorySection {
   body: string
 }
 
+const CATEGORY_HERO_IMAGES: Partial<Record<string, string>> = {
+  foundations: '/images/wiki-pricing-foundations-hero.webp',
+  'value-and-customers': '/images/wiki-pricing-value-customers-hero.webp',
+  'packaging-and-bundling': '/images/wiki-pricing-packaging-bundling-hero.webp',
+  'models-and-metering': '/images/wiki-pricing-models-metering-hero.webp',
+}
+
 export async function generateStaticParams() {
   return getAllCategorySlugs()
     .filter(
@@ -231,6 +238,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         <WikiHubHero
           kicker="Pricing wiki · Category"
           title={category.title}
+          heroImage={CATEGORY_HERO_IMAGES[category.slug]}
           description={<p>{category.summary}</p>}
           stats={[
             { label: 'Published concepts', value: concepts.length },
@@ -313,30 +321,6 @@ export default function CategoryPage({ params }: CategoryPageProps) {
             </div>
           </WikiHubIndexSection>
         )}
-
-        <section className="bg-ink text-white">
-          <div className="section-shell grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-20">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
-                From reference to recommendation
-              </p>
-              <h2 className="mt-4 max-w-[42rem] font-serif-playfair !text-white">
-                Apply the framework to a live commercial decision.
-              </h2>
-              <p className="mt-4 max-w-[42rem] text-[15px] leading-[1.8] text-white/70">
-                Bring the decision, the evidence you have, and the constraint you cannot ignore.
-              </p>
-            </div>
-            <div className="lg:text-right">
-              <Link
-                href="/book"
-                className="inline-flex items-center border-b border-white/50 pb-1 text-[15px] font-medium text-white"
-              >
-                Book a 15-minute introduction
-              </Link>
-            </div>
-          </div>
-        </section>
 
         <div className="section-shell pb-20 pt-4 sm:pb-24">
           <WikiLicenseFooter />

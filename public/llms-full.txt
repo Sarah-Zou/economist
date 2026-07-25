@@ -48,6 +48,14 @@ Research-backed essays on SaaS pricing, monetization, benchmarks, and commercial
 URL: https://sarahzou.com/fundraising/how-startup-funding-works
 Startup funding converts a milestone-sized cash gap into a financing choice with specific repayment, dilution, control, and legal consequences.
 
+### Data Moats: How Proprietary Data Becomes Defensible
+URL: https://sarahzou.com/wiki/pricing/ai-economics/data-moats
+A data moat exists when a company has durable, lawful access to hard-to-replicate data and a repeatable system that turns it into measurably better customer outcomes, which in turn helps the company obtain more or better data.
+
+### Managed Services: Scope, Unit Economics, and Scaling
+URL: https://sarahzou.com/wiki/pricing/business-models/managed-services
+A managed service is an ongoing contractual commitment to operate a defined customer function or outcome, using repeatable processes, people, software, and service levels for a recurring or usage-linked fee.
+
 ### Competition-Based Pricing
 URL: https://sarahzou.com/wiki/pricing/foundations/competition-based-pricing
 Competition-Based Pricing sets price based on rivals to maintain share; encourages management passivity and risks destructive price wars.
@@ -247,5 +255,5 @@ URL: https://sarahzou.com/newsletter/why-fractional-economist
 Why SaaS startups are hiring fractional chief economists and how they drive growth, pricing, and investor narrative.
 
 ---
-Generated: 2026-07-23
-Total wiki concepts: 45
+Generated: 2026-07-25
+Total wiki concepts: 47

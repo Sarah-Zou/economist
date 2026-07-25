@@ -188,15 +188,34 @@ export default function GrowthEconomicsBuild() {
       <div className="consulting-editorial bg-page text-text">
         <main>
           {/* Hero */}
-          <section className="bg-hero-tint">
-            <div className="section-shell pb-20 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-24">
-              <div className="section-header max-w-[44rem]">
+          <section
+            className="relative isolate min-h-[760px] overflow-hidden border-b border-border-soft bg-surface lg:min-h-[820px]"
+            aria-labelledby="growth-economics-hero-title"
+          >
+            <Image
+              src="/images/growth-economics-build-hero.webp"
+              alt="A growth economics worktable with a forecast model, retention table, supplier invoices, calculator, and notebook"
+              fill
+              sizes="100vw"
+              className="object-cover object-[68%_center] lg:object-center"
+              priority
+            />
+            <div
+              className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,243,237,0.99)_0%,rgba(246,243,237,0.96)_42%,rgba(246,243,237,0.78)_62%,rgba(246,243,237,0.18)_88%,rgba(246,243,237,0)_100%)]"
+              aria-hidden
+            />
+            <div
+              className="absolute inset-0 bg-[linear-gradient(0deg,rgba(246,243,237,0.96)_0%,rgba(246,243,237,0.25)_48%,rgba(246,243,237,0)_100%)] lg:hidden"
+              aria-hidden
+            />
+            <div className="section-shell relative z-10 flex min-h-[760px] items-center pb-16 pt-32 sm:pb-20 sm:pt-36 lg:min-h-[820px] lg:pb-24 lg:pt-40">
+              <div className="max-w-[48rem]">
                 <span className="kicker-accent">Growth Economics Build</span>
-                <h1 className="mt-5 font-serif-playfair text-ink">
+                <h1 id="growth-economics-hero-title" className="mt-5 font-serif-playfair text-ink">
                   Build the economics foundation your pricing decisions and fundraising diligence
                   need
                 </h1>
-                <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-[1.8] text-text-muted sm:text-[19px]">
+                <p className="mt-6 max-w-2xl text-[17px] leading-[1.8] text-text-muted sm:text-[19px]">
                   For founders of AI-infrastructure, API, and data-platform companies (Seed–Series
                   B) that need a working unit economics model, cost-floor analysis, and forecasting
                   logic — built to support pricing decisions and fundraising diligence.
@@ -205,7 +224,7 @@ export default function GrowthEconomicsBuild() {
                   The usual path: a free one-page diagnostic note, then the Commercial Architecture
                   Diagnostic to set direction, then this Build to construct the economics foundation.
                 </p>
-                <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+                <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
                   <Link
                     href={PRIMARY_CTA_HREF}
                     className={`${primaryButtonLg} w-full max-w-[360px] sm:w-auto`}
@@ -217,7 +236,7 @@ export default function GrowthEconomicsBuild() {
                     See pricing and scope
                   </Link>
                 </div>
-                <dl className="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-x-10 gap-y-6 border-t border-border-soft pt-8 text-left sm:grid-cols-3">
+                <dl className="mt-14 grid max-w-3xl grid-cols-1 gap-x-10 gap-y-6 border-t border-border-soft pt-8 text-left sm:grid-cols-3">
                   <div>
                     <dt className="kicker-muted">Best for</dt>
                     <dd className="mt-2 text-[15px] leading-[1.55] text-ink">
@@ -393,16 +412,13 @@ export default function GrowthEconomicsBuild() {
                   <figure className="mt-8 max-w-[480px]">
                     <div className="relative aspect-[3/2] overflow-hidden bg-page">
                       <Image
-                        src="/images/service-growth-review-v3.webp"
-                        alt="An East Asian woman and a client reviewing forecast scenarios"
+                        src="/images/service-metrics-client-discussion-v8.webp"
+                        alt="An East Asian woman and a founder reviewing growth metrics in a boutique consulting office"
                         fill
                         sizes="(min-width: 768px) 420px, 100vw"
                         className="object-cover"
                       />
                     </div>
-                    <figcaption className="mt-3 border-t border-border-subtle pt-3 text-[11px] uppercase tracking-[0.16em] text-text-subtle">
-                      Forecast assumptions reviewed in context
-                    </figcaption>
                   </figure>
                 </div>
                 <div>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { getConceptBySlug } from '@/lib/mdx'
 import {
@@ -81,8 +82,25 @@ export default function WikiAreaHub({ config }: WikiAreaHubProps) {
         </nav>
       </div>
 
-      <section className="border-y border-border-soft bg-surface">
-        <div className="section-shell grid gap-14 py-20 sm:py-24 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-24 lg:py-32">
+      <section className="relative isolate min-h-[560px] overflow-hidden border-y border-border-soft bg-surface">
+        <Image
+          src={`/images/wiki-${config.slug}-hero.webp`}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[76%_center] lg:object-center"
+          priority
+        />
+        <div
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,243,237,0.99)_0%,rgba(246,243,237,0.95)_48%,rgba(246,243,237,0.8)_72%,rgba(246,243,237,0.48)_100%)]"
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0 bg-[linear-gradient(0deg,rgba(246,243,237,0.97)_0%,rgba(246,243,237,0.42)_52%,rgba(246,243,237,0.14)_100%)] lg:hidden"
+          aria-hidden
+        />
+
+        <div className="section-shell relative z-10 grid min-h-[560px] gap-14 py-20 sm:py-24 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-24 lg:py-32">
           <div>
             <p className="kicker-accent">{config.areaLabel}</p>
             <h1 className="mt-6 max-w-[14ch] font-serif-playfair">{config.title}</h1>

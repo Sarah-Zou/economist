@@ -127,6 +127,7 @@ export default function FundraisingHubPage() {
         <WikiHubHero
           kicker="Fundraising reference library"
           title="Startup Fundraising Wiki"
+          heroImage="/images/wiki-fundraising-hero.webp"
           description={<p>{description}</p>}
           stats={[
             { label: 'Published guides', value: concepts.length },

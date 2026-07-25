@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -16,6 +17,7 @@ interface WikiHubHeroProps {
   title: ReactNode
   description: ReactNode
   stats: WikiHubStat[]
+  heroImage?: string
   titleClassName?: string
 }
 
@@ -44,11 +46,29 @@ export function WikiHubHero({
   title,
   description,
   stats,
+  heroImage = '/images/wiki-hub-hero.webp',
   titleClassName = 'max-w-[14ch]',
 }: WikiHubHeroProps) {
   return (
-    <section className="border-y border-border-soft bg-surface">
-      <div className="section-shell grid gap-14 py-20 sm:py-24 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-24 lg:py-32">
+    <section className="relative isolate min-h-[500px] overflow-hidden border-y border-border-soft bg-surface">
+      <Image
+        src={heroImage}
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-[76%_center] lg:object-center"
+        priority
+      />
+      <div
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,243,237,0.99)_0%,rgba(246,243,237,0.95)_48%,rgba(246,243,237,0.78)_72%,rgba(246,243,237,0.42)_100%)]"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-[linear-gradient(0deg,rgba(246,243,237,0.96)_0%,rgba(246,243,237,0.35)_48%,rgba(246,243,237,0.12)_100%)] lg:hidden"
+        aria-hidden
+      />
+
+      <div className="section-shell relative z-10 grid min-h-[500px] gap-14 py-20 sm:py-24 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-24 lg:py-32">
         <div>
           <p className="kicker-accent">{kicker}</p>
           <h1 className={`mt-6 font-serif-playfair ${titleClassName}`}>{title}</h1>

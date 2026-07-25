@@ -211,7 +211,7 @@ export default function PricingDiagnosticRevenueBoost() {
           >
             <Image
               src="/images/pricing-monetization-build-hero.webp"
-              alt="A calibrated three-channel measurement system representing a structured pricing architecture"
+              alt="A pricing worktable with Starter, Growth, and Enterprise package proposals, a spreadsheet, and a calculator"
               fill
               sizes="100vw"
               className="object-cover object-[68%_center] lg:object-center"
@@ -429,16 +429,13 @@ export default function PricingDiagnosticRevenueBoost() {
                   <figure className="mt-8 max-w-[480px]">
                     <div className="relative aspect-[3/2] overflow-hidden bg-page">
                       <Image
-                        src="/images/pricing-monetization-build-trigger.webp"
-                        alt="An improvised calibration path beside a clean modular three-channel system ready for scale"
+                        src="/images/service-pricing-client-discussion-v8.webp"
+                        alt="An East Asian woman and a founder discussing pricing architecture in a boutique consulting office"
                         fill
                         sizes="(min-width: 768px) 420px, 100vw"
                         className="object-cover"
                       />
                     </div>
-                    <figcaption className="mt-3 border-t border-border-subtle pt-3 text-[11px] uppercase tracking-[0.16em] text-text-subtle">
-                      Rebuilding the structure before the original model becomes the constraint
-                    </figcaption>
                   </figure>
                 </div>
                 <div>

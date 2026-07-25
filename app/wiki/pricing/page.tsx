@@ -122,6 +122,7 @@ export default function WikiPricingPage() {
         <WikiHubHero
           kicker="Pricing reference library"
           title={<>Pricing &amp; Monetization Wiki</>}
+          heroImage="/images/wiki-pricing-hero.webp"
           titleClassName="max-w-[13ch]"
           description={
             <p>

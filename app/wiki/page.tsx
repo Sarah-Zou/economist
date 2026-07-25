@@ -58,8 +58,8 @@ export default function WikiHubPage() {
         aria-labelledby="wiki-hero-title"
       >
         <Image
-          src="/images/wiki-hero.png"
-          alt="An organized library of structural knowledge and frameworks"
+          src="/images/wiki-library-hero.webp"
+          alt="A business research desk with reference books, highlighted articles, index cards, and five subject dividers"
           fill
           sizes="100vw"
           className="object-cover object-[70%_center] lg:object-center"

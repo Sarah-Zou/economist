@@ -1818,28 +1818,6 @@ export default async function WikiConceptArticlePage({
                           </section>
                         )}
 
-                        {/* CTA Section */}
-                        <div className="mx-auto mb-8 mt-16 max-w-4xl">
-                          <div className="wiki-concept-cta not-prose border-y border-white/10 bg-ink p-8 text-left md:p-12">
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">
-                              From reference to recommendation
-                            </p>
-                            <h2 className="mt-4 max-w-[34rem] font-serif-playfair !text-white">
-                              If you want help applying this to your business…
-                            </h2>
-                            <p className="mt-4 max-w-[38rem] text-[15px] leading-[1.8] text-white/65">
-                              Bring the commercial decision, the evidence you have, and the
-                              constraint you cannot ignore.
-                            </p>
-                            <Link
-                              href="/book"
-                              className="mt-7 inline-flex items-center border-b border-white/50 pb-1 text-[15px] font-medium text-white no-underline"
-                            >
-                              Book a 15-minute introduction
-                            </Link>
-                          </div>
-                        </div>
-
                         {/* License Footer */}
                         <WikiLicenseFooter />
                       </>
