@@ -6,7 +6,11 @@ import {
   getPublishedConceptIdsForCategory,
   getWikiRemediationMap,
 } from '@/lib/mdx'
-import { FUNDRAISING_WIKI_AREA, GO_TO_MARKET_WIKI_AREA, getWikiConceptPagePath } from '@/lib/wiki-areas'
+import {
+  EDITORIAL_WIKI_AREAS,
+  FUNDRAISING_WIKI_AREA,
+  getWikiConceptPagePath,
+} from '@/lib/wiki-areas'
 
 export const SITE_BASE_URL = 'https://sarahzou.com'
 
@@ -63,6 +67,7 @@ export function getAllSitemapEntries(): MetadataRoute.Sitemap {
     { path: '/wiki/pricing', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/wiki/business-models', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/wiki/go-to-market', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/wiki/economics-for-founders', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/wiki/unit-economics', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/fundraising', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
@@ -170,25 +175,29 @@ export function getAllSitemapEntries(): MetadataRoute.Sitemap {
     }
   }
 
-  const goToMarketCategory = getAllCategories({ includeNonPublished: true }).find(
-    (category) => category.slug === GO_TO_MARKET_WIKI_AREA.categorySlug
-  )
-  if (goToMarketCategory) {
-    for (const concept of goToMarketCategory.concepts) {
+  for (const wikiArea of EDITORIAL_WIKI_AREAS) {
+    const category = getAllCategories({ includeNonPublished: true }).find(
+      (candidate) => candidate.slug === wikiArea.categorySlug
+    )
+    if (!category) {
+      continue
+    }
+
+    for (const concept of category.concepts) {
       if (!concept.id) {
         continue
       }
 
       const conceptPath = getWikiConceptPagePath(
-        GO_TO_MARKET_WIKI_AREA,
-        GO_TO_MARKET_WIKI_AREA.categorySlug,
+        wikiArea,
+        wikiArea.categorySlug,
         concept.id
       )
       if (redirectSources.has(conceptPath)) {
         continue
       }
 
-      const conceptData = getConceptBySlug(GO_TO_MARKET_WIKI_AREA.categorySlug, concept.id, {
+      const conceptData = getConceptBySlug(wikiArea.categorySlug, concept.id, {
         includeNonPublished: true,
       })
       if (!conceptData || conceptData.status !== 'published') {
@@ -197,7 +206,7 @@ export function getAllSitemapEntries(): MetadataRoute.Sitemap {
 
       addEntry(entriesByUrl, {
         url: normalizeSitemapUrl(conceptPath),
-        lastModified: conceptData.lastUpdated || goToMarketCategory.updated || currentDate,
+        lastModified: conceptData.lastUpdated || category.updated || currentDate,
         changeFrequency: 'monthly',
         priority: 0.7,
       })

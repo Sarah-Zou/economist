@@ -13,11 +13,14 @@ const STANDALONE_WIKI_AREAS = [
   {
     basePath: '/wiki/business-models',
     categorySlug: 'business-models',
-    includeConcepts: false,
   },
   {
     basePath: '/wiki/go-to-market',
     categorySlug: 'go-to-market',
+  },
+  {
+    basePath: '/wiki/economics-for-founders',
+    categorySlug: 'economics-for-founders',
   },
   {
     basePath: '/wiki/unit-economics',

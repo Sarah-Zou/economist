@@ -41,6 +41,30 @@ export const WIKI_EXACT_301 = new Map([
     "/fundraising/term-sheets"
   ],
   [
+    "/wiki/pricing/business-models/api-as-a-product",
+    "/wiki/business-models/api-as-a-product"
+  ],
+  [
+    "/wiki/pricing/business-models/everything-as-a-service",
+    "/wiki/business-models/everything-as-a-service"
+  ],
+  [
+    "/wiki/pricing/business-models/hardware-as-a-service",
+    "/wiki/business-models/hardware-as-a-service"
+  ],
+  [
+    "/wiki/pricing/business-models/managed-services",
+    "/wiki/business-models/managed-services"
+  ],
+  [
+    "/wiki/pricing/business-models/marketplace-model",
+    "/wiki/business-models/marketplace-model"
+  ],
+  [
+    "/wiki/pricing/economics-for-founders/two-sided-markets",
+    "/wiki/economics-for-founders/two-sided-markets"
+  ],
+  [
     "/wiki/pricing/fundraising",
     "/fundraising"
   ],
@@ -75,6 +99,10 @@ export const WIKI_EXACT_301 = new Map([
   [
     "/wiki/pricing/fundraising/term-sheets",
     "/fundraising/term-sheets"
+  ],
+  [
+    "/wiki/pricing/go-to-market/product-market-fit",
+    "/wiki/go-to-market/product-market-fit"
   ],
   [
     "/wiki/pricing/go-to-market/tam-sam-som",

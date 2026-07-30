@@ -43,13 +43,13 @@ export default function WikiAreaHub({ config }: WikiAreaHubProps) {
     title: config.title,
     description: jsonLdDescription,
     url: canonicalUrl,
-    dateModified: '2026-07-14',
+    dateModified: config.lastUpdated,
   })
   const collectionPageJsonLd = generateCollectionPageJsonLd({
     title: config.title,
     description: jsonLdDescription,
     url: canonicalUrl,
-    dateModified: '2026-07-14',
+    dateModified: config.lastUpdated,
   })
 
   return (
@@ -84,7 +84,7 @@ export default function WikiAreaHub({ config }: WikiAreaHubProps) {
 
       <section className="relative isolate min-h-[560px] overflow-hidden border-y border-border-soft bg-surface">
         <Image
-          src={`/images/wiki-${config.slug}-hero.webp`}
+          src={config.heroImage ?? `/images/wiki-${config.slug}-hero.webp`}
           alt=""
           fill
           sizes="100vw"

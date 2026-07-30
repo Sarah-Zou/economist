@@ -2,7 +2,7 @@
 title: 'Go-to-Market'
 slug: 'go-to-market'
 summary: 'How startups define a market, position an offer, choose distribution, build a sales motion, and retain customers.'
-updated: '2026-07-14'
+updated: '2026-07-30'
 level: '101–301'
 tags:
   ['go-to-market', 'positioning', 'distribution', 'sales', 'product-led growth', 'customer success']

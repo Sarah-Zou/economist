@@ -10,6 +10,13 @@ interface GoToMarketConceptPageProps {
   params: { concept: string }
 }
 
+function getPublishedConcept(conceptSlug: string) {
+  const concept = getConceptBySlug(GO_TO_MARKET_WIKI_AREA.categorySlug, conceptSlug, {
+    includeNonPublished: true,
+  })
+  return concept?.status === 'published' ? concept : null
+}
+
 export async function generateStaticParams() {
   const category = getCategoryBySlug(GO_TO_MARKET_WIKI_AREA.categorySlug, {
     includeNonPublished: true,
@@ -17,11 +24,7 @@ export async function generateStaticParams() {
 
   return (category?.concepts ?? [])
     .filter((concept) => concept.id)
-    .filter((concept) =>
-      getConceptBySlug(GO_TO_MARKET_WIKI_AREA.categorySlug, concept.id!, {
-        includeNonPublished: true,
-      })
-    )
+    .filter((concept) => getPublishedConcept(concept.id!))
     .map((concept) => ({ concept: concept.id! }))
 }
 
@@ -36,11 +39,7 @@ export async function generateMetadata({
 }
 
 export default function GoToMarketConceptPage({ params }: GoToMarketConceptPageProps) {
-  if (
-    !getConceptBySlug(GO_TO_MARKET_WIKI_AREA.categorySlug, params.concept, {
-      includeNonPublished: true,
-    })
-  ) {
+  if (!getPublishedConcept(params.concept)) {
     notFound()
   }
 

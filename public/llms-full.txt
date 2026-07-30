@@ -52,9 +52,29 @@ Startup funding converts a milestone-sized cash gap into a financing choice with
 URL: https://sarahzou.com/wiki/pricing/ai-economics/data-moats
 A data moat exists when a company has durable, lawful access to hard-to-replicate data and a repeatable system that turns it into measurably better customer outcomes, which in turn helps the company obtain more or better data.
 
+### API-as-a-Product: Design, Pricing, and Unit Economics
+URL: https://sarahzou.com/wiki/pricing/business-models/api-as-a-product
+An API-as-a-Product is a commercial capability customers embed in their own software, sold with a stable contract, reliable operations, a usable developer experience, measurable consumption, and a viable margin.
+
+### Everything-as-a-Service (XaaS): Pricing, Metrics, and Unit Economics
+URL: https://sarahzou.com/wiki/pricing/business-models/everything-as-a-service
+Everything-as-a-Service is an operating and commercial model that gives customers continuing access to a capability, asset, workflow, capacity, or outcome while the provider stays responsible for delivering it over time.
+
+### Hardware-as-a-Service: Servitization, Pricing, and Unit Economics
+URL: https://sarahzou.com/wiki/pricing/business-models/hardware-as-a-service
+Hardware-as-a-Service gives customers continuing access to a device and its supporting software and service for a recurring or usage-linked fee, while the provider keeps lifecycle responsibility and usually finances part of the deployment.
+
 ### Managed Services: Scope, Unit Economics, and Scaling
 URL: https://sarahzou.com/wiki/pricing/business-models/managed-services
 A managed service is an ongoing contractual commitment to operate a defined customer function or outcome, using repeatable processes, people, software, and service levels for a recurring or usage-linked fee.
+
+### Marketplace Business Model: Liquidity, Take Rate, and Unit Economics
+URL: https://sarahzou.com/wiki/pricing/business-models/marketplace-model
+A marketplace is a multi-sided business that lets independent participants find, evaluate, and transact with one another while the operator supplies the rules, trust, and transaction infrastructure.
+
+### Two-Sided Markets: Network Effects, Liquidity, and Pricing
+URL: https://sarahzou.com/wiki/pricing/economics-for-founders/two-sided-markets
+A two-sided market connects interdependent participant groups whose participation changes the value available to the other side, making liquidity, price allocation, and governance joint operating decisions.
 
 ### Competition-Based Pricing
 URL: https://sarahzou.com/wiki/pricing/foundations/competition-based-pricing
@@ -131,6 +151,10 @@ A startup valuation is a purpose-specific estimate or negotiated price; founders
 ### Startup Term Sheets: Economics, Control, and Negotiation
 URL: https://sarahzou.com/wiki/pricing/fundraising/term-sheets
 A venture term sheet summarizes the proposed financing's economics, governance, and process; the headline valuation matters only in combination with dilution, preference, control, and closing conditions.
+
+### Product-Market Fit: Retention, Demand, and Proof
+URL: https://sarahzou.com/wiki/pricing/go-to-market/product-market-fit
+Product-market fit is the condition in which a defined customer segment repeatedly chooses, uses, pays for, and retains a product because it solves an important problem better than the available alternatives.
 
 ### TAM, SAM, and SOM: How to Size a Startup Market
 URL: https://sarahzou.com/wiki/pricing/go-to-market/tam-sam-som
@@ -255,5 +279,5 @@ URL: https://sarahzou.com/newsletter/why-fractional-economist
 Why SaaS startups are hiring fractional chief economists and how they drive growth, pricing, and investor narrative.
 
 ---
-Generated: 2026-07-25
-Total wiki concepts: 47
+Generated: 2026-07-30
+Total wiki concepts: 53

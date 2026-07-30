@@ -14,7 +14,7 @@ export interface WikiHubGroup {
 }
 
 export interface WikiHubConfig {
-  slug: 'business-models' | 'go-to-market' | 'unit-economics'
+  slug: 'business-models' | 'go-to-market' | 'economics-for-founders' | 'unit-economics'
   categorySlug: string
   basePath: string
   title: string
@@ -23,6 +23,8 @@ export interface WikiHubConfig {
   description: string
   intro: string
   guidingQuestion: string
+  lastUpdated: string
+  heroImage?: string
   calendarTopicCount: number
   liveTopicSlugs: string[]
   startHere: string[]
@@ -43,8 +45,15 @@ export const BUSINESS_MODELS_HUB: WikiHubConfig = {
     'Use this hub to compare operating models, understand where margin and defensibility come from, and choose an architecture that fits the product, customer, and cost structure.',
   guidingQuestion:
     'How should this company deliver value—and where should revenue and margin accrue?',
+  lastUpdated: '2026-07-30',
   calendarTopicCount: 14,
-  liveTopicSlugs: [],
+  liveTopicSlugs: [
+    'managed-services',
+    'api-as-a-product',
+    'hardware-as-a-service',
+    'everything-as-a-service',
+    'marketplace-model',
+  ],
   startHere: ['managed-services', 'api-as-a-product', 'hardware-as-a-service', 'marketplace-model'],
   topics: [
     {
@@ -189,8 +198,9 @@ export const GO_TO_MARKET_HUB: WikiHubConfig = {
     'Use this hub to connect market selection, positioning, channels, sales mechanics, and customer success into one coherent growth system.',
   guidingQuestion:
     'Which customers should we reach, with what promise, through which repeatable motion?',
+  lastUpdated: '2026-07-30',
   calendarTopicCount: 11,
-  liveTopicSlugs: [],
+  liveTopicSlugs: ['tam-sam-som', 'product-market-fit'],
   startHere: ['tam-sam-som', 'product-market-fit', 'positioning', 'distribution-channels'],
   topics: [
     {
@@ -288,6 +298,43 @@ export const GO_TO_MARKET_HUB: WikiHubConfig = {
   ],
 }
 
+export const ECONOMICS_FOR_FOUNDERS_HUB: WikiHubConfig = {
+  slug: 'economics-for-founders',
+  categorySlug: 'economics-for-founders',
+  basePath: '/wiki/economics-for-founders',
+  title: 'Economics for Founders Wiki',
+  shortTitle: 'Economics for Founders',
+  areaLabel: 'Applied economics library',
+  description:
+    'Economic frameworks for market design, incentives, network effects, competition, and the operating choices founders make.',
+  intro:
+    'Use this hub to understand how participants respond to one another, where feedback loops emerge, and which rules make a market more useful and durable.',
+  guidingQuestion:
+    'How will customers, suppliers, and competitors respond when we change the rules or the price?',
+  lastUpdated: '2026-07-30',
+  heroImage: '/images/editorial-analysis.webp',
+  calendarTopicCount: 1,
+  liveTopicSlugs: ['two-sided-markets'],
+  startHere: ['two-sided-markets'],
+  topics: [
+    {
+      title: 'Two-Sided Markets',
+      slug: 'two-sided-markets',
+      summary:
+        'Design for cross-side network effects, liquidity, price allocation, and marketplace governance.',
+      phase: 'P1',
+    },
+  ],
+  groups: [
+    {
+      title: 'Design the market',
+      description:
+        'Identify the participant groups, the interaction that creates value, and the rules that sustain liquidity.',
+      topicSlugs: ['two-sided-markets'],
+    },
+  ],
+}
+
 export const UNIT_ECONOMICS_HUB: WikiHubConfig = {
   slug: 'unit-economics',
   categorySlug: 'unit-economics',
@@ -301,6 +348,7 @@ export const UNIT_ECONOMICS_HUB: WikiHubConfig = {
     'Use this hub to connect customer-level economics to company-level growth, then test whether scale improves or weakens the business.',
   guidingQuestion:
     'Does each unit of growth create durable gross profit—and can the company fund the path?',
+  lastUpdated: '2026-07-14',
   calendarTopicCount: 15,
   liveTopicSlugs: [],
   startHere: [
@@ -432,7 +480,12 @@ export const UNIT_ECONOMICS_HUB: WikiHubConfig = {
   ],
 }
 
-export const WIKI_HUB_CONFIGS = [BUSINESS_MODELS_HUB, GO_TO_MARKET_HUB, UNIT_ECONOMICS_HUB]
+export const WIKI_HUB_CONFIGS = [
+  BUSINESS_MODELS_HUB,
+  GO_TO_MARKET_HUB,
+  ECONOMICS_FOR_FOUNDERS_HUB,
+  UNIT_ECONOMICS_HUB,
+]
 
 export function getWikiHubConfig(slug: string): WikiHubConfig | undefined {
   return WIKI_HUB_CONFIGS.find((hub) => hub.slug === slug)

@@ -264,7 +264,7 @@ At day 90, classify the model honestly: (1) **productizing managed service** —
 - [Cost-Plus Pricing](/wiki/pricing/foundations/cost-plus-pricing): understand the cost floor without treating cost as willingness to pay.
 - [Value-Based Pricing](/wiki/pricing/foundations/value-based-pricing): connect continuing responsibility to customer economic value.
 - [Ideal Customer Profile](/wiki/pricing/value-and-customers/ideal-customer-profile): target customers with similar systems, workload, and risk.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc): match the model's labor and working-capital needs to financing strategy.
+- **Bootstrapping vs. Venture Capital:** match the model's labor and working-capital needs to financing strategy.
 
 ## Sources
 

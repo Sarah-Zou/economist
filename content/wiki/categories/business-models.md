@@ -2,7 +2,7 @@
 title: 'Business Models'
 slug: 'business-models'
 summary: 'How companies create, deliver, and capture value across services, software, platforms, marketplaces, and AI-native offers.'
-updated: '2026-07-14'
+updated: '2026-07-30'
 level: '101–301'
 tags: ['business model', 'SaaS', 'marketplace', 'platform', 'AI', 'API']
 canonical: 'https://sarahzou.com/wiki/business-models'

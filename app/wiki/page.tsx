@@ -4,7 +4,12 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getAllCategories, getConceptBySlug } from '@/lib/mdx'
 import { FUNDRAISING_WIKI_AREA, PRICING_WIKI_AREA, WIKI_AREAS } from '@/lib/wiki-areas'
-import { BUSINESS_MODELS_HUB, GO_TO_MARKET_HUB, UNIT_ECONOMICS_HUB } from '@/lib/wiki-hub-data'
+import {
+  BUSINESS_MODELS_HUB,
+  ECONOMICS_FOR_FOUNDERS_HUB,
+  GO_TO_MARKET_HUB,
+  UNIT_ECONOMICS_HUB,
+} from '@/lib/wiki-hub-data'
 import WikiLicenseFooter from '@/components/wiki/WikiLicenseFooter'
 
 export const metadata: Metadata = {
@@ -46,6 +51,7 @@ export default function WikiHubPage() {
     [PRICING_WIKI_AREA.basePath]: `${pricingCategories.length} categories · ${pricingConceptCount} concepts`,
     [BUSINESS_MODELS_HUB.basePath]: `${BUSINESS_MODELS_HUB.calendarTopicCount} topics · ${BUSINESS_MODELS_HUB.groups.length} tracks`,
     [GO_TO_MARKET_HUB.basePath]: `${GO_TO_MARKET_HUB.calendarTopicCount} topics · ${GO_TO_MARKET_HUB.groups.length} tracks`,
+    [ECONOMICS_FOR_FOUNDERS_HUB.basePath]: `${ECONOMICS_FOR_FOUNDERS_HUB.calendarTopicCount} topic · ${ECONOMICS_FOR_FOUNDERS_HUB.groups.length} track`,
     [UNIT_ECONOMICS_HUB.basePath]: `${UNIT_ECONOMICS_HUB.calendarTopicCount} topics · ${UNIT_ECONOMICS_HUB.groups.length} tracks`,
     [FUNDRAISING_WIKI_AREA.basePath]: `${fundraisingConceptCount} guide · expanding library`,
   }
@@ -59,7 +65,7 @@ export default function WikiHubPage() {
       >
         <Image
           src="/images/wiki-library-hero.webp"
-          alt="A business research desk with reference books, highlighted articles, index cards, and five subject dividers"
+          alt="A business research desk with reference books, highlighted articles, index cards, and subject dividers"
           fill
           sizes="100vw"
           className="object-cover object-[70%_center] lg:object-center"
@@ -88,7 +94,7 @@ export default function WikiHubPage() {
             <div className="mt-10 border-t border-border pt-5 max-w-sm">
               <p className="kicker-muted">A working reference</p>
               <p className="mt-3 text-[15px] leading-[1.8] text-text-muted">
-                Five connected knowledge areas, organized to move from a question to the relevant
+                Six connected knowledge areas, organized to move from a question to the relevant
                 model, trade-off, or operating metric.
               </p>
             </div>
