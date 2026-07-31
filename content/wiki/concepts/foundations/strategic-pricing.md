@@ -6,7 +6,7 @@ oneLiner: "Strategic pricing is a systematic, value-based framework that aligns 
 prereqs: ["Segmentation", "Value Metrics", "Packaging", "Price Fences", "WTP Research"]
 tags: ["B2B SaaS", "consumer", "enterprise", "marketplace"]
 readingTime: 8
-lastUpdated: "2026-07-19"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
 canonical: "https://sarahzou.com/wiki/pricing/foundations/strategic-pricing"
 ---
@@ -67,7 +67,7 @@ Pricing fails organizationally before it fails analytically. A minimal ownership
 
 ## Key Facts
 
-- **+8.7% profit:** a 1% increase in average price translates into an **8.7%** increase in operating profit for the typical large company. ([McKinsey (2014)](https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/using-big-data-to-make-better-pricing-decisions))
+- **Price is the highest-leverage line item:** on S&P 1500 companies, a 1% price increase moved operating profit by **8.7%**—more than an equivalent move in variable cost or volume. The number traces to Marn & Rosiello's 1992 HBR study, not the 2014 McKinsey pieces that recycle it; the [EVE page](/wiki/pricing/value-and-customers/economic-value-estimation) works through how to actually capture that leverage. ([Marn & Rosiello, HBR 1992](https://pages.charlotte.edu/wp-content/uploads/sites/868/2014/12/ManagingPrice.pdf))
 - **<10 hours/year:** companies spend on average **less than 10 hours a year** on pricing. ([ProfitWell/Paddle](https://www.paddle.com/studios/shows/profitwell-report/pricing-for-bottom-line))
 - **85% of companies:** say their pricing decisions need significant improvement, signaling widespread capability gaps. ([Bain](https://www.bain.com/insights/a-survey-of-1700-companies-reveals-common-b2b-pricing-mistakes-hbr/))
 

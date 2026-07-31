@@ -1,13 +1,16 @@
 ---
 title: "Hybrid pricing"
-metaTitle: "Hybrid pricing (base subscription + usage): Definition and Examples"
+metaTitle: "Hybrid Pricing: Combining a Subscription Floor with Usage Upside"
+metaDescription: "How to set the platform fee, choose the metered dimension, and size the included allowance - with the commit-and-overage math that keeps revenue predictable without capping expansion."
 oneLiner: "A pricing model that combines fixed subscription fees with variable usage charges to stabilize revenue while capturing upside value."
 prereqs: []
 tags: ["monetization", "SaaS", "AI/consumption", "subscription", "usage-based", "packaging"]
 readingTime: 7
-lastUpdated: "2026-02-23"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/models-and-metering/hybrid-pricing"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -90,9 +93,9 @@ You avoid the "one size fits none" trap. Light users can start and stay without 
 
 ## Key Facts
 
-- **Strongest growth:** Companies using hybrid models (subscription + usage) reported the **highest median growth rate (21%)**, outperforming pure subscription and pure usage-based models. ([Maxio, 2025 Pricing Trends Report](https://www.maxio.com/resources/2025-saas-pricing-trends-report))
+- **Strongest growth:** Across 316 companies surveyed with Benchmarkit, those on hybrid models (subscription + usage) reported the **highest median growth rate at 21%**, ahead of both pure subscription and pure usage-based peers. ([Maxio, 2025 SaaS Pricing Trends Report](https://www.maxio.com/resources/2025-saas-pricing-trends-report))
 - **46% Adoption:** Approximately **46% of SaaS companies** now utilize some form of usage-based or hybrid pricing versus **15%** with largely pure usage models, up from 34% in 2020. ([OpenView Partners, 2023](https://openviewpartners.com/blog/state-of-usage-based-pricing/))
-- **60% Profit from Fees:** Costco utilizes a hybrid model (Membership Fee + Transaction margins). The membership fees account for nearly **60%** of their profits, allowing them to keep merchandise prices aggressively low. (Mohammed, R., [The Art of Pricing](https://books.google.com/books/about/The_Art_of_Pricing.html?id=jR7-5v3dnCEC))
+- **The Costco split:** Membership fees are about **2% of Costco's revenue but roughly two-thirds of its operating income** — the platform fee carries the profit while transaction margins stay deliberately thin. It is the clearest large-scale demonstration of what a hybrid model's fixed component is actually for. ([Costco FY2025 Q3 10-Q](https://www.sec.gov/Archives/edgar/data/909832/000090983225000169/cost-20251123.htm))
 
 ## How do you implement hybrid pricing step-by-step?
 

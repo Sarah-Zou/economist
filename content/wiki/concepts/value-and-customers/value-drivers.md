@@ -1,13 +1,16 @@
 ---
 title: "Value drivers"
-metaTitle: "Value drivers: Definition, Framework, Steps"
+metaTitle: "Value Drivers: Finding the Few Features Buyers Will Pay For"
+metaDescription: "How to separate the handful of attributes that move willingness to pay from the majority that do not, using interview counts that reach saturation and evidence on real feature usage."
 oneLiner: "The specific product benefits that create utility and drive a customer's Willingness to Pay (WTP)."
 prereqs: ["Value-Based Pricing", "Segmentation", "Jobs-to-Be-Done", "WTP Research"]
 tags: ["pricing", "value-based pricing", "product marketing", "segmentation", "SaaS", "B2B", "consumer"]
 readingTime: 7
-lastUpdated: "2026-01-19"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/value-and-customers/value-drivers"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -67,8 +70,28 @@ owner: "Dr. Sarah Zou"
 ## Key Facts
 
 - **<10 hours/year:** Most companies spend **<10 hours/year** on pricing—leaving growth on the table. ([Paddle / Price Intelligently](https://www.paddle.com/resources/pricing-strategy))
-- **~80% of features:** In the average software product, **~80% of features** are rarely or never used—misallocated R&D that doesn't map to value drivers. ([Pendo, 2019 Feature Adoption Report](https://www.pendo.io/resources/the-2019-feature-adoption-report/))
+- **80% of features go unused:** Pendo's analysis of 615 subscriptions found roughly **80% of software features are rarely or never used**—R&D spend that never mapped to a value driver anyone would pay for. ([Pendo, 2019 Feature Adoption Report](https://www.pendo.io/resources/the-2019-feature-adoption-report/))
 - **≥90% of needs:** In a homogeneous segment, **20–30 qualitative interviews** typically surface **≥90%** of customer needs—enough to map value drivers. ([Griffin & Hauser (1993) via MIT Sloan](https://mitsloan.mit.edu/shared/ods/documents?PublicationDocumentID=5259))
+
+## Worked example: attributing a premium to specific drivers
+
+You price at **$60,000/year**. The incumbent the buyer would otherwise renew costs **$40,000/year**. You need to defend a **$20,000 premium**.
+
+Quantify each driver against that alternative, annually:
+
+| Value driver | Calculation | Annual value |
+|---|---|---|
+| Reconciliation labor avoided | 1.5 FTE-months × $9,000 | **$13,500** |
+| Failed-payment losses reduced | $2.4M processed × (0.90% → 0.35%) | **$13,200** |
+| Audit preparation time | 40 hours × $150 | **$6,000** |
+| Faster month-end close | 3 days earlier — real, not quantifiable here | — |
+| **Total quantified** | | **$32,700** |
+
+**Value capture = $20,000 ÷ $32,700 = 61%.** The buyer keeps $12,700 of surplus, which is what makes the deal signable. Below roughly 30% capture you are donating margin; above roughly 70% the ROI case stops feeling like a bargain and procurement starts negotiating.
+
+**The part that changes what you say.** Two of the four drivers carry **82% of the quantified value** ($26,700 of $32,700). Audit prep is real but it is a *filler* driver — it belongs in the appendix, not the first slide. Most value-driver work fails not because the analysis is wrong but because the deck gives all four drivers equal airtime, which trains the buyer to weigh the $6,000 item as heavily as the $13,500 one.
+
+The unquantified driver is worth naming anyway. Do not assign it a number you cannot defend — one soft figure in the stack invites the buyer to challenge the whole table.
 
 ## How do you implement value drivers step-by-step?
 

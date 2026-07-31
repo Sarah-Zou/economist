@@ -1,13 +1,16 @@
 ---
 title: "Segmentation by Willingness to Pay (WTP) / Use Case"
-metaTitle: "Segmentation by WTP/Use Case: Definition, Framework, Steps"
+metaTitle: "Segmenting by Willingness to Pay: Building Fences That Hold"
+metaDescription: "Needs-based segmentation for pricing: finding segments that genuinely differ in WTP, building fences buyers accept, and sizing the profit gain from charging different prices."
 oneLiner: "Partition customers by jobs-to-be-done and willingness to pay, then package and price to capture maximum value."
 prereqs: ["Value-Based Pricing", "Willingness-to-Pay", "Customer Use Cases", "Jobs-to-Be-Done", "Price Fences"]
 tags: ["growth", "microeconomics", "WTP", "use case", "packaging", "monetization", "SaaS", "B2B", "consumer"]
 readingTime: 7
-lastUpdated: "2026-01-21"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/value-and-customers/customer-segments"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -63,8 +66,28 @@ owner: "Dr. Sarah Zou"
 ## Key Facts
 
 - **+80% profit:** Charging separate prices to five distinct segments can lift profit contribution ~80% vs. a single price. [Nagle et al., The Strategy and Tactics of Pricing, Ch. 4](https://studylib.net/doc/28119504/the-strategy-and-tactics-of-pricing-a-guide-to-growing-more-profitably-by-m%C3%BCller-georg-nagle-thomas-t).
-- **2x better:** Multi-tier pricing strategies result in **2x better LTV/CAC ratios** than flat-rate models. [Price Intelligently/ProfitWell](https://www.devtodev.com/upload/files/devtodev-Price-Intelligently-SaaS-Pricing-Strategy-Petrova.pdf).
+- **Segments must differ in WTP, not just in description:** A segmentation is only useful for pricing if the groups hold measurably different [willingness to pay](/wiki/pricing/value-and-customers/willingness-to-pay) **and** can be separated by a fence buyers accept. Firmographic splits that fail the second test produce tiers customers simply route around. [Nagle et al., 2023](https://www.routledge.com/The-Strategy-and-Tactics-of-Pricing-A-Guide-to-Growing-More-Profitably/Nagle-Muller-Gruyaert/p/book/9780367763994).
 - **<25%:** **81%** of executives say segmentation is critical, but **<25%** say their companies use it effectively. [Bain & Company via HBR](https://hbr.org/2006/02/rediscovering-market-segmentation).
+
+## Worked example: what each additional price point is worth
+
+Take 10,000 prospects whose willingness to pay is spread evenly between $0 and $100, with negligible marginal cost. Total available surplus is $500,000.
+
+A single price cannot capture most of it. Charge $50 and 5,000 buyers convert:
+
+| Price points | Prices charged | Profit | vs. single price |
+|---|---|---|---|
+| 1 | $50 | $250,000 | — |
+| 2 | $66.67 / $33.33 | $333,333 | +33% |
+| 3 | $75 / $50 / $25 | $375,000 | +50% |
+| 4 | $80 / $60 / $40 / $20 | $400,000 | +60% |
+| 5 | $83.33 … $16.67 | $416,667 | **+67%** |
+
+Under this demand shape, profit with *n* price points converges on **$500,000 × n/(n+1)** — which is the real argument for segmentation, and also the argument against overdoing it. Going from one price to two adds $83,333. Going from four to five adds $16,667, for a fifth tier you have to build, document, train on, and defend.
+
+Nagle and colleagues report roughly **+80%** for a five-segment structure; the gap between that and the 67% here is entirely down to demand shape. Evenly spread WTP is the conservative case. The more your buyers cluster into genuinely distinct groups, the more segmentation is worth — which is the whole reason to measure the distribution rather than assume it.
+
+**The condition this math hides.** Every row above assumes buyers cannot move between price points. A structure with five prices and no working [fence](/wiki/pricing/value-and-customers/price-fences-price-discrimination) does not earn $416,667 — it earns close to the lowest price times everyone, because the high-WTP segment simply buys the cheap tier. Build the fence first, then add the tier.
 
 ## How do you implement segmentation by WTP/Use Case step-by-step?
 

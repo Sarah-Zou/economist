@@ -8,7 +8,7 @@ tags: ["liquidation preference", "preferred stock", "venture capital", "fundrais
 readingTime: 15
 lastUpdated: "2026-07-20"
 owner: "Dr. Sarah Zou"
-canonical: "https://sarahzou.com/wiki/fundraising/liquidation-preferences"
+canonical: "https://sarahzou.com/fundraising/liquidation-preferences"
 ---
 
 ## Snapshot (TL;DR)

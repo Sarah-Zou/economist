@@ -1,13 +1,16 @@
 ---
 title: "Jobs to Be Done (JTBD)"
-metaTitle: "Jobs to Be Done (JTBD): Definition, Framework, Steps"
+metaTitle: "Jobs to Be Done: From Customer Outcomes to Pricing Decisions"
+metaDescription: "How JTBD interviews surface the outcomes buyers pay for, why the job rather than the persona defines a segment, and what the ODI track record shows about launch success rates."
 oneLiner: "A demand lens that defines customers' 'progress' in context, so you can shape messaging, onboarding, packaging, and pricing around real switching triggers."
 prereqs: ["Segmentation", "Customer Use Cases", "Value Metrics", "Packaging & Bundling"]
 tags: ["Jobs to Be Done", "JTBD", "Pricing Strategy", "Positioning", "Segmentation", "Packaging", "Value Metric", "Monetization", "B2B SaaS"]
 readingTime: 8
-lastUpdated: "2025-12-30"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/value-and-customers/jobs-to-be-done"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -83,9 +86,32 @@ For startup founders, JTBD is the bridge between understanding customer demand a
 
 ## Key Facts
 
-- **75% failed:** Research indicates that **75% of venture-funded startups fail**, often because they lack a well-aligned price for their chosen buyer or solve a "problem" that isn't a "job". [Harvard Business Review](https://hbr.org/2016/09/know-your-customers-jobs-to-be-done).
-- **86% success rate:** In a reported study of ODI/JTBD projects, **18 of 21** launches were rated successful (**86%** success rate). [Why do innovation projects fail?](https://anthonyulwick.com/2016/10/26/why-do-innovation-projects-fail/).
+- **86% vs. 17%:** Across 43 Strategyn client companies, **18 of 21 ODI-driven launches (86%) were rated successful** by the sponsoring company, against an industry-average launch success rate of roughly **17%** compiled from 12 independent sources. ([Ulwick, Why do innovation projects fail?](https://anthonyulwick.com/2016/10/26/why-do-innovation-projects-fail/))
+- **The job is the segment:** Two buyers with identical firmographics can be hiring your product for different jobs — and will hold different [willingness to pay](/wiki/pricing/value-and-customers/willingness-to-pay) as a result. This is why JTBD segmentation often cuts across the demographic segments a marketing team already uses. ([Christensen et al., HBR](https://hbr.org/2016/09/know-your-customers-jobs-to-be-done))
 - **Less Pricing Sensitive:** In B2B software, **[value drivers](/wiki/pricing/value-and-customers/value-drivers) and specific jobs are more important** than price which is typically only the third to seventh most important factor in a purchase decision. [Price to Scale](https://www.pricetoscale.com/).
+
+## Worked example: identical firmographics, 10x different WTP
+
+Two prospects for the same data-observability product. On every filter a normal [ICP](/wiki/pricing/value-and-customers/ideal-customer-profile) uses — Series B, ~300 employees, fintech, US, modern data stack — they are indistinguishable.
+
+| | Company A | Company B |
+|---|---|---|
+| **Job hired for** | "Pass SOC 2 without hiring a compliance analyst" | "Stop the 2am pipeline pages" |
+| **What they'd do otherwise** | Hire an analyst | Absorb it in on-call time |
+| **Cost of that alternative** | $140,000/year | 120 hrs × $110 = $13,200/year |
+| **Anchor for WTP** | **~$140,000** | **~$13,200** |
+| **Who signs** | Compliance / CFO | Eng lead, existing tools budget |
+
+Same segment on paper. A **10x spread** in willingness to pay, because [WTP is set by the alternative the buyer is comparing against](/wiki/pricing/value-and-customers/willingness-to-pay), and the job determines the alternative.
+
+**What this changes.** One tier priced somewhere in the middle loses both: too expensive for B, and it leaves roughly $100,000 on the table with A. The structure the jobs imply instead:
+
+- A **reliability base tier** priced against engineer hours — alerting, lineage, incident routing.
+- A **compliance module** priced against the analyst — audit-ready evidence export, retention policies, access attestation.
+
+The module is also the [fence](/wiki/pricing/value-and-customers/price-fences-price-discrimination). Company B has no use for audit evidence and will not buy up to reach it, so the two prices hold without either buyer feeling penalised.
+
+**Why firmographics missed this.** Firmographics describe who the buyer *is*. The job describes what they are trying to get done, and only the second one has a price attached. This is why JTBD segments routinely cut across the personas a marketing team has already built.
 
 ## How do you implement Jobs to Be Done step-by-step?
 

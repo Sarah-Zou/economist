@@ -1,13 +1,16 @@
 ---
 title: "How to Choose a Pricing Consultant"
 metaTitle: "How to Choose a Pricing Consultant for AI, API & Infrastructure Companies"
+metaDescription: "Matching the type of pricing advisor to your actual problem: global firms, boutiques, billing-platform teams, and independents compared on cost, scope, and what they leave behind."
 oneLiner: "Choosing a pricing consultant means matching the type of advisor — global firm, boutique agency, billing-platform team, or independent specialist — to your pricing model's actual complexity, cost structure, and stage."
 prereqs: ["Value-Based Pricing", "Pricing Metric (Value Metric)", "Usage-Based Pricing"]
 tags: ["AI infrastructure", "APIs", "usage-based pricing", "consulting", "B2B SaaS"]
 readingTime: 8
 lastUpdated: "2026-07-19"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/foundations/how-to-choose-a-pricing-consultant"
 ---
+
 
 ## Snapshot (TL;DR)
 

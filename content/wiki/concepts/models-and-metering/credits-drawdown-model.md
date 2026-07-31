@@ -1,13 +1,16 @@
 ---
 title: "Credits / drawdown model"
-metaTitle: "Credits / drawdown model: Definition and examples"
+metaTitle: "Credits and Drawdown Pricing: Commit, Consume, Recognize"
+metaDescription: "How prepaid credit pools work in practice - sizing the commitment, setting expiry and rollover, ASC 606 breakage treatment, and the trust problems that sink credit systems."
 oneLiner: "Customers prepay credits upfront, then draw down balances as they consume usage across products, features, and billing meters."
 prereqs: []
 tags: ["pricing strategy", "monetization", "usage-based pricing", "unit economics", "commitments", "billing", "enterprise procurement", "cash flow", "saas", "api", "ai"]
 readingTime: 8
-lastUpdated: "2026-03-05"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/models-and-metering/credits-drawdown-model"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -86,9 +89,31 @@ Tradeoff: the model only works when metering, wallet transparency, policy terms 
 
 ## Key Facts
 
-- **10% to 15% breakage:** Prepaid models often report meaningful unused-credit breakage, which can boost short-term margins but also signal value-delivery risk if persistent. ([HubiFi](https://www.hubifi.com/blog/breakage-accounting-guide))
-- **~10% higher retention trend:** Usage and drawdown-oriented SaaS companies are often associated with stronger NRR than [seat-based](/wiki/pricing/models-and-metering/seat-based-pricing) peers in benchmark studies. ([OpenView](https://openviewpartners.com/usage-based-pricing/))
-- **Potential valuation premium:** Commit-to-consume structures can be rewarded for combining predictability and expansion upside when execution is strong. ([Monetizely](https://www.getmonetizely.com/articles/why-does-wall-street-love-snowflakes-usage-based-pricing-model))
+- **Breakage is an estimate you must defend:** Under **ASC 606**, unused credits can only be recognized as revenue in proportion to actual redemption, and only where you hold enough historical data to predict the unredeemed share. There is no industry benchmark to borrow — you have to measure your own cohorts, and a rising figure is a value-delivery warning, not a margin win. ([ASC 606 breakage guidance](https://legalclarity.org/accounting-for-breakage-revenue-under-asc-606/))
+- **A 10-point NRR gap:** OpenView's benchmarks place median net revenue retention at **120% for usage-based companies versus 110% for [seat-based](/wiki/pricing/models-and-metering/seat-based-pricing) peers**, with usage-based companies growing 29.9% year over year against 21.7%. ([OpenView SaaS Benchmarks](https://openviewpartners.com/2023-saas-benchmarks-report/))
+- **Why commit-to-consume is valued:** The structure books a contracted floor like a subscription while leaving consumption upside uncapped — which is why public-market analysts treat remaining performance obligation, not just ARR, as the headline number for these companies. ([Monetizely on Snowflake's model](https://www.getmonetizely.com/articles/why-does-wall-street-love-snowflakes-usage-based-pricing-model))
+
+## Worked example: the discount that wasn't
+
+A customer signs a **$120,000 annual commitment**. List is **$0.10 per credit**; the commit earns a 20% volume discount, so credits are granted at **$0.08** — **1,500,000 credits**.
+
+Actual consumption lands at **85,000 credits/month**, or **1,020,000 for the year**:
+
+| | |
+|---|---|
+| Credits granted | 1,500,000 |
+| Credits consumed | 1,020,000 (**68% utilization**) |
+| Credits expired | 480,000 |
+| Realized price per **consumed** credit | $120,000 ÷ 1,020,000 = **$0.1176** |
+
+The customer negotiated 20% off and ended up paying **18% above list** for every credit they actually used. Nobody notices this in year one. Everybody notices it at renewal, and the conversation you get is not about price — it is about trust.
+
+**What this does to revenue recognition.** Under [ASC 606](https://legalclarity.org/accounting-for-breakage-revenue-under-asc-606/) you cannot book the $38,400 of expired credits when the contract is signed. If your cohort history supports a 68% redemption estimate, you recognize breakage *in proportion to redemption* — roughly **$1.47 of revenue per $1.00 of credits redeemed**. Estimates get revised: if utilization improves to 90% next year, you reverse breakage you already recognized.
+
+**The design lesson.** Utilization is the number that decides whether this model builds a durable account or a one-year one. Two guardrails cost nothing and prevent most of the damage:
+
+- **Size the commit to observed usage, not to the discount tier the customer wants.** If the pilot burns 85,000/month, sell 1,020,000 — not 1,500,000.
+- **Publish utilization back to the customer monthly.** A buyer who watches their own burn rate renews; a buyer who discovers 32% waste at renewal churns or demands the whole overage back.
 
 ## How do you implement a credits / drawdown model?
 

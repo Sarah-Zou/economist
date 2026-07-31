@@ -1,13 +1,16 @@
 ---
 title: "Transaction-based pricing"
-metaTitle: "Transaction-based pricing: Definition and Examples"
+metaTitle: "Transaction-Based Pricing: Take Rates, Fee Floors, and Margin Math"
+metaDescription: "Setting a take rate above the payment-processing floor: benchmark ranges by marketplace type, the gross-versus-net revenue question, and how to avoid disintermediation."
 oneLiner: "A pricing model where fees are charged per transaction so revenue scales with usage while lowering adoption friction and aligning to outcomes."
 prereqs: []
 tags: ["monetization", "pricing model", "usage-based pricing", "per-transaction", "pay-as-you-go", "take rate", "marketplace", "payments", "SaaS", "unit economics"]
 readingTime: 7
-lastUpdated: "2026-02-22"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/models-and-metering/transaction-based-pricing"
 ---
+
 
 ## Snapshot (TL;DR)
 

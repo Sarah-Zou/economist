@@ -1,13 +1,16 @@
 ---
 title: "Value Decoder framework"
-metaTitle: "Value Decoder framework: Definition, Framework, Steps"
+metaTitle: "The Value Decoder: Pricing for Perceived, Not Just Economic, Value"
+metaDescription: "Why two offers with identical economics support different prices. Reading brand, context, timing, and substitutes into a price band - and where this beats a pure EVE model."
 oneLiner: "A framework for turning perceived customer value into a defendable price band by anchoring on the next-best alternative and adjusting for context."
 prereqs: ["Value-Based Pricing", "Segmentation", "Competitive Analysis", "WTP Research"]
 tags: ["Value-based pricing", "Willingness to pay", "Economic Value Estimation", "B2B", "B2C", "SaaS"]
 readingTime: 8
-lastUpdated: "2025-12-29"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/value-and-customers/value-decoder-framework"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -81,9 +84,9 @@ The Value Decoder is necessary because it gives teams a shared, concrete logic f
 - **React faster to market shifts:** Provides a repeatable checklist for revisiting prices when competitors move, budgets change, or new information hits the market.
 
 ## Key Facts
-- **4x Revenue Growth:** Companies that excel in four or more value elements (e.g., quality, saves time, reduces anxiety, and affiliation) see **revenue growth four times greater** (around 11.8% CAGR vs. roughly 2–5% for those with few or none). ([Bain brief](https://www.bain.com/contentassets/8824d432de2441378bfc2943ad3f4d40/bain_brief-delivering_what_consumers_really_value.pdf))
-- **$1.1 billion in hidden profits:** Ford's 2010 results attributed about **$1.1 billion in extra quarterly profit** to improved pricing alone—illustrating how better price realization can surface "hidden profit" without changing the product. ([TheStreet coverage](https://www.thestreet.com/opinion/fords-secret-profit-weapon-better-pricing-10821974))
-- **84% "First-Mover" Advantage:** **84% of buyers** said the first vendor they contacted ultimately won the business, underscoring the payoff from decoding and communicating value early in the journey. ([6sense summary](https://6sense.com/newsroom/84-of-b2b-deals-are-decided-before-marketers-even-know-about-them/))
+- **4x revenue growth:** Surveying 8,000+ customers of 47 US companies, Bain found firms scoring high on **four or more elements of value grew revenue four times faster** than those with a single high score—and carried more than twice the Net Promoter Score. Breadth of perceived value, not depth on one axis, is what moves the number. ([Bain, Elements of Value](https://www.bain.com/insights/delivering-what-consumers-really-value/))
+- **Perception is priced, not just economics:** The same Bain research found that elements buyers cannot put a number on—reduces anxiety, provides access, affiliation and belonging—sit alongside purely functional ones in driving willingness to pay. An [EVE](/wiki/pricing/value-and-customers/economic-value-estimation) model that counts only quantifiable savings systematically under-prices these offers. ([Bain, Elements of Value](https://www.bain.com/insights/delivering-what-consumers-really-value/))
+- **84% buy from whoever they call first:** Across 900+ B2B buyers of deals above $10k, **84% purchased from the first vendor they contacted** — and nearly all had built their shortlist before any seller conversation. 6sense's 2025 follow-up puts it at 77%, still decisive. Value has to be decodable before you are in the room. ([6sense, 2023](https://6sense.com/newsroom/84-of-b2b-deals-are-decided-before-marketers-even-know-about-them/))
 
 ## Value Decoder vs. Economic Value Estimation (EVE)
 

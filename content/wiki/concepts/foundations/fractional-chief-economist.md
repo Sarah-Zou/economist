@@ -1,13 +1,16 @@
 ---
 title: 'Fractional Chief Economist'
 metaTitle: 'Fractional Chief Economist: What It Is, Cost, and When to Hire One'
+metaDescription: "What a fractional chief economist does for a startup: pricing architecture, unit economics, forecasting, and investor-facing models without a full-time strategy hire."
 oneLiner: 'A fractional chief economist gives a startup part-time access to PhD-level economic reasoning — pricing architecture, unit economics, forecasting, and investor-facing models — without a full-time strategy hire.'
 prereqs: ['Strategic Pricing', 'Usage-Based Pricing']
 tags: ['fractional executive', 'chief economist', 'unit economics', 'AI infrastructure', 'B2B SaaS']
 readingTime: 7
 lastUpdated: '2026-07-19'
 owner: 'Dr. Sarah Zou'
+canonical: "https://sarahzou.com/wiki/pricing/foundations/fractional-chief-economist"
 ---
+
 
 ## Snapshot (TL;DR)
 

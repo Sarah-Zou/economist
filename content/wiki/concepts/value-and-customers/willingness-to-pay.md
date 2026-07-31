@@ -1,13 +1,16 @@
 ---
 title: "Willingness to Pay (WTP)"
-metaTitle: "Willingness to Pay (WTP): Definition, Framework, Steps"
+metaTitle: "Willingness to Pay: Turning Buyer Research into a Price Range"
+metaDescription: "Van Westendorp, Gabor-Granger, and conjoint compared - which method answers which question, what sample sizes hold up, and how to convert WTP data into a defensible price."
 oneLiner: "WTP is the maximum price a buyer accepts; use it to set a defensible price range, design tiers, and validate pricing against unit economics."
 prereqs: ["Value-Based Pricing", "Segmentation", "Value Metrics", "Competitive Analysis"]
 tags: ["van westendorp PSM", "pricing research", "value metric", "segmentation", "packaging & tiers", "price fences", "experiments"]
 readingTime: 8
-lastUpdated: "2025-12-29"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/value-and-customers/willingness-to-pay"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -72,9 +75,9 @@ Approximately **72%** of new products fail because companies postpone pricing de
 - **Maximizes profit capture:** Understanding WTP distribution allows you to capture more value through segmentation and strategic pricing.
 
 ## Key Facts
-- **72% Failure Rate:** **72% of new products** miss their revenue and profit goals because they are developed without a clear WTP strategy. [Monetizing Innovation](https://www.wiley.com/en-us/Monetizing+Innovation%3A+How+Smart+Companies+Design+the+Product+Around+the+Price-p-9781119163840)
+- **72% miss their targets:** Simon-Kucher's biennial new-product survey, reported in *Monetizing Innovation*, found **72% of new products launched over a five-year window failed to hit their revenue and profit goals** — the authors trace this to pricing conversations that happen after the product is built. ([Ramanujam & Tacke, *Monetizing Innovation*](https://www.wiley.com/en-us/Monetizing+Innovation%3A+How+Smart+Companies+Design+the+Product+Around+the+Price-p-9781119240860))
 - **The 5% Inclusion Gap:** **Only about 5% of corporate business cases** contain actual data on how much customers are willing to pay; the rest are essentially guesses. [Monetizing Innovation](https://www.wiley.com/en-us/Monetizing+Innovation%3A+How+Smart+Companies+Design+the+Product+Around+the+Price-p-9781119163840)
-- **The 1% Lever:** A **1% improvement in price is the most efficient profit lever**, often outperforming a 1% reduction in variable costs by more than 50%. [The Price Advantage](https://www.wiley.com/en-us/The+Price+Advantage%2C+2nd+Edition-p-9780470502250)
+- **Ask about the alternative, not the price:** WTP is always measured against a reference. Van Westendorp and Gabor-Granger both anchor respondents on your product in isolation, which is why their absolute numbers drift; conjoint and [EVE](/wiki/pricing/value-and-customers/economic-value-estimation) force an explicit comparison and travel better into a real price decision. ([Nagle et al., 2023](https://www.routledge.com/The-Strategy-and-Tactics-of-Pricing-A-Guide-to-Growing-More-Profitably/Nagle-Muller-Gruyaert/p/book/9780367763994))
 
 ## How do you implement WTP research step-by-step?
 

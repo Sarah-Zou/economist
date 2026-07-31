@@ -1,6 +1,7 @@
 ---
 title: 'Economic Value Estimation (EVE)'
-metaTitle: 'Economic Value Estimation (EVE): Definition, Framework, Steps'
+metaTitle: "Economic Value Estimation: Building a Value Stack That Defends a Premium"
+metaDescription: "Reference value plus differentiation, worked end to end: choosing the next-best competitive alternative, quantifying each value driver, and deciding how much surplus to keep."
 oneLiner: 'A structured method to quantify monetary value vs the next‑best alternative so you can set value‑based prices.'
 prereqs: ['Value-Based Pricing', 'Segmentation', 'Competitive Analysis', 'WTP Research']
 tags:
@@ -14,9 +15,11 @@ tags:
     'Sales enablement',
   ]
 readingTime: 9
-lastUpdated: '2025-12-27'
+lastUpdated: "2026-07-30"
 owner: 'Dr. Sarah Zou'
+canonical: "https://sarahzou.com/wiki/pricing/value-and-customers/economic-value-estimation"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -136,7 +139,7 @@ For startup founders, EVE is essential to move from "hoping" a price works to "k
 
 ## Key Facts
 
-- **+8.7% profit boost:** A widely cited McKinsey analysis found that a **1% price increase** boosted operating profit by **8.7% on average** (vs. 2–8% for similar cost or volume changes). ([McKinsey (2014)](https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/using-big-data-to-make-better-pricing-decisions))
+- **+8.7% operating profit:** Marn and Rosiello's analysis of S&P 1500 companies found a **1% price increase lifted operating profit by 8.7% on average**, assuming no volume loss—a larger effect than an equivalent improvement in variable cost or volume. The figure originates in their 1992 HBR article, not the later McKinsey pricing pieces that repeat it. ([Marn & Rosiello, *Managing Price, Gaining Profit*, HBR 1992](https://pages.charlotte.edu/wp-content/uploads/sites/868/2014/12/ManagingPrice.pdf))
 - **30% pricing failures:** Up to **30% of the thousands of pricing decisions** companies make each year fail to deliver the best price, leaving significant value uncaptured. ([McKinsey (2014)](https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/using-big-data-to-make-better-pricing-decisions))
 - **70–90% launch failures:** Various studies suggest that **70–90% of new product launches underperform**, with misaligned pricing and weak value articulation recurring among the drivers. ([HBR (2006)](https://hbr.org/2006/06/eager-sellers-and-stony-buyers-understanding-the-psychology-of-new-product-adoption))
 

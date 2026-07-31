@@ -1,13 +1,16 @@
 ---
 title: "Leader / Filler / Killer Features"
-metaTitle: "Leader / Filler / Killer Features: Definition, Framework, Classification"
+metaTitle: "Leader, Filler, and Killer Features: Sorting What to Charge For"
+metaDescription: "Classify every feature by what it does to willingness to pay, then build tiers around the leaders - including the case where removing features raised revenue by 25%."
 oneLiner: "A packaging lens that classifies features so you can design high-converting tiers and avoid \"feature soup.\""
 prereqs: ["Value-Based Pricing", "Packaging Architecture", "Value Drivers", "Segmentation"]
 tags: ["Packaging", "Tiering", "Good–Better–Best", "Growth", "SaaS pricing", "Value-based pricing"]
 readingTime: 7
-lastUpdated: "2026-01-28"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/packaging-and-bundling/leader-filler-killer-features"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -68,9 +71,29 @@ Without this distinction, founders fall into **"Kitchen Sink Syndrome"**: piling
 
 ## Key Facts
 
-- **70%+ rarely used:** Over 70% of features in the average software product are rarely or never used (also estimated $29.5B spent building them). ([Pendo, 2019 Feature Adoption Report](https://www.pendo.io/resources/the-2019-feature-adoption-report/))
-- **2x more impactful:** [Packaging](/wiki/pricing/packaging-and-bundling/packaging) (the what) is often 2x more impactful on growth than the price point (the how much). ([ProfitWell's "Anatomy of SaaS Pricing"](https://www.profitwell.com/recurring/all/saas-pricing-strategy))
+- **12% of features carry the product:** Across 615 Pendo subscriptions, an average of just **12% of features generated 80% of daily usage volume** — the concentration that makes a Leader/Filler/Killer split possible in the first place. Pendo put the global R&D spend on unused features at **$29.5 billion**. ([Pendo, 2019 Feature Adoption Report](https://www.pendo.io/resources/the-2019-feature-adoption-report/))
+- **Monetization outranks the other levers:** Across 512 companies, ProfitWell found a 1% improvement in monetization — which includes [packaging](/wiki/pricing/packaging-and-bundling/packaging), not just the price point — was **4x as efficient as the same gain in acquisition and 2x as efficient as retention**. ([ProfitWell / Price Intelligently](https://www.profitwell.com/recur/all/saas-pricing))
 - **25% Uplift:** A web hosting company increased revenue by 25% simply by removing unwanted features (Killers) from their core package, proving that "less" can be worth more. ([Ramanujam & Tacke, Monetizing Innovation](https://www.wiley.com/en-us/Monetizing+Innovation%3A+How+Smart+Companies+Design+the+Product+Around+the+Price-p-9781119163840))
+
+## Worked example: reclassifying a 40-feature product
+
+Survey 120 accounts on two questions per feature — *would you pay more for this?* and *would you leave without it?* — then cross it against usage data. A typical result:
+
+| Class | Count | Signature | What to do |
+|---|---|---|---|
+| **Leader** | 5 | High WTP lift, high usage | Tier or meter them |
+| **Filler** | 28 | Used, no WTP lift | Keep in base, never headline |
+| **Killer** | 7 | Low usage, active friction | Remove or isolate |
+
+**Repricing on the leaders.** Move two leaders out of Pro ($400/month) into a new Enterprise tier at $900/month. Of 500 Pro accounts, 18% depend on those two features:
+
+- 90 accounts upgrade: 90 × $500 × 12 = **+$540,000/year**
+- Assume 10% of them churn rather than pay: 9 × $400 × 12 = **−$43,200/year**
+- **Net: +$496,800/year**, from repackaging alone. No new engineering.
+
+**The killers are worth more than they look.** Three of the seven triggered security review at enterprise buyers — features used by 6% of accounts that were extending the sales cycle for everyone. Removing scope feels like giving something up; *Monetizing Innovation* documents a web-hosting company that lifted revenue **25%** by stripping unwanted features from its core package.
+
+**The trap in this exercise** is that fillers look like leaders in a survey. Ask "would you pay more" alone and roughly half the catalogue comes back as a leader, because buyers rate features they like rather than features they would fund. The second question — would you leave without it — is what separates them.
 
 ## How do you implement Leader/Filler/Killer features step-by-step?
 

@@ -1,13 +1,16 @@
 ---
 title: "Seat-based pricing"
-metaTitle: "Seat-based pricing: Definition and Best Practices"
+metaTitle: "Seat-Based Pricing: When Per-User Works, and When It Breaks"
+metaDescription: "Per-seat is the SaaS default and the wrong metric for most products. Where value tracks headcount, where it does not, and how seat models behave when customers cut staff."
 oneLiner: "A monetization model where customers pay a fixed recurring fee for each individual user (license) granted access to the software."
 prereqs: []
 tags: ["seat-based pricing", "per-seat", "per-user", "B2B SaaS", "user licenses", "monetization", "value metric", "packaging", "pricing model"]
 readingTime: 8
-lastUpdated: "2026-02-21"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/models-and-metering/seat-based-pricing"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -82,7 +85,8 @@ The downside is the same coupling: customers may gate access to control costs (h
 
 - **80% Dominance:** More than 80% of sampled B2B SaaS companies use some sort of seat-based pricing metric. ([SBI/Price Intelligently, 2025](https://sbigrowth.com/hubfs/1-Research%20Reports/2025_Q2_Gated_SoSPR_Part1/SBI_Price_Intelligently_SaaSPricingReport_2025_Part1.pdf))
 - **80% not suitable:** About 8 out of 10 companies using per-user pricing should use a different value metric—because value often doesn't rise with each added user. ([SBI/Price Intelligently, 2024](https://sbigrowth.com/hubfs/SBI_PI_AnatomyofSaaSPricingStrategy_Handbook.pdf))
-- **Headcount Impact:** During a pullback, net dollar retention deteriorated from 120% (Q2 2022) to 112% (Q2 2023) and explicitly calls out seat-based expansion being impacted when customers reduce headcount. ([Bessemer, 2023](https://www.bvp.com/atlas/seven-saas-resiliency-lessons-for-doing-business-in-a-volatile-market))
+- **Headcount risk, quantified:** Bessemer tracked net dollar retention falling from **120% (Q2 2022) to 112% (Q2 2023)**, naming reduced customer headcount as a direct drag on seat-based expansion. ([Bessemer, 2023](https://www.bvp.com/atlas/seven-saas-resiliency-lessons-for-doing-business-in-a-volatile-market))
+- **The retention gap vs. usage:** OpenView's 2025 benchmarks put median NRR at **120% for usage-based companies against 110% for seat-based** — a 10-point structural difference that compounds every renewal cycle. ([OpenView SaaS Benchmarks](https://openviewpartners.com/2023-saas-benchmarks-report/))
 
 ## How do you apply seat-based pricing step-by-step?
 

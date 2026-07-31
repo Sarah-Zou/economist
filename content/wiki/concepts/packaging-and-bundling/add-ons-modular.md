@@ -1,13 +1,16 @@
 ---
 title: "Add-ons & modular packaging"
-metaTitle: "Add-ons & modular packaging: Definition, Framework, Steps"
+metaTitle: "Add-Ons and Modular Packaging: Expansion Without Bloat"
+metaDescription: "When to break functionality out of the core product and sell it separately - module boundaries, the complexity ceiling, and what expansion revenue actually looks like by company size."
 oneLiner: "Sell a strong core product, then charge for optional add-ons/modules that match distinct customer needs."
 prereqs: ["Packaging Architecture", "Segmentation", "Value Drivers", "Jobs-to-Be-Done", "Willingness to Pay"]
 tags: ["packaging", "monetization", "growth", "SaaS", "price architecture"]
 readingTime: 8
-lastUpdated: "2026-01-29"
+lastUpdated: "2026-07-30"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/pricing/packaging-and-bundling/add-ons-modular"
 ---
+
 
 ## Snapshot (TL;DR)
 
@@ -79,9 +82,30 @@ Think of your product not as a single block, but as a Base Platform (the core fe
 
 ## Key Facts
 
-- **~30% shorter sales cycle:** Companies using modular pricing often experience a 30% reduction in sales cycle length for the base product by reducing initial price friction. ([McKinsey](https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/the-pricing-puzzle-how-to-optimize-packaging-and-pricing))
+- **Simplicity beats optionality:** McKinsey found companies with restrained structures — three tiers, good/better/best, and **fewer than five add-ons** — were nearly **30% more likely to report effective pricing and discount control** than those with highly complex packaging. Modularity pays until the menu gets long. ([McKinsey, The art of software pricing](https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-art-of-software-pricing-unleashing-growth-with-data-driven-insights))
 - **51.5% revenues:** In airline "ancillaries" (add-ons), some carriers have earned ~51.5% of revenue from add-ons (e.g., Spirit, 2022). ([IdeaWorksCompany Yearbook](https://www.ideaworkscompany.com/))
-- **60%+ expansion:** Over 60% of expansion revenue in scale-up tech firms typically comes from feature add-ons rather than [seat-based](/wiki/pricing/models-and-metering/seat-based-pricing) expansion. ([OpenView](https://openviewpartners.com/blog/saas-metrics-benchmarks/))
+- **Expansion only matters at scale:** OpenView's benchmarks show expansion contributing just **14% of ARR below $1M**, rising to **38% at $20-50M** and **40% above $50M**. Building an add-on catalogue before you have an installed base to sell it into is premature. ([OpenView SaaS Benchmarks](https://openviewpartners.com/2023-saas-benchmarks-report/))
+
+## Worked example: when the sixth add-on starts losing money
+
+Base product at $500/month, 1,000 customers, six add-ons at $100/month each. Attach rates decay the way they almost always do:
+
+| Add-on | Attach rate | Annual revenue | Fully-loaded cost | Contribution |
+|---|---|---|---|---|
+| A1 | 42% | $504,000 | $85,000 | +$419,000 |
+| A2 | 31% | $372,000 | $85,000 | +$287,000 |
+| A3 | 19% | $228,000 | $85,000 | +$143,000 |
+| A4 | 11% | $132,000 | $85,000 | +$47,000 |
+| A5 | 6% | $72,000 | $85,000 | **−$13,000** |
+| A6 | 3% | $36,000 | $85,000 | **−$49,000** |
+
+The $85,000 is not engineering. It is the standing cost of *offering* a module: billing configuration, entitlement logic, docs, support training, sales enablement, and one more row on a pricing page that every prospect has to read past.
+
+**Retiring A5 and A6 returns $62,000 a year** and shortens the pricing page — and it moves the catalogue under the five-add-on threshold where McKinsey found companies were nearly **30% more likely** to report effective pricing and discount control.
+
+**Where the break-even sits.** At $1,200/year per attach, a module needs **71 customers** to cover $85,000 — a **7.1% attach rate** on a 1,000-customer base. That is the number to test a proposed add-on against before building it, and the reason attach rate belongs on the roadmap review rather than only in the revenue report.
+
+**One caveat on cutting.** Attach rate is not strategic value. If A6's 3% are your five largest accounts, it is a retention feature wearing an add-on's clothes — fold it into the enterprise tier rather than deleting it. Check revenue concentration before you cut.
 
 ## How do you implement add-ons and modular packaging step-by-step?
 
