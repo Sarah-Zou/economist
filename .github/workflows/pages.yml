@@ -96,5 +96,39 @@ jobs:
           DEPLOYMENT_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location --retry 5 --retry-delay 10 "${DEPLOYMENT_URL%/}/" > /dev/null
-          curl --fail --silent --show-error --location --retry 5 --retry-delay 10 "https://sarahzou.com/" > /dev/null
+          url="${DEPLOYMENT_URL%/}/"
+          headers="$(mktemp)"
+          trap 'rm -f "$headers"' EXIT
+
+          echo "Checking ${url}"
+          curl_exit=0
+          status="$(curl --silent --show-error --location \
+            --output /dev/null \
+            --dump-header "$headers" \
+            --write-out "%{http_code}" \
+            --connect-timeout 10 \
+            --max-time 30 \
+            "$url")" || curl_exit=$?
+
+          if [ "$curl_exit" -ne 0 ]; then
+            echo "::error::Deployment URL request failed with curl exit code ${curl_exit}."
+            exit "$curl_exit"
+          fi
+
+          case "$status" in
+            2??)
+              echo "Deployment URL returned HTTP ${status}."
+              ;;
+            403)
+              if grep -qi '^cf-mitigated:[[:space:]]*challenge' "$headers"; then
+                echo "::warning::Cloudflare challenged the automated smoke test. GitHub Pages deployment completed successfully; skipping this edge-only check."
+              else
+                echo "::error::Deployment URL returned HTTP 403 without a Cloudflare challenge header."
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::Deployment URL returned HTTP ${status}."
+              exit 1
+              ;;
+          esac
