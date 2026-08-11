@@ -62,6 +62,7 @@ export default function CookieConsentBanner() {
         Optional cookies help me understand site traffic and measure marketing performance.{' '}
         <Link
           href="/privacy"
+          prefetch={false}
           className="text-ink underline decoration-border underline-offset-4 hover:decoration-ink"
         >
           Privacy policy

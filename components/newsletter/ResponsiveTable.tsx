@@ -134,7 +134,7 @@ export default function ResponsiveTable({ node }: ResponsiveTableProps) {
     <>
       {/* ── Desktop table ──────────────────────────────────────── */}
       <div
-        className="hidden md:block my-8 w-full overflow-x-auto rounded-xl border border-border-soft bg-white"
+        className="my-10 hidden w-full overflow-x-auto border-y border-border bg-white md:block"
         role="region"
         aria-label="Data table"
       >
@@ -146,7 +146,7 @@ export default function ResponsiveTable({ node }: ResponsiveTableProps) {
                   <th
                     key={i}
                     scope="col"
-                    className="text-left py-3.5 px-5 font-semibold text-sm text-text border-b border-border-subtle first:rounded-tl-xl last:rounded-tr-xl whitespace-nowrap"
+                    className="whitespace-nowrap border-b border-border-subtle px-5 py-3.5 text-left text-sm font-semibold text-text"
                   >
                     {h}
                   </th>
@@ -182,7 +182,7 @@ export default function ResponsiveTable({ node }: ResponsiveTableProps) {
             <div
               key={ri}
               role="listitem"
-              className="rounded-xl border border-border-soft bg-white p-4 space-y-3"
+              className="space-y-3 border-y border-border bg-white py-4"
             >
               {/* First cell as the card title */}
               <div className="font-semibold text-text text-[15px] leading-snug">

@@ -11,18 +11,18 @@ interface TakeawayBoxProps {
 
 export default function TakeawayBox({ title = 'The short answer', items }: TakeawayBoxProps) {
   return (
-    <div className="my-8 rounded-xl border border-brand/20 bg-brand-soft px-6 py-5">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-ink mb-3">
+    <aside className="my-12 border-y border-border py-7 sm:py-8">
+      <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-ink">
         {title}
       </p>
-      <ul className="space-y-2.5">
+      <ul className="space-y-3">
         {items.map((item, i) => (
-          <li key={i} className="flex items-start gap-3 text-[16px] leading-[1.7] text-text">
-            <CheckCircle className="w-4 h-4 text-brand-ink mt-0.5 flex-shrink-0" />
+          <li key={i} className="flex items-start gap-3 text-[17px] leading-[1.65] text-text">
+            <CheckCircle className="mt-1 h-4 w-4 flex-shrink-0 text-brand-ink" />
             <span>{item.text}</span>
           </li>
         ))}
       </ul>
-    </div>
+    </aside>
   )
 }

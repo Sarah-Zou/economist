@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { generateBreadcrumbJsonLd } from '@/lib/generateJsonLd'
 import { OG_IMAGE_HOME } from '@/lib/seo'
 import DiagnosticNoteForm from './DiagnosticNoteForm'
+import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 
 const noteContents = [
   {
@@ -92,11 +93,9 @@ export default function DiagnosticNotePage() {
           className="relative isolate border-b border-border-soft bg-surface min-h-[540px] lg:min-h-[640px]"
           aria-labelledby="diagnostic-hero-title"
         >
-          <Image
-            src="/images/diagnostic-note-hero.png"
+          <ResponsiveHeroImage
+            baseName="diagnostic-note-hero"
             alt="Thoughtful review of a pricing decision"
-            fill
-            sizes="100vw"
             className="object-cover object-[70%_center] lg:object-center"
             priority
           />

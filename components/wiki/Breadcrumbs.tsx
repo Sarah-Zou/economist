@@ -31,7 +31,11 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
             {index === items.length - 1 ? (
               <span className="font-medium text-ink">{item.name}</span>
             ) : (
-              <Link href={item.url} className="transition-colors hover:text-ink">
+              <Link
+                href={item.url}
+                prefetch={false}
+                className="transition-colors hover:text-ink"
+              >
                 {item.name}
               </Link>
             )}

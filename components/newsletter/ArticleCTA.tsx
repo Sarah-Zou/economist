@@ -18,7 +18,7 @@ export default function ArticleCTA({
 }: ArticleCTAProps) {
   if (variant === 'soft') {
     return (
-      <div className="my-8 flex items-center gap-3 text-[15px] text-text-muted">
+      <div className="my-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-l border-brand pl-5 text-[15px] text-text-muted">
         <span>{copy}</span>
         <Link
           href={href}
@@ -32,11 +32,13 @@ export default function ArticleCTA({
   }
 
   return (
-    <div className="my-12 rounded-xl border border-border-soft bg-white px-6 py-8 text-center">
-      <p className="text-[17px] text-text leading-[1.7] mb-6 max-w-[32rem] mx-auto">{copy}</p>
+    <div className="my-14 border-y border-border bg-surface px-5 py-10 sm:px-8 sm:py-12">
+      <p className="mb-6 max-w-[36rem] font-serif-playfair text-[24px] leading-[1.35] text-ink sm:text-[27px]">
+        {copy}
+      </p>
       <Link
         href={href}
-        className="inline-flex h-[3rem] min-w-[200px] items-center justify-center rounded-[12px] bg-brand px-7 text-[16px] font-semibold leading-none text-brand-on shadow-card transition-[background-color] duration-200 hover:bg-brand-ink"
+        className="inline-flex h-[3rem] min-w-[200px] items-center justify-center rounded-[8px] bg-brand px-7 text-[15px] font-semibold leading-none text-brand-on transition-[background-color] duration-200 hover:bg-brand-ink"
       >
         {buttonLabel}
       </Link>

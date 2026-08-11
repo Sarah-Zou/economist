@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import ContactForm from '@/components/ContactForm'
+import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 
 const waysToBegin = [
   {
@@ -31,11 +31,9 @@ export default function ContactPage() {
         className="relative isolate border-b border-border-soft bg-surface min-h-[540px] lg:min-h-[640px]"
         aria-labelledby="contact-hero-title"
       >
-        <Image
-          src="/images/contact-hero.png"
+        <ResponsiveHeroImage
+          baseName="contact-hero"
           alt="An open doorway leading into a quiet space"
-          fill
-          sizes="100vw"
           className="object-cover object-[70%_center] lg:object-center"
           priority
         />

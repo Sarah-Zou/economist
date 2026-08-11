@@ -1,8 +1,8 @@
 ---
 title: "Understanding Value & Customers"
 slug: "value-and-customers"
-summary: "Deep customer insights including value estimation, willingness to pay, segmentation, and customer-centric pricing strategies."
-updated: "2025-01-15"
+summary: "How to work out what a customer is worth and what they will pay: ICP, jobs to be done, value drivers, EVE, willingness-to-pay research, segmentation, and the fences that hold tiers apart."
+updated: "2026-07-30"
 level: "101"
 tags: ["pricing","saas","monetization","value","customers","segmentation"]
 canonical: "https://sarahzou.com/wiki/pricing/value-and-customers"
@@ -25,57 +25,38 @@ This category is the bridge between who you serve and what you can charge. Defin
 - **[<span id="customer-segments">Segmentation by WTP / Use Case</span>](/wiki/pricing/value-and-customers/customer-segments)**: Group customers by distinct jobs/use cases and WTP, then align packages, fences, and price points to capture more of the demand curve.
 - **[<span id="price-fences-price-discrimination">Price fences / price discrimination</span>](/wiki/pricing/value-and-customers/price-fences-price-discrimination)**: Implement enforceable criteria that separate segments so you can charge different effective prices without leakage or a fairness backlash.
 
-## Core Concepts
+## Which page should you start with?
 
-### Foundation
+Match your situation to the page that addresses it directly — these pages are sequential, but almost nobody needs to read all nine.
 
-- **Ideal Customer Profile (ICP):** The account type that gets the most value and produces the strongest acquisition, retention, and expansion economics.
-- **Customer Use Cases:** The real buying and usage context that connects your offer to concrete demand.
-- **Jobs-to-Be-Done (JTBD):** The progress customers are trying to make, so pricing and packaging map to outcomes instead of features.
-
-### Value Logic
-
-- **Value Drivers:** The economic, functional, risk, and emotional outcomes that actually move willingness to pay.
-- **Economic Value Estimation (EVE):** A method to quantify value versus alternatives and set a defendable value-based ceiling.
-- **Value Decoder framework:** A way to convert perceived value plus context into a practical price band.
-- **Willingness to Pay (WTP):** The distribution of acceptable prices across customers that guides price points and tier design.
-
-### Capture Mechanism
-
-- **Segmentation by WTP / Use Case:** Group customers with distinct value profiles so one price does not fit all.
-- **Price fences / price discrimination:** Enforceable rules that let different segments pay different effective prices without leakage.
-
-## Insights
-
-### Foundation Insight
-
-Start with [ICP](/wiki/pricing/value-and-customers/ideal-customer-profile) to decide which accounts/segments you're optimizing for (because pricing power often depends more on the customer than the product). Then make that ICP concrete with [Customer Use Cases](/wiki/pricing/value-and-customers/customer-use-cases) and [JTBD](/wiki/pricing/value-and-customers/jobs-to-be-done): use cases define the problem, context, and alternatives; JTBD sharpens it into the "progress" customers are trying to make. Together, they prevent "ICP drift," clarify why customers buy, and create the backbone for positioning, qualification, and packaging.
-
-### Value Logic Insight
-
-Once you know who/why, you translate value into price logic. [Value Drivers](/wiki/pricing/value-and-customers/value-drivers) turn feature talk into a prioritized list of outcomes (economic, risk, emotional) that actually move WTP—and they're inherently relative to the substitute. 
-
-From there, [EVE](/wiki/pricing/value-and-customers/economic-value-estimation) is your "smart-shopper" quantification engine: anchor on the next-best alternative (reference value) and stack your net differentiation value to compute a justifiable ceiling and a credible ROI narrative. [Value Decoder](/wiki/pricing/value-and-customers/value-decoder-framework) uses the same anchoring idea but is better when real-world perception and context matter (budget/income shifts, complements, environment). 
-
-[WTP](/wiki/pricing/value-and-customers/willingness-to-pay) research turns that logic into a measurable distribution so you can set price points and validate against unit economics.
-
-### Capture Mechanism Insight
-
-Finally, you design capture mechanisms so you don't leave value on the table. [Segmentation by WTP / Use Case](/wiki/pricing/value-and-customers/customer-segments) is what you do when one price can't fit: partition by jobs/use cases and WTP, then align packages and price points so you're not averaging your market. [Price fences / price discrimination](/wiki/pricing/value-and-customers/price-fences-price-discrimination) is the implementation layer: don't discount blindly—fence. Use eligibility or self-selection fences that are enforceable and minimize arbitrage, so high-WTP customers don't leak into low-price buckets.
+| Your situation | Start here | Why |
+|---|---|---|
+| "We sell to anyone who'll buy, and pricing conversations go badly" | [Ideal Customer Profile](/wiki/pricing/value-and-customers/ideal-customer-profile) | Pricing power depends more on which customer you serve than on what you built. |
+| "Two customers who look identical pay us wildly different amounts" | [Jobs to Be Done](/wiki/pricing/value-and-customers/jobs-to-be-done) | The worked example shows a 10x WTP gap between two accounts with identical firmographics. |
+| "We know who buys but not what problem we're being hired for" | [Customer Use Cases](/wiki/pricing/value-and-customers/customer-use-cases) | Pins down the context and the alternative — both inputs to every price you'll set later. |
+| "Our deck lists twelve benefits and the buyer weighs them all equally" | [Value Drivers](/wiki/pricing/value-and-customers/value-drivers) | Find the two or three drivers carrying most of the quantified value, then lead with those. |
+| "We need to defend a premium to a procurement team" | [Economic Value Estimation](/wiki/pricing/value-and-customers/economic-value-estimation) | Builds the reference-value-plus-differentiation stack that survives a spreadsheet review. |
+| "The economics justify our price but buyers still won't pay it" | [Value Decoder framework](/wiki/pricing/value-and-customers/value-decoder-framework) | Perceived value includes things EVE doesn't count — context, timing, symbolism, risk. |
+| "We picked our price by looking at competitors and rounding" | [Willingness to Pay](/wiki/pricing/value-and-customers/willingness-to-pay) | Compares Van Westendorp, Gabor-Granger, and conjoint so you pick the method that fits the question. |
+| "One price is clearly leaving money on the table" | [Segmentation by WTP / Use Case](/wiki/pricing/value-and-customers/customer-segments) | Works out what each additional price point is actually worth — and where it stops paying. |
+| "We have tiers, but everyone buys the cheap one" | [Price fences](/wiki/pricing/value-and-customers/price-fences-price-discrimination) | Tiers without enforceable fences collapse to the lowest price. This is the fix. |
 
 ## How to use this
 
-### The Ideal Iterative Workflow
+### New to value-based pricing?
 
-Pricing isn't a one-time project. It's a continuous cycle of refining logic and capturing value as market conditions evolve.
+Read in order: [ICP](/wiki/pricing/value-and-customers/ideal-customer-profile) → [JTBD](/wiki/pricing/value-and-customers/jobs-to-be-done) → [value drivers](/wiki/pricing/value-and-customers/value-drivers) → [EVE](/wiki/pricing/value-and-customers/economic-value-estimation) → [WTP](/wiki/pricing/value-and-customers/willingness-to-pay). Each one supplies an input the next one needs. Segmentation and fences come after you have a value model, not before.
 
-#### Steps
+### Working on a live pricing problem?
 
-- 01 | Refine ICP | Use Cases & JTBD
-- 02 | Map Drivers | Value Mapping
-- 03 | Quantify | EVE & Decoder
-- 04 | Measure | WTP Research
-- 05 | Capture | Segment & Fence
+1. Find your situation in the table above and read the one or two pages that match.
+2. Quantify against the buyer's actual alternative — not against your cost, and not against a competitor's list price.
+3. Decide how much of the quantified value you keep. Capturing much beyond 70% is where deals start to stall.
+4. Before adding any tier, confirm you have a [fence](/wiki/pricing/value-and-customers/price-fences-price-discrimination) that holds it.
+
+### The order these actually run in
+
+Pricing is not a one-time project. In practice this category cycles: refine ICP and jobs → map value drivers → quantify with EVE or the Value Decoder → measure WTP → segment and fence → and back, as the market moves. Teams that skip straight to segmentation without a value model end up with tiers they cannot explain to a customer.
 
 ## Related categories
 

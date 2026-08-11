@@ -2,7 +2,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Element as HastElement } from 'hast'
 import ResponsiveTable from './ResponsiveTable'
-import { normalizeHeadingText, createUniqueHeadingId, extractNodeText } from '@/lib/wikiHeadingUtils'
+import {
+  normalizeHeadingText,
+  createUniqueHeadingId,
+  extractNodeText,
+} from '@/lib/wikiHeadingUtils'
 
 export function createNewsletterMarkdownComponents() {
   const seenIds = new Map<string, number>()
@@ -14,7 +18,7 @@ export function createNewsletterMarkdownComponents() {
       return (
         <h2
           id={id}
-          className="font-serif-playfair mt-16 mb-5 scroll-mt-24"
+          className="newsletter-h2 mt-20 mb-6 scroll-mt-24 font-serif-playfair"
           {...props}
         >
           {text}
@@ -28,7 +32,7 @@ export function createNewsletterMarkdownComponents() {
       return (
         <h2
           id={id}
-          className="font-serif-playfair mt-16 mb-5 scroll-mt-24"
+          className="newsletter-h2 mt-20 mb-6 scroll-mt-24 font-serif-playfair"
           {...props}
         >
           {text}
@@ -42,7 +46,7 @@ export function createNewsletterMarkdownComponents() {
       return (
         <h3
           id={id}
-          className="font-serif-playfair text-[20px] sm:text-[22px] font-semibold text-text mt-10 mb-4 scroll-mt-24 leading-snug"
+          className="mt-12 mb-4 scroll-mt-24 font-serif-playfair text-[25px] font-medium leading-[1.2] text-ink sm:text-[29px]"
           {...props}
         >
           {text}
@@ -51,19 +55,28 @@ export function createNewsletterMarkdownComponents() {
     },
 
     h4: ({ node, children, ...props }: any) => (
-      <h4 className="font-serif-playfair text-[18px] sm:text-[19px] font-semibold text-text mt-8 mb-3 leading-snug" {...props}>
+      <h4
+        className="mt-9 mb-3 font-serif-playfair text-[21px] font-semibold leading-snug text-ink sm:text-[23px]"
+        {...props}
+      >
         {children}
       </h4>
     ),
 
     p: ({ node, children, ...props }: any) => (
-      <p className="text-[18px] leading-[1.78] text-text mb-6 last:mb-0" {...props}>
+      <p
+        className="mb-6 text-[18px] leading-[1.72] text-text last:mb-0 sm:text-[20px] sm:leading-[1.62]"
+        {...props}
+      >
         {children}
       </p>
     ),
 
     li: ({ node, children, ...props }: any) => (
-      <li className="text-[18px] leading-[1.78] text-text mb-2" {...props}>
+      <li
+        className="mb-2 text-[18px] leading-[1.72] text-text sm:text-[20px] sm:leading-[1.62]"
+        {...props}
+      >
         {children}
       </li>
     ),
@@ -123,14 +136,15 @@ export function createNewsletterMarkdownComponents() {
       </blockquote>
     ),
 
-    hr: () => (
-      <hr className="my-10 border-0 border-t border-border-soft" />
-    ),
+    hr: () => <hr className="my-10 border-0 border-t border-border-soft" />,
 
     code: ({ node, inline, className, children, ...props }: any) => {
       if (inline) {
         return (
-          <code className="bg-surface px-1.5 py-0.5 rounded text-[0.9em] font-mono text-text" {...props}>
+          <code
+            className="bg-surface px-1.5 py-0.5 rounded text-[0.9em] font-mono text-text"
+            {...props}
+          >
             {children}
           </code>
         )
@@ -193,10 +207,7 @@ export function createNewsletterMarkdownComponents() {
     ),
 
     tr: ({ node, children, ...props }: any) => (
-      <tr
-        className="even:bg-[#fafbfc] hover:bg-surface transition-colors duration-150"
-        {...props}
-      >
+      <tr className="even:bg-[#fafbfc] hover:bg-surface transition-colors duration-150" {...props}>
         {children}
       </tr>
     ),
@@ -210,7 +221,7 @@ export function createNewsletterMarkdownComponents() {
             alt={alt ?? ''}
             loading="lazy"
             decoding="async"
-            className="my-8 h-auto w-full rounded-lg shadow-card"
+            className="my-10 h-auto w-full"
           />
         )
       }
@@ -221,7 +232,7 @@ export function createNewsletterMarkdownComponents() {
           alt={alt ?? ''}
           loading="lazy"
           decoding="async"
-          className="my-8 h-auto w-full rounded-lg shadow-card"
+          className="my-10 h-auto w-full"
           {...props}
         />
       )

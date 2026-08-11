@@ -18,65 +18,25 @@ export default function TableOfContents({ items, title }: TableOfContentsProps) 
   const [activeId, setActiveId] = useState('')
 
   useEffect(() => {
-    const updateActiveSection = () => {
-      const viewportTopThird = window.innerHeight / 3
-      let currentActiveId = ''
-      let closestTop = Infinity
+    const headings = items
+      .map((item) => document.getElementById(item.id))
+      .filter((heading): heading is HTMLElement => Boolean(heading))
 
-      items.forEach((item) => {
-        const element = document.getElementById(item.id)
-        if (!element) return
-        const rect = element.getBoundingClientRect()
+    if (headings.length === 0) return
 
-        if (rect.top >= 0 && rect.top <= viewportTopThird && rect.top < closestTop) {
-          closestTop = rect.top
-          currentActiveId = item.id
-        }
-      })
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleHeading = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
 
-      if (!currentActiveId) {
-        let bestMatchId = ''
-        let bestMatchDistance = Infinity
+        if (visibleHeading?.target.id) setActiveId(visibleHeading.target.id)
+      },
+      { rootMargin: '-12% 0px -76% 0px', threshold: 0 }
+    )
 
-        items.forEach((item) => {
-          const element = document.getElementById(item.id)
-          if (!element) return
-          const rect = element.getBoundingClientRect()
-
-          if (rect.top < viewportTopThird && rect.bottom > 0) {
-            const distance = viewportTopThird - rect.top
-            if (distance < bestMatchDistance) {
-              bestMatchDistance = distance
-              bestMatchId = item.id
-            }
-          }
-        })
-
-        currentActiveId = bestMatchId
-      }
-
-      setActiveId(currentActiveId)
-    }
-
-    updateActiveSection()
-    let ticking = false
-
-    const handleScroll = () => {
-      if (ticking) return
-      window.requestAnimationFrame(() => {
-        updateActiveSection()
-        ticking = false
-      })
-      ticking = true
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', handleScroll, { passive: true })
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', handleScroll)
-    }
+    headings.forEach((heading) => observer.observe(heading))
+    return () => observer.disconnect()
   }, [items])
 
   if (items.length === 0) return null
@@ -93,6 +53,7 @@ export default function TableOfContents({ items, title }: TableOfContentsProps) 
             <Link
               key={item.id}
               href={`#${item.id}`}
+              prefetch={false}
               className={`grid grid-cols-[1.5rem_minmax(0,1fr)] gap-2 border-b py-3 text-[12px] leading-[1.45] transition-colors ${
                 isActive
                   ? 'border-brand text-brand-ink'

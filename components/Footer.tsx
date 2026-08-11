@@ -22,7 +22,7 @@ const Footer = () => {
         <div className="grid gap-12 border-t border-border-soft pt-10 md:grid-cols-[1.45fr_1fr_1fr_auto] md:gap-10">
           {/* Brand */}
           <div>
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" prefetch={false} className="flex items-center gap-3">
               <Image
                 src="/images/econnova-logo-240.webp"
                 alt="EconNova Consulting Logo"
@@ -56,7 +56,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {workLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={footerLink}>
+                  <Link href={link.href} prefetch={false} className={footerLink}>
                     {link.label}
                   </Link>
                 </li>
@@ -70,7 +70,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {resourceLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={footerLink}>
+                  <Link href={link.href} prefetch={false} className={footerLink}>
                     {link.label}
                   </Link>
                 </li>

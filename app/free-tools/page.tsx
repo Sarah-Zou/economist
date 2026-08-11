@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 import { generateBreadcrumbJsonLd } from '@/lib/generateJsonLd'
+import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 
 export const metadata: Metadata = {
   title: 'Open Research & Resources | Sarah Zou',
@@ -59,11 +59,9 @@ export default function ResourcesPage() {
           className="relative isolate border-b border-border-soft bg-surface min-h-[500px] lg:min-h-[600px]"
           aria-labelledby="resources-hero-title"
         >
-          <Image
-            src="/images/free-tools-hero.png"
+          <ResponsiveHeroImage
+            baseName="free-tools-hero"
             alt="A clean digital workspace for open research and frameworks"
-            fill
-            sizes="100vw"
             className="object-cover object-[70%_center] lg:object-center"
             priority
           />

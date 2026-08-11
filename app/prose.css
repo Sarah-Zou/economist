@@ -45,6 +45,67 @@
   position: relative;
 }
 
+/* Editorial newsletter reading system. */
+.newsletter-article-page .newsletter-body p,
+.newsletter-article-page .newsletter-body li {
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.72;
+}
+
+.newsletter-article-page .newsletter-body p {
+  margin-bottom: 1.55rem;
+}
+
+.newsletter-article-page .newsletter-h2 {
+  color: var(--color-ink);
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+}
+
+.newsletter-article-page .newsletter-body blockquote {
+  border-left-width: 1px;
+  margin: 2.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.newsletter-article-page article > .newsletter-body:first-child > p:first-child::first-letter {
+  color: var(--color-ink);
+  float: left;
+  font-family: var(--font-playfair), 'EB Garamond', Georgia, serif;
+  font-size: 3.55em;
+  line-height: 0.78;
+  margin: 0.12em 0.1em 0 0;
+}
+
+@media (min-width: 640px) {
+  .newsletter-article-page .newsletter-body p,
+  .newsletter-article-page .newsletter-body li {
+    font-size: 20px;
+    line-height: 1.62;
+  }
+
+  .newsletter-article-page .newsletter-h2 {
+    font-size: 44px;
+    line-height: 1.18;
+  }
+}
+
+@media print {
+  .newsletter-article-page details,
+  .newsletter-article-page button,
+  .newsletter-article-page a[href='/book'] {
+    display: none !important;
+  }
+
+  .newsletter-article-page header {
+    min-height: auto !important;
+  }
+}
+
 /* ─── Legacy wiki prose ───────────────────────────────────────────────────── */
 
 .prose h1,

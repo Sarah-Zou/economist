@@ -21,7 +21,7 @@ export default function DecisionMatrix({ xAxis, yAxis, cells, caption }: Decisio
       {/* ── Desktop grid ────────────────────────────────────────── */}
       <div className="hidden md:block overflow-x-auto">
         <div
-          className="grid gap-px bg-border-soft rounded-xl overflow-hidden border border-border-soft"
+          className="grid gap-px overflow-hidden border-y border-border bg-border-soft"
           style={{ gridTemplateColumns: `min-content repeat(${cols}, 1fr)` }}
           role="table"
           aria-label="Decision matrix"
@@ -78,7 +78,7 @@ export default function DecisionMatrix({ xAxis, yAxis, cells, caption }: Decisio
       {/* ── Mobile grouped layout ────────────────────────────────── */}
       <div className="md:hidden space-y-5">
         {yAxis.map((rowLabel, ri) => (
-          <div key={ri} className="rounded-xl border border-border-soft bg-white overflow-hidden">
+          <div key={ri} className="overflow-hidden border-y border-border bg-white">
             <div className="bg-surface/80 px-4 py-2.5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-ink">
                 {rowLabel}

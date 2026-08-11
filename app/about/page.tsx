@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { generateBreadcrumbJsonLd } from '@/lib/generateJsonLd'
 import { OG_IMAGE_ABOUT } from '@/lib/seo'
+import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 
 const careerChapters = [
   {
@@ -116,11 +117,9 @@ export default function AboutPage() {
           className="relative isolate border-b border-border-soft bg-surface min-h-[540px] lg:min-h-[690px]"
           aria-labelledby="about-hero-title"
         >
-          <Image
-            src="/images/about-hero.png"
+          <ResponsiveHeroImage
+            baseName="about-hero"
             alt="Sarah Zou, economist, operator, and advisor"
-            fill
-            sizes="100vw"
             className="object-cover object-[70%_top] lg:object-[80%_top]"
             priority
           />

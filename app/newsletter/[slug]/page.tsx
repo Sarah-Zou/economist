@@ -15,6 +15,7 @@ import { createNewsletterMarkdownComponents } from '@/components/newsletter/news
 import TakeawayBox from '@/components/newsletter/TakeawayBox'
 import ArticleCTA from '@/components/newsletter/ArticleCTA'
 import DecisionMatrix from '@/components/newsletter/DecisionMatrix'
+import NewsletterArticleActions from '@/components/newsletter/NewsletterArticleActions'
 import '@/app/prose.css'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -415,7 +416,7 @@ export default function NewsletterPost({ params }: { params: { slug: string } })
   // ─────────────────────────────────────────────────────────────────────────
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="newsletter-article-page min-h-screen bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -425,9 +426,46 @@ export default function NewsletterPost({ params }: { params: { slug: string } })
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <div className="max-w-[90rem] mx-auto px-5 sm:px-7 lg:px-8 pt-12 sm:pt-16 pb-20">
+      <div className="contents">
+        <header className="relative isolate border-b border-border-soft sm:min-h-[560px] lg:min-h-[620px]">
+          <div className="relative h-[250px] bg-ink sm:absolute sm:inset-0 sm:h-auto">
+            <Image
+              src={post.image}
+              alt={post.imageAlt ?? post.title}
+              fill
+              className="object-cover"
+              priority
+              sizes="100vw"
+            />
+            <div
+              className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(8,19,27,0.62)_0%,rgba(8,19,27,0.34)_48%,rgba(8,19,27,0.06)_82%,rgba(8,19,27,0)_100%)] sm:block"
+              aria-hidden="true"
+            />
+          </div>
+          <div className="relative bg-surface px-5 py-10 sm:flex sm:min-h-[560px] sm:items-end sm:bg-transparent sm:px-7 sm:py-14 lg:min-h-[620px] lg:px-8 lg:py-16">
+            <div className="mx-auto w-full max-w-container">
+              <div className="max-w-[56rem]">
+                <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-ink sm:text-white/75">
+                  Newsletter
+                </p>
+                <h1 className="max-w-[17ch] font-serif-playfair text-[40px] font-medium leading-[1.06] text-ink sm:text-[clamp(3.25rem,4.8vw,4.5rem)] sm:font-normal sm:text-white">
+                  {post.title}
+                </h1>
+                <p className="mt-6 text-[13px] text-text-muted sm:text-[14px] sm:text-white/80">
+                  <time dateTime={String(post.date).split('T')[0]}>
+                    {formatPostDate(post.date)}
+                  </time>
+                  <span className="mx-2" aria-hidden="true">
+                    |
+                  </span>
+                  Article
+                </p>
+              </div>
+            </div>
+          </div>
+        </header>
         {/* ── Article header (above hero) ──────────────────────── */}
-        <header className="max-w-[700px] mx-auto xl:mx-0 mb-8">
+        <header className="hidden">
           <p className="kicker-accent mb-4">Newsletter</p>
           <h1 className="font-serif-playfair mb-4 text-[length:clamp(2rem,1.6vw+1.3rem,3rem)]">
             {post.title}
@@ -447,25 +485,36 @@ export default function NewsletterPost({ params }: { params: { slug: string } })
         </header>
 
         {/* ── Hero image (shorter on mobile) ───────────────────── */}
-        <div className="relative w-full h-[220px] sm:h-[320px] md:h-[400px] mb-10 rounded-xl overflow-hidden">
-          <Image
-            src={post.image}
-            alt={post.imageAlt ?? post.title}
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
+        <div className="hidden" aria-hidden="true" />
 
         {/* ── Mobile collapsible TOC (xl:hidden) ───────────────── */}
+        <section className="section-shell py-10 sm:py-14 lg:py-16">
+          <div className="mx-auto max-w-[720px]">
+            <div className="flex flex-col gap-5 border-b border-border-soft pb-7 sm:flex-row sm:items-start sm:justify-between">
+              <p className="text-[15px] leading-[1.6] text-text-muted">
+                By <span className="text-text">{post.author}</span>
+              </p>
+              <NewsletterArticleActions title={post.title} />
+            </div>
+            <p className="mt-9 font-sans-inter text-[24px] font-light leading-[1.45] text-text sm:text-[28px] sm:leading-[1.42]">
+              {post.dek || post.description}
+            </p>
+          </div>
+        </section>
+
         {tocItems.length > 0 && (
-          <div className="xl:hidden mb-8 max-w-[700px] mx-auto xl:mx-0">
-            <details className="border border-border-soft rounded-xl bg-white overflow-hidden">
-              <summary className="cursor-pointer list-none px-4 py-3 text-[14px] font-semibold text-text select-none flex items-center justify-between [&::-webkit-details-marker]:hidden">
-                <span>On this page</span>
-                <span className="text-text-muted text-[12px] font-normal">tap to expand</span>
+          <div className="section-shell mb-12">
+            <details className="group mx-auto max-w-[720px] border-y border-border-soft">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+                <span>In this article</span>
+                <span className="font-normal normal-case tracking-normal text-text-subtle group-open:hidden">
+                  Show sections
+                </span>
+                <span className="hidden font-normal normal-case tracking-normal text-text-subtle group-open:inline">
+                  Hide sections
+                </span>
               </summary>
-              <div className="border-t border-border-soft px-4 pb-4 pt-2">
+              <div className="border-t border-border-soft pb-5 pt-4">
                 <TableOfContents items={tocItems} title={post.title} />
               </div>
             </details>
@@ -473,10 +522,10 @@ export default function NewsletterPost({ params }: { params: { slug: string } })
         )}
 
         {/* ── Main layout: sidebar + content ───────────────────── */}
-        <div className="flex gap-12 items-start">
+        <div className="section-shell pb-20 sm:pb-24">
           {/* Sticky desktop TOC sidebar */}
           {tocItems.length > 0 && (
-            <aside className="hidden xl:block w-64 flex-shrink-0">
+            <aside className="hidden">
               <div className="sticky top-24">
                 <TableOfContents items={tocItems} title={post.title} />
               </div>
@@ -484,7 +533,7 @@ export default function NewsletterPost({ params }: { params: { slug: string } })
           )}
 
           {/* Main content column */}
-          <div className="flex-1 min-w-0 max-w-[700px]">
+          <div className="mx-auto min-w-0 max-w-[720px]">
             {/* Article body */}
             <article>{articleConfig ? renderConfigArticle() : renderGenericArticle()}</article>
 
@@ -606,10 +655,10 @@ export default function NewsletterPost({ params }: { params: { slug: string } })
             </div>
 
             {/* ── Footer CTA button ───────────────────────────── */}
-            <div className="flex justify-center mt-10 mb-4">
+            <div className="mt-12 border-t border-border pt-8">
               <Link
                 href="/book"
-                className="inline-flex h-[3.25rem] min-w-[220px] items-center justify-center rounded-[12px] bg-brand px-8 text-[16px] font-semibold leading-none text-brand-on shadow-card transition-[background-color] duration-200 hover:bg-brand-ink"
+                className="inline-flex h-[3.25rem] min-w-[220px] items-center justify-center rounded-[8px] bg-brand px-8 text-[15px] font-semibold leading-none text-brand-on transition-[background-color] duration-200 hover:bg-brand-ink"
               >
                 Book a Free Consultation
               </Link>

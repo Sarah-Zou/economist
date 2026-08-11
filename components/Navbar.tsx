@@ -42,7 +42,7 @@ const Navbar = () => {
           }`}
         >
           {/* Name-led brand — EconNova lives in the footer and legal pages only. */}
-          <Link href="/" className="flex min-w-0 flex-col">
+          <Link href="/" prefetch={false} className="flex min-w-0 flex-col">
             <span
               className={`whitespace-nowrap font-serif-playfair text-[1.15rem] font-semibold leading-tight sm:text-[1.25rem] ${
                 hasOverlayHero ? 'text-white' : 'text-ink'
@@ -65,12 +65,18 @@ const Navbar = () => {
               Work With Me
             </Link>
             <div className="relative flex items-center group">
-              <Link href="/free-tools" className={navLinkClass} aria-haspopup="menu">
+              <Link
+                href="/free-tools"
+                prefetch={false}
+                className={navLinkClass}
+                aria-haspopup="menu"
+              >
                 Resources
               </Link>
               <div className="invisible absolute left-0 top-full mt-4 w-72 rounded-card border border-border-soft bg-white p-2 opacity-0 shadow-elevated transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                 <Link
                   href="/wiki"
+                  prefetch={false}
                   className="block rounded-[8px] px-4 py-3 text-[13px] font-semibold text-text transition-colors hover:bg-surface"
                 >
                   Wiki Library
@@ -80,6 +86,7 @@ const Navbar = () => {
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={false}
                       className="block rounded-[10px] px-3 py-2 text-[13px] text-text-muted transition-colors hover:bg-surface hover:text-ink"
                     >
                       {item.label}
@@ -90,6 +97,7 @@ const Navbar = () => {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={false}
                     className="block rounded-[8px] px-4 py-3 text-[13px] text-text-muted transition-colors hover:bg-surface hover:text-ink"
                   >
                     {item.label}
@@ -136,12 +144,14 @@ const Navbar = () => {
                 </Link>
                 <Link
                   href="/free-tools"
+                  prefetch={false}
                   className="block rounded-[8px] px-4 py-3 text-[15px] text-text-muted hover:bg-white hover:text-ink"
                 >
                   Resources
                 </Link>
                 <Link
                   href="/wiki"
+                  prefetch={false}
                   className="block rounded-[8px] px-8 py-2.5 text-[14px] font-semibold text-text hover:bg-white hover:text-ink"
                 >
                   Wiki Library
@@ -151,6 +161,7 @@ const Navbar = () => {
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={false}
                       className="block rounded-[8px] px-4 py-2.5 text-[14px] text-text-muted hover:bg-white hover:text-ink"
                     >
                       {item.label}
@@ -161,6 +172,7 @@ const Navbar = () => {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={false}
                     className="block rounded-[8px] px-8 py-2.5 text-[14px] text-text-muted hover:bg-white hover:text-ink"
                   >
                     {item.label}

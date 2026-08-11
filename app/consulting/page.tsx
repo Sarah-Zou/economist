@@ -6,6 +6,7 @@ import { brandLink, primaryButtonLg } from '@/lib/brandStyles'
 import { generateBreadcrumbJsonLd, generateServiceWithOffersJsonLd } from '@/lib/generateJsonLd'
 import { OG_IMAGE_CONSULTING } from '@/lib/seo'
 import FAQList from '@/components/FAQList'
+import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 
 const PRIMARY_CTA_HREF = '/diagnostic-note'
 const SECONDARY_CTA_HREF = '/book'
@@ -59,7 +60,7 @@ export default function ConsultingPage() {
   return <>
     <div className="consulting-editorial bg-page text-text"><main>
       <section className="relative isolate min-h-[600px] border-b border-border-soft bg-surface lg:min-h-[700px]" aria-labelledby="consulting-hero-title">
-        <Image src="/images/consulting-hero.png" alt="Rigorous commercial modeling and strategic structure" fill sizes="100vw" className="object-cover object-[70%_center] lg:object-[80%_center]" priority />
+        <ResponsiveHeroImage baseName="consulting-hero" alt="Rigorous commercial modeling and strategic structure" className="object-cover object-[70%_center] lg:object-[80%_center]" priority />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,243,237,0.98)_0%,rgba(246,243,237,0.85)_45%,rgba(246,243,237,0.3)_75%,rgba(246,243,237,0)_100%)]" aria-hidden />
         <div className="section-shell relative z-10 flex min-h-[600px] items-center pb-16 pt-32 sm:min-h-[700px] sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-48"><div className="max-w-[48rem]">
           <span className="kicker-accent">Commercial Architecture</span>

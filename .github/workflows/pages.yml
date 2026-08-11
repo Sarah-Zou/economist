@@ -58,12 +58,17 @@ jobs:
 
       - name: Verify build output
         run: |
+          set -euo pipefail
           echo "Verifying build output files..."
           ls -la out/ | head -20
           test -f out/index.html && echo "✓ index.html exists" || (echo "✗ index.html missing" && exit 1)
           test -f out/404.html && echo "✓ 404.html exists" || (echo "✗ 404.html missing - this will cause 404 errors" && exit 1)
-          test -f out/CNAME && echo "✓ CNAME exists" || echo "⚠ CNAME missing (may be OK if not using custom domain)"
-          test -f out/.nojekyll && echo "✓ .nojekyll exists" || echo "⚠ .nojekyll missing (will be created by postbuild script)"
+          test -f out/CNAME && echo "✓ CNAME exists" || (echo "✗ CNAME missing" && exit 1)
+          grep -qx "sarahzou.com" out/CNAME || (echo "✗ CNAME does not contain sarahzou.com" && exit 1)
+          test -f out/.nojekyll && echo "✓ .nojekyll exists" || (echo "✗ .nojekyll missing" && exit 1)
+
+      - name: Check performance budgets
+        run: npm run performance:budget
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -84,4 +89,12 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4 
+        uses: actions/deploy-pages@v4
+
+      - name: Verify deployed site
+        env:
+          DEPLOYMENT_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 10 "${DEPLOYMENT_URL%/}/" > /dev/null
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 10 "https://sarahzou.com/" > /dev/null
