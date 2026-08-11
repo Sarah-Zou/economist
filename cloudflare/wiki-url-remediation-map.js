@@ -101,8 +101,20 @@ export const WIKI_EXACT_301 = new Map([
     "/fundraising/term-sheets"
   ],
   [
+    "/wiki/pricing/go-to-market/distribution-channels",
+    "/wiki/go-to-market/distribution-channels"
+  ],
+  [
+    "/wiki/pricing/go-to-market/positioning",
+    "/wiki/go-to-market/positioning"
+  ],
+  [
     "/wiki/pricing/go-to-market/product-market-fit",
     "/wiki/go-to-market/product-market-fit"
+  ],
+  [
+    "/wiki/pricing/go-to-market/sales-funnel-metrics",
+    "/wiki/go-to-market/sales-funnel-metrics"
   ],
   [
     "/wiki/pricing/go-to-market/tam-sam-som",

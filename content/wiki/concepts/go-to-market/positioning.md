@@ -350,7 +350,7 @@ Above all: **positioning cannot repair missing value.** Clear framing improves c
 - [Pricing Metric / Value Metric](/wiki/pricing/models-and-metering/pricing-metric-value-metric) — chooses a charge unit that scales with customer value.
 - [Packaging](/wiki/pricing/packaging-and-bundling/packaging) — turns the position into an offer with deliberate feature, service, and limit choices.
 - [Two-Sided Markets](/wiki/economics-for-founders/two-sided-markets) — extends positioning to cross-side alternatives, value, and liquidity.
-- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc) — connects market focus and the cost of category education to capital strategy.
+- Bootstrapping vs. Venture Capital — connects market focus and the cost of category education to capital strategy. This concept is not yet published as a public fundraising page.
 
 ## Sources
 

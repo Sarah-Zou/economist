@@ -334,7 +334,7 @@ Before increasing fixed spend or signing an exclusive channel agreement:
 - [Pricing Metric and Value Metric](/wiki/pricing/models-and-metering/pricing-metric-value-metric) — align marketplace, self-serve, or partner billing with value.
 - [Marketplace Business Model](/wiki/business-models/marketplace-model) — liquidity, take rate, trust, and governance when the channel is a marketplace.
 - [Two-Sided Markets](/wiki/economics-for-founders/two-sided-markets) — cross-side effects and subsidies in platform distribution.
-- [Data Moats](/wiki/ai-economics/data-moats) — whether an intermediary blocks access to valuable customer or usage data.
+- Data Moats — whether an intermediary blocks access to valuable customer or usage data. This concept is not yet published as a public wiki page.
 
 ## Sources
 

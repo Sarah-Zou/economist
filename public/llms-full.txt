@@ -72,6 +72,14 @@ A managed service is an ongoing contractual commitment to operate a defined cust
 URL: https://sarahzou.com/wiki/pricing/business-models/marketplace-model
 A marketplace is a multi-sided business that lets independent participants find, evaluate, and transact with one another while the operator supplies the rules, trust, and transaction infrastructure.
 
+### Network Effects: How Founders Build, Measure, and Defend Them
+URL: https://sarahzou.com/wiki/pricing/economics-for-founders/network-effects
+A network effect exists when another relevant participant changes the value a user receives — a feedback loop that can strengthen, saturate, or turn negative as the network grows.
+
+### Switching Costs and Lock-In: How Founders Measure Retention Without Trapping Customers
+URL: https://sarahzou.com/wiki/pricing/economics-for-founders/switching-costs
+A switching cost is the incremental loss, effort, delay, or risk a customer expects to bear when replacing one solution with another — and lock-in exists only when those costs actually change the customer's decision.
+
 ### Two-Sided Markets: Network Effects, Liquidity, and Pricing
 URL: https://sarahzou.com/wiki/pricing/economics-for-founders/two-sided-markets
 A two-sided market connects interdependent participant groups whose participation changes the value available to the other side, making liquidity, price allocation, and governance joint operating decisions.
@@ -152,9 +160,21 @@ A startup valuation is a purpose-specific estimate or negotiated price; founders
 URL: https://sarahzou.com/wiki/pricing/fundraising/term-sheets
 A venture term sheet summarizes the proposed financing's economics, governance, and process; the headline valuation matters only in combination with dilution, preference, control, and closing conditions.
 
+### Distribution Channels: Choosing, Testing, and Scaling Routes to Market
+URL: https://sarahzou.com/wiki/pricing/go-to-market/distribution-channels
+A distribution channel is the repeatable route through which a startup reaches a defined customer, enables a purchase, delivers the offer, and supports value realization.
+
+### Positioning: Customer, Category, and Competitive Proof
+URL: https://sarahzou.com/wiki/pricing/go-to-market/positioning
+Positioning is the deliberate choice of which customers, alternatives, differentiated capabilities, provable value, and market category will frame why a product is the best choice for a specific buying situation.
+
 ### Product-Market Fit: Retention, Demand, and Proof
 URL: https://sarahzou.com/wiki/pricing/go-to-market/product-market-fit
 Product-market fit is the condition in which a defined customer segment repeatedly chooses, uses, pays for, and retains a product because it solves an important problem better than the available alternatives.
+
+### Sales Funnel and Pipeline Metrics: Conversion, Coverage, and Forecasting
+URL: https://sarahzou.com/wiki/pricing/go-to-market/sales-funnel-metrics
+Sales funnel and pipeline metrics turn customer progression into a defined system of conversion, value, time, and forecast measures that founders can use to diagnose and finance growth.
 
 ### TAM, SAM, and SOM: How to Size a Startup Market
 URL: https://sarahzou.com/wiki/pricing/go-to-market/tam-sam-som
@@ -220,6 +240,10 @@ A packaging lens that classifies features so you can design high-converting tier
 URL: https://sarahzou.com/wiki/pricing/packaging-and-bundling/packaging
 The blueprint for how to group features into distinct tiers to maximize willingness-to-pay and simplify the buying process.
 
+### Competitive Advantage and Moats: How Founders Test Defensibility
+URL: https://sarahzou.com/wiki/pricing/strategy/moats
+A competitive advantage creates superior customer or company economics; a moat is the mechanism that keeps rivals from quickly eroding it.
+
 ### Segmentation by Willingness to Pay (WTP) / Use Case
 URL: https://sarahzou.com/wiki/pricing/value-and-customers/customer-segments
 Partition customers by jobs-to-be-done and willingness to pay, then package and price to capture maximum value.
@@ -279,5 +303,5 @@ URL: https://sarahzou.com/newsletter/why-fractional-economist
 Why SaaS startups are hiring fractional chief economists and how they drive growth, pricing, and investor narrative.
 
 ---
-Generated: 2026-07-31
-Total wiki concepts: 53
+Generated: 2026-08-11
+Total wiki concepts: 59
