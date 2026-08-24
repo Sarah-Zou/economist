@@ -60,7 +60,7 @@ export default function WikiHubPage() {
         aria-labelledby="wiki-hero-title"
       >
         <Image
-          src="/images/wiki-library-hero.webp"
+          src="/images/wiki-library-hero-v3.webp"
           alt="A business research desk with reference books, highlighted articles, index cards, and subject dividers"
           fill
           sizes="100vw"
