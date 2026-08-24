@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Children, cloneElement, isValidElement, type ReactNode } from 'react'
 import {
   normalizeHeadingText,
   createUniqueHeadingId,
@@ -16,6 +17,56 @@ import {
   ArrowLeftRight,
   Target,
 } from 'lucide-react'
+
+type MarkdownTableElementProps = {
+  node?: { tagName?: string }
+  children?: ReactNode
+  'data-label'?: string
+}
+
+function getTableHeaders(children: ReactNode): string[] {
+  const headers: string[] = []
+
+  Children.forEach(children, (child) => {
+    if (!isValidElement<MarkdownTableElementProps>(child)) return
+
+    if (child.props.node?.tagName === 'th') {
+      headers.push(normalizeHeadingText(extractNodeText(child.props.children)))
+      return
+    }
+
+    if (child.props.children) {
+      headers.push(...getTableHeaders(child.props.children))
+    }
+  })
+
+  return headers
+}
+
+function addTableCellLabels(children: ReactNode, headers: string[]): ReactNode {
+  return Children.map(children, (child) => {
+    if (!isValidElement<MarkdownTableElementProps>(child)) return child
+
+    if (child.props.node?.tagName === 'tr') {
+      let cellIndex = 0
+      const labelledCells = Children.map(child.props.children, (cell) => {
+        if (!isValidElement<MarkdownTableElementProps>(cell) || cell.props.node?.tagName !== 'td') {
+          return cell
+        }
+
+        const fallbackLabel = `Column ${cellIndex + 1}`
+        const label = headers[cellIndex] || fallbackLabel
+        cellIndex += 1
+        return cloneElement(cell, { 'data-label': label })
+      })
+
+      return cloneElement(child, undefined, labelledCells)
+    }
+
+    if (!child.props.children) return child
+    return cloneElement(child, undefined, addTableCellLabels(child.props.children, headers))
+  })
+}
 
 export function createWikiMarkdownComponents() {
   const renderedHeadingIds = new Map<string, number>()
@@ -167,23 +218,27 @@ export function createWikiMarkdownComponents() {
       }
       return <code className={`font-mono text-sm ${className || ''}`.trim()} {...props} />
     },
-    table: ({ node, ...props }: any) => (
-      <div
-        className="wiki-data-table my-10 w-full max-w-full overflow-x-auto border-y border-border bg-transparent"
-        role="region"
-        aria-label="Data table"
-        tabIndex={0}
-      >
-        <table
-          className="wiki-data-table__table min-w-[620px] w-full border-separate border-spacing-0"
-          {...props}
-        />
-      </div>
-    ),
+    table: ({ node, ...props }: any) => {
+      const headers = getTableHeaders(props.children)
+      const labelledChildren = addTableCellLabels(props.children, headers)
+
+      return (
+        <div className="my-10 w-full max-w-full">
+          <div className="wiki-data-table w-full max-w-full border-y border-border bg-transparent">
+            <table
+              className="wiki-data-table__table w-full table-fixed border-separate border-spacing-0"
+              {...props}
+            >
+              {labelledChildren}
+            </table>
+          </div>
+        </div>
+      )
+    },
     thead: ({ node, ...props }: any) => <thead className="bg-surface" {...props} />,
     th: ({ node, ...props }: any) => (
       <th
-        className="whitespace-nowrap border-b border-border px-4 py-3.5 text-left text-[10px] font-semibold uppercase tracking-[0.13em] text-text-muted first:pl-4 last:pr-4 sm:px-5 sm:first:pl-5 sm:last:pr-5"
+        className="break-words border-b border-border px-3 py-3.5 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-text-muted [overflow-wrap:anywhere] sm:px-4 sm:tracking-[0.13em] sm:first:pl-4 sm:last:pr-4"
         {...props}
       />
     ),
@@ -228,17 +283,19 @@ export function createWikiMarkdownComponents() {
 
       return (
         <td
-          className="min-w-[140px] border-b border-border-soft px-4 py-4 align-top text-[15px] leading-[1.65] text-text first:pl-4 first:font-medium first:text-ink last:pr-4 sm:px-5 sm:py-5 sm:first:pl-5 sm:last:pr-5"
+          className="min-w-0 break-words border-b border-border-soft px-3 py-4 align-top text-[15px] leading-[1.65] text-text [overflow-wrap:anywhere] first:font-medium first:text-ink sm:px-4 sm:py-5 sm:first:pl-4 sm:last:pr-4"
           {...props}
         >
-          {Icon ? (
-            <div className="flex items-center gap-2">
-              <Icon className={`h-4 w-4 flex-shrink-0 ${iconColor}`} />
-              <span>{props.children}</span>
-            </div>
-          ) : (
-            props.children
-          )}
+          <div className="wiki-data-table__value min-w-0">
+            {Icon ? (
+              <div className="flex items-center gap-2">
+                <Icon className={`h-4 w-4 flex-shrink-0 ${iconColor}`} />
+                <span>{props.children}</span>
+              </div>
+            ) : (
+              props.children
+            )}
+          </div>
         </td>
       )
     },

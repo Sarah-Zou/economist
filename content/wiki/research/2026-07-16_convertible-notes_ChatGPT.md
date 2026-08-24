@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-16  
 **Priority / phase:** 5 / P1  
 **Proposed page title:** Convertible Notes: Conversion, Interest, and Founder Dilution  
-**Recommended URL:** `/wiki/fundraising/convertible-notes`  
+**Recommended URL:** `/fundraising/convertible-notes`  
 **Primary keyword:** convertible note  
 **Search intent:** Practical informational. The reader wants to understand how a startup convertible note works, how interest, valuation caps, and discounts determine conversion, how notes affect founder dilution and a priced round, what happens at maturity or an exit, and when a SAFE or priced equity round may be a better instrument.  
 **Secondary keywords:** convertible notes for startups, convertible debt, convertible note valuation cap, convertible note discount, convertible note conversion, convertible note maturity date, convertible note vs SAFE, convertible note dilution
@@ -26,6 +26,7 @@ tags: ["convertible note", "convertible debt", "fundraising", "valuation cap", "
 readingTime: 19
 lastUpdated: "2026-07-19"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/fundraising/convertible-notes"
 ---
 
 ## Snapshot (TL;DR)
@@ -396,79 +397,6 @@ That corresponds to a $10 million pre-money valuation under the simplified 6 mil
 
 This boundary helps founders run scenarios. The cap is not always the controlling benefit, and a higher next-round valuation can give the noteholder more advantage relative to the new investors.
 
-## How founders, investors, and operators use convertible notes
-
-| Role | Practical use | Decision to model |
-| --- | --- | --- |
-| Founder | Bridge to a milestone without pricing a full preferred round today | Does the cash reach a value-creating milestone with time left before maturity? |
-| Investor | Fund earlier while preserving a debt claim and receiving conversion price protection | What ownership range results under cap, discount, down-round, maturity, and exit cases? |
-| Finance operator | Maintain the note ledger, accrued interest, maturity calendar, and pro forma cap table | Are all documents and model inputs synchronized through the expected closing date? |
-| Board | Approve the financing and oversee runway, legal compliance, and future obligations | Is the amount and instrument consistent with solvency, financing strategy, and fiduciary duties? |
-| New lead investor | Price the round and diligence the outstanding stack | How much pre-closing dilution, consent work, and post-closing ownership does conversion create? |
-| Acquirer | Determine debt payoff and closing requirements | What cash, consent, or conversion is required before equity receives proceeds? |
-
-### In a pitch deck
-
-Do not place a misleading “clean” ownership chart in the appendix while notes remain outstanding. Show:
-
-- issued and fully diluted ownership today;
-- outstanding convertible principal and accrued interest;
-- a base-case as-converted cap table;
-- low and high priced-round scenarios;
-- the maturity schedule; and
-- the amount and milestone funded by the bridge.
-
-The deck does not need every legal clause, but the financial model should reconcile to the note ledger.
-
-### In fundraising strategy
-
-Work backward from the next round:
-
-1. Define the milestone a credible new lead investor needs to see.
-2. Estimate the cash and time required to reach it.
-3. Add a delay and execution buffer.
-4. Choose a maturity date beyond the expected financing window.
-5. Set a qualified-financing threshold that fits the anticipated round.
-6. Model dilution at several next-round valuations.
-7. Test what happens if the round never closes.
-
-The note should finance a transition, not merely postpone a capital-structure decision.
-
-### In pricing and unit economics
-
-A note can be sensible when it funds an experiment that resolves a key economic uncertainty: willingness to pay, gross margin, payback period, retention, or sales-cycle length. If the capital only subsidizes an unproven acquisition channel without improving the underlying economics, the next round may arrive at a weak valuation—or not arrive at all.
-
-Compare plans using milestone-adjusted dilution:
-
-`Equity cost of bridge = ownership after conversion under the expected next round`
-
-Then ask whether the additional runway creates enough enterprise value or financing probability to justify that cost. Coupon interest alone is a poor measure of the note's economic price.
-
-### In treasury and cap-table operations
-
-Maintain a note ledger with at least:
-
-- holder and contact;
-- issue and funding date;
-- principal;
-- interest rate and convention;
-- accrued interest through the current date;
-- maturity date;
-- cap;
-- discount;
-- qualified-financing threshold;
-- conversion security;
-- exit and maturity treatment;
-- security or subordination;
-- amendment threshold;
-- pro rata, MFN, warrant, and information rights;
-- board approval;
-- securities exemption and filing status;
-- executed document link; and
-- current consent status.
-
-Cooley recommends keeping a notes ledger next to the cap table because the exact share count is often unknown until conversion and accrued interest must be updated. ([Cooley GO, “Frequently Asked Questions: Convertible Debt”](https://www.cooleygo.com/frequently-asked-questions-convertible-debt/))
-
 ## Common mistakes and misinterpretations
 
 ### Calling the cap the company's current valuation
@@ -490,42 +418,6 @@ A 20% conversion discount means the note price is 80% of the new investor price.
 `1 / 0.80 = 1.25`
 
 At the same dollars invested, the note receives 25% more shares than a new investor paying the undiscounted price.
-
-### Assuming the cap and discount are cumulative
-
-They commonly operate in the alternative: calculate both prices and use the lower one. They do not normally mean “apply the cap, then take another 20% off” unless the document explicitly says so. ([Cooley GO, “Primer on Convertible Debt”](https://www.cooleygo.com/convertible-debt/))
-
-### Modeling the denominator incorrectly
-
-Using only issued founder shares can understate the denominator if options, warrants, or a pool are included. Including the new-money shares when the definition excludes them can overstate it. Copy the capitalization definition into the model and map every term.
-
-### Averaging different note tranches
-
-A $250,000 note at a $6 million cap and a $750,000 note at a $12 million cap do not equal a $1 million note at a $10.5 million weighted-average cap. Each converts under its own price, interest, and date.
-
-### Assuming maturity will “just extend”
-
-An investor may agree to extend, but the company has no automatic entitlement unless the documents provide it. Even friendly investors may seek a lower cap, added interest, a repayment premium, information rights, or other consideration.
-
-### Setting the qualified-financing threshold without the operating plan
-
-If the threshold is above the likely round, the notes may not convert. If it is too low, a small financing can trigger conversion without enough new capital to stabilize the company. Tie the threshold to a realistic financing plan.
-
-### Ignoring the note in an exit waterfall
-
-A small acquisition price does not go directly to common holders. Debt, transaction expenses, and preferred claims may absorb it first. Model the note's change-of-control clause before celebrating headline consideration.
-
-### Treating friends-and-family notes as informal IOUs
-
-A convertible note is a security even if the investor is a relative. Securities exemptions, disclosures, state law, corporate approval, conflicts, and documentation still matter. The SEC states that round labels do not create regulatory exemptions. ([SEC, “Early-Stage Investors”](https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/early-stage-investors))
-
-### Publicly advertising a private note without checking the exemption
-
-Rule 506(b) generally prohibits general solicitation. A social post or unrestricted web page describing a specific investment opportunity can be an offer. Choose the offering pathway before marketing the note. ([SEC, “General Solicitation”](https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/general-solicitation))
-
-### Using a template without reconciling the whole document set
-
-A note financing can require a term sheet, note or note purchase agreement, investor representations, board consent, stockholder or other approvals, and securities filings. Cooley's Series Seed package includes a term sheet, convertible promissory note, investor suitability questionnaire, and board consent, while warning that optional clauses require careful review. ([Cooley GO, Series Seed Convertible Note Financing Package](https://www.cooleygo.com/documents/series-seed-notes-financing-package/))
 
 ## When this breaks
 
@@ -610,14 +502,14 @@ Before investing through a note:
 
 ## Related concepts and internal-link suggestions
 
-- [How Startup Funding Works](/wiki/fundraising) — place convertible debt within the broader financing-instrument and stage map.
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a) — connect the bridge milestone to the expectations of the next priced round.
-- [SAFE Notes](/wiki/fundraising/safe-notes) — compare debt, interest, maturity, creditor priority, and conversion mechanics.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods) — distinguish a conversion cap from a priced-round valuation.
-- [Dilution and Cap Tables](/wiki/fundraising/dilution-cap-tables) — extend the worked example across option pools and multiple instruments.
-- [Term Sheets](/wiki/fundraising/term-sheets) — explain how next-round economics and governance terms interact with note conversion.
-- [Liquidation Preferences](/wiki/fundraising/liquidation-preferences) — map the payout stack after notes convert and before common receives proceeds.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc) — compare a bridge round with a capital plan that avoids institutional financing.
+- [How Startup Funding Works](/fundraising) — place convertible debt within the broader financing-instrument and stage map.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a) — connect the bridge milestone to the expectations of the next priced round.
+- [SAFE Notes](/fundraising/safe-notes) — compare debt, interest, maturity, creditor priority, and conversion mechanics.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods) — distinguish a conversion cap from a priced-round valuation.
+- [Dilution and Cap Tables](/fundraising/dilution-cap-tables) — extend the worked example across option pools and multiple instruments.
+- [Term Sheets](/fundraising/term-sheets) — explain how next-round economics and governance terms interact with note conversion.
+- [Liquidation Preferences](/fundraising/liquidation-preferences) — map the payout stack after notes convert and before common receives proceeds.
+- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc) — compare a bridge round with a capital plan that avoids institutional financing.
 
 ## Sources
 
@@ -633,11 +525,11 @@ Before investing through a note:
 
 # Recommended internal links for implementation
 
-1. `/wiki/fundraising` — anchor: **how startup funding works**
-2. `/wiki/fundraising/pre-seed-seed-series-a` — anchor: **bridge from seed to a priced round**
-3. `/wiki/fundraising/safe-notes` — anchor: **convertible note vs. SAFE**
-4. `/wiki/fundraising/startup-valuation-methods` — anchor: **valuation cap vs. company valuation**
-5. `/wiki/fundraising/dilution-cap-tables` — anchor: **model note conversion and founder dilution**
-6. `/wiki/fundraising/term-sheets` — anchor: **priced-round term sheet**
-7. `/wiki/fundraising/liquidation-preferences` — anchor: **liquidation priority after conversion**
-8. `/wiki/fundraising/bootstrapping-vs-vc` — anchor: **bridge financing vs. bootstrapping**
+1. `/fundraising` — anchor: **how startup funding works**
+2. `/fundraising/pre-seed-seed-series-a` — anchor: **bridge from seed to a priced round**
+3. `/fundraising/safe-notes` — anchor: **convertible note vs. SAFE**
+4. `/fundraising/startup-valuation-methods` — anchor: **valuation cap vs. company valuation**
+5. `/fundraising/dilution-cap-tables` — anchor: **model note conversion and founder dilution**
+6. `/fundraising/term-sheets` — anchor: **priced-round term sheet**
+7. `/fundraising/liquidation-preferences` — anchor: **liquidation priority after conversion**
+8. `/fundraising/bootstrapping-vs-vc` — anchor: **bridge financing vs. bootstrapping**

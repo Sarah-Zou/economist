@@ -259,6 +259,7 @@ export function hasPublishedConceptContent(categorySlug: string): boolean {
 
 export interface ConceptFrontmatter {
   title: string;
+  displayTitle?: string;
   metaTitle?: string;
   oneLiner?: string;
   prereqs?: string[];
@@ -325,6 +326,29 @@ export function getConceptBySlug(
     console.error(`Error reading concept ${category}/${concept}:`, error);
     return null;
   }
+}
+
+export function getPublishedConceptFileSlugs(categorySlug: string): string[] {
+  if (!isValidSlug(categorySlug)) {
+    return [];
+  }
+
+  const categoryDirectory = path.join(conceptsDirectory, categorySlug);
+  if (!fs.existsSync(categoryDirectory)) {
+    return [];
+  }
+
+  return fs
+    .readdirSync(categoryDirectory)
+    .filter((fileName) => fileName.endsWith('.md'))
+    .map((fileName) => fileName.replace(/\.md$/, ''))
+    .filter((conceptSlug) => {
+      const concept = getConceptBySlug(categorySlug, conceptSlug, {
+        includeNonPublished: true,
+      });
+      return concept?.status === 'published';
+    })
+    .sort();
 }
 
 export function getAllPublishedWikiUrls(): Set<string> {

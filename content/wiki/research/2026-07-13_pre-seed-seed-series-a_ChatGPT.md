@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-13  
 **Priority / phase:** 2 / P1  
 **Proposed page title:** Pre-Seed, Seed, and Series A: What Changes at Each Funding Stage  
-**Recommended URL:** `/wiki/fundraising/pre-seed-seed-series-a`  
+**Recommended URL:** `/fundraising/pre-seed-seed-series-a`  
 **Primary keyword:** pre-seed seed series A  
 **Search intent:** Informational and comparative with a practical founder decision. The reader wants to understand what pre-seed, seed, and Series A mean; what evidence, investors, instruments, and operating milestones usually distinguish them; and how to size and position the next round.  
 **Secondary keywords:** pre-seed vs seed, seed vs Series A, startup funding stages, Series A requirements, pre-seed funding, seed funding
@@ -26,6 +26,7 @@ tags: ["pre-seed", "seed", "Series A", "fundraising", "venture capital", "SAFE",
 readingTime: 11
 lastUpdated: "2026-07-13"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/fundraising/pre-seed-seed-series-a"
 ---
 
 ## Snapshot (TL;DR)
@@ -196,83 +197,6 @@ When a post-money valuation cap applies, a useful ownership estimate is:
 
 For several post-money SAFEs at different caps, estimate each separately and sum them. YC’s current post-money SAFE guide uses exactly this logic and warns that actual conversion can deliver more shares if the priced-round valuation is below or too close to the SAFE cap. It also explains that the priced-round new money dilutes the converted SAFEs. ([Y Combinator, Post-Money SAFE User Guide v1.1](https://www.ycombinator.com/assets/ycdc/Primer%20for%20post-money%20safe%20v1.1-2af8129e12effd9638eeab383b7309142c8f415e5cdb0bc210d573f779177a1c.pdf))
 
-## Worked example: from pre-seed SAFEs to a Series A
-
-Assume a B2B software company starts with founders holding 90% of the fully diluted capitalization and an employee pool representing 10%.
-
-### 1. Size the pre-seed round
-
-The company expects:
-
-- monthly net burn of $35,000;
-- 15 months to ship the product and convert five design partners into paid pilots;
-- $75,000 of one-time security and implementation work;
-- a $100,000 buffer; and
-- $100,000 of current unrestricted cash.
-
-`Funding need = ($35,000 x 15) + $75,000 + $100,000 - $100,000 = $600,000`
-
-The company raises $600,000 on a post-money SAFE with a $6 million valuation cap.
-
-`Estimated pre-seed SAFE ownership = $600,000 / $6,000,000 = 10%`
-
-### 2. Raise seed after reaching the milestone
-
-The company ships the product, closes paid pilots, and sees enough retained usage to fund a broader go-to-market test. It raises $1.2 million on a second post-money SAFE with a $12 million cap.
-
-`Estimated seed SAFE ownership = $1,200,000 / $12,000,000 = 10%`
-
-If both caps apply, the two SAFE groups represent an estimated 20% before the Series A new money. The pre-SAFE holder block represents 80%, allocated approximately as:
-
-- founders: `90% x 80% = 72%`;
-- employee pool and holders: `10% x 80% = 8%`;
-- SAFE holders: `20%`.
-
-### 3. Close a Series A
-
-The company later raises $5 million at a $20 million pre-money valuation.
-
-`Post-money valuation = $20 million + $5 million = $25 million`
-
-`Series A new investor ownership = $5 million / $25 million = 20%`
-
-The pre-Series A holders are diluted by 20%:
-
-| Holder group | Approximate pre-A ownership | Approximate post-A ownership |
-| --- | ---: | ---: |
-| Founders | 72.0% | 57.6% |
-| Existing employee pool / holders | 8.0% | 6.4% |
-| Converted SAFE holders | 20.0% | 16.0% |
-| Series A new investors | — | 20.0% |
-| **Total** | **100.0%** | **100.0%** |
-
-This is an educational simplification. A closing model must use the actual SAFE and note terms, conversion prices, fully diluted capitalization, option-pool increase, pro rata participation, warrants, and round documents. The lesson is that a “20% Series A” does not mean the founders lost only 20% across the financing journey.
-
-## How founders, operators, and investors use the stages in practice
-
-### Founders
-
-- **Choose the narrative:** State the round’s job in one sentence and make every deck section support it.
-- **Build the use-of-funds slide:** Connect each major spend category to a risk-retiring milestone, owner, date, and metric.
-- **Select investors by fit:** Match stage, sector, check size, follow-on reserves, decision process, board style, and value-add to the company’s needs.
-- **Model the cap table:** Compare offers on fully diluted ownership, control, liquidation economics, and future financing flexibility.
-- **Plan the downside:** Show what changes if the round closes smaller, takes longer, or the milestone slips.
-
-### Operators
-
-- Convert the fundraising milestone into a monthly hiring, product, go-to-market, and cash plan.
-- Track leading indicators before the headline target. Revenue can lag pipeline quality, activation, retained use, and implementation capacity.
-- Reforecast runway monthly and separate evidence-producing spend from activity that only increases burn.
-- Add process only where the stage requires it: financial controls, security, compliance, reporting, and decision rights should scale with risk and stakeholder count.
-
-### Investors
-
-- Underwrite the risk appropriate to the round rather than applying a generic ARR checklist.
-- Test whether the amount is enough to reach a decision-changing milestone.
-- Rebuild the fully diluted cap table and downside waterfall.
-- Examine whether the proposed hiring plan is supported by channel, retention, margin, and operational evidence.
-- Evaluate what the next investor must believe—and whether this round can realistically produce that proof.
-
 ## Common mistakes and misinterpretations
 
 ### Treating the stage as a legal status
@@ -290,22 +214,6 @@ Metrics vary by business model, sector, geography, capital intensity, and market
 ### Treating fundraising as the milestone
 
 A financing event is an input, not customer or enterprise value. YC has warned against treating round completion as company progress; the useful milestone is the measurable value created with the capital. ([Y Combinator, Fundraising Rounds Are Not Milestones](https://www.ycombinator.com/blog/fundraising-rounds-are-not-milestones/))
-
-### Scaling before repeatability
-
-Hiring salespeople does not create a sales motion. Increasing paid acquisition does not repair weak retention. If the company cannot explain where the current process works, adding capacity may scale losses rather than learning.
-
-### Ignoring cumulative SAFE dilution
-
-Each SAFE can look small in isolation. Together, multiple caps, discounts, pro rata side letters, and option-pool changes can transfer a much larger ownership share than the founder expects.
-
-### Optimizing only for valuation
-
-A higher price reduces immediate dilution only if the company can grow into the resulting expectations. Board structure, liquidation preference, option-pool treatment, protective provisions, investor quality, and financing certainty may be more consequential than a modest valuation difference.
-
-### Announcing the raise carelessly
-
-Publicly marketing a securities offering can implicate general-solicitation rules. The permitted outreach depends on the exemption. Coordinate fundraising communications with counsel before posting terms or broadly inviting investment.
 
 ## When this breaks
 
@@ -350,14 +258,14 @@ Reaching a milestone does not guarantee financing. Market conditions, fund strat
 
 ## Related concepts and internal-link suggestions
 
-- [How Startup Funding Works](/wiki/fundraising): Link from the first discussion of capital sources and financing pathways.
-- [SAFE Notes](/wiki/fundraising/safe-notes): Link from the first substantive SAFE explanation.
-- [Convertible Notes](/wiki/fundraising/convertible-notes): Link from the debt-versus-SAFE distinction.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods): Link from the pre-money and post-money formulas.
-- [Dilution & Cap Tables](/wiki/fundraising/dilution-cap-tables): Link from the worked ownership example.
-- [Term Sheets](/wiki/fundraising/term-sheets): Link from the Series A governance discussion.
-- [Liquidation Preferences](/wiki/fundraising/liquidation-preferences): Link from the warning that valuation is not the whole deal.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc): Link from the section on skipping venture stages.
+- [How Startup Funding Works](/fundraising): Link from the first discussion of capital sources and financing pathways.
+- [SAFE Notes](/fundraising/safe-notes): Link from the first substantive SAFE explanation.
+- [Convertible Notes](/fundraising/convertible-notes): Link from the debt-versus-SAFE distinction.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods): Link from the pre-money and post-money formulas.
+- [Dilution & Cap Tables](/fundraising/dilution-cap-tables): Link from the worked ownership example.
+- [Term Sheets](/fundraising/term-sheets): Link from the Series A governance discussion.
+- [Liquidation Preferences](/fundraising/liquidation-preferences): Link from the warning that valuation is not the whole deal.
+- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc): Link from the section on skipping venture stages.
 - [Product-Market Fit](/wiki/go-to-market/product-market-fit): Link from seed-stage evidence and repeatability.
 - [Burn Rate & Runway](/wiki/unit-economics/burn-rate-runway): Link from the round-sizing formula.
 - [TAM, SAM, SOM](/wiki/go-to-market/tam-sam-som): Link from the pre-seed market-wedge discussion.
@@ -377,8 +285,8 @@ Reaching a milestone does not guarantee financing. Market conditions, fund strat
 
 # Recommended internal links for implementation
 
-1. Link “market labels, not legal classifications” to the category pillar at `/wiki/fundraising` and keep the securities-law caveat near the top of the page.
-2. Link the worked example to `/wiki/fundraising/dilution-cap-tables`, `/wiki/fundraising/safe-notes`, and `/wiki/unit-economics/burn-rate-runway`.
-3. Link the Series A governance paragraph to `/wiki/fundraising/term-sheets` and `/wiki/fundraising/liquidation-preferences`.
+1. Link “market labels, not legal classifications” to the category pillar at `/fundraising` and keep the securities-law caveat near the top of the page.
+2. Link the worked example to `/fundraising/dilution-cap-tables`, `/fundraising/safe-notes`, and `/wiki/unit-economics/burn-rate-runway`.
+3. Link the Series A governance paragraph to `/fundraising/term-sheets` and `/fundraising/liquidation-preferences`.
 4. Link the seed evidence discussion to `/wiki/go-to-market/product-market-fit`; link the market-wedge discussion to `/wiki/go-to-market/tam-sam-som`.
-5. Link the “stages are optional” limitation to `/wiki/fundraising/bootstrapping-vs-vc`.
+5. Link the “stages are optional” limitation to `/fundraising/bootstrapping-vs-vc`.

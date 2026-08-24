@@ -67,10 +67,14 @@ function readWikiConcepts() {
     return entries;
   }
 
-  const standaloneConceptUrls = {
-    fundraising: {
-      'how-startup-funding-works': `${SITE}/fundraising/how-startup-funding-works`,
-    },
+  const standaloneCategoryPaths = {
+    'ai-economics': '/wiki/ai-economics',
+    'business-models': '/wiki/business-models',
+    'economics-for-founders': '/wiki/economics-for-founders',
+    fundraising: '/fundraising',
+    'go-to-market': '/wiki/go-to-market',
+    strategy: '/wiki/strategy',
+    'unit-economics': '/wiki/unit-economics',
   };
 
   for (const category of fs.readdirSync(CONCEPTS_DIR)) {
@@ -94,9 +98,11 @@ function readWikiConcepts() {
         data.oneLiner ||
         data.metaTitle ||
         `Wiki concept on ${title} in the ${category} category of the Pricing & Monetization Wiki.`;
-      const standaloneUrl = standaloneConceptUrls[category]?.[slug];
+      const standaloneBasePath = standaloneCategoryPaths[category];
       entries.push({
-        url: standaloneUrl || `${SITE}/wiki/pricing/${category}/${slug}`,
+        url: standaloneBasePath
+          ? `${SITE}${standaloneBasePath}/${slug}`
+          : `${SITE}/wiki/pricing/${category}/${slug}`,
         title,
         summary,
         category,

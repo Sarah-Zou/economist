@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-17  
 **Priority / phase:** 6 / P1  
 **Proposed page title:** Startup Valuation Methods: A Practical Founder Framework  
-**Recommended URL:** `/wiki/fundraising/startup-valuation-methods`  
+**Recommended URL:** `/fundraising/startup-valuation-methods`  
 **Primary keyword:** startup valuation methods  
 **Search intent:** Practical informational. The reader wants to understand how investors value an early-stage startup, calculate pre-money and post-money valuation, compare market, income, venture-capital, and ownership-based methods, negotiate a financing, and avoid confusing a fundraising price with a 409A common-stock valuation or a SAFE cap.  
 **Secondary keywords:** how to value a startup, pre-money vs post-money valuation, startup valuation formula, venture capital method, startup valuation multiples, 409A valuation vs preferred stock valuation
@@ -26,6 +26,7 @@ tags: ["startup valuation", "pre-money valuation", "post-money valuation", "fund
 readingTime: 17
 lastUpdated: "2026-07-19"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/fundraising/startup-valuation-methods"
 ---
 
 ## Snapshot (TL;DR)
@@ -381,17 +382,6 @@ With no debt and no separate excess-cash adjustment, the $8 million negotiated p
 
 That does not prove $8 million is correct. It shows the ownership ask and market evidence can be reconciled. The founder should still test downside retention, growth quality, customer concentration, option-pool needs, preferences, and runway.
 
-## How founders, investors, and operators use valuation
-
-| Role | Practical use | Key question |
-| --- | --- | --- |
-| Founder | Set a defensible range and ownership budget | Does the price fund the milestone without creating an unfinanceable next round? |
-| Investor | Underwrite return and downside | What ownership and security rights compensate for risk? |
-| Finance operator | Build cap-table and scenario models | Do valuation, share price, convertibles, pool, and ownership reconcile? |
-| Board | Approve financing and option grants | Is the purpose-specific valuation documented and in the company's interests? |
-| Employee | Evaluate equity compensation | What class, strike price, dilution, vesting, and exit waterfall apply? |
-| Acquirer | Price enterprise and equity | What debt, cash, preferences, and closing adjustments bridge headline value to proceeds? |
-
 ## Common mistakes and misinterpretations
 
 ### Treating a SAFE cap as the current valuation
@@ -409,26 +399,6 @@ The price per share depends on what counts as pre-financing shares. Options, the
 ### Comparing valuation without comparing security rights
 
 $10 million for 1x nonparticipating preferred is not economically identical to $10 million with participating preferred, cumulative dividends, seniority, redemption, or strong control rights.
-
-### Applying public multiples without adjustment
-
-Public peers have liquidity, scale, reporting, and different risk. Use them as evidence with explicit adjustments, not as a copy-and-paste price.
-
-### Using current ARR with a forward multiple—or vice versa
-
-Define the date and metric. “10x revenue” is meaningless without specifying trailing, current run-rate, or forward revenue and whether the output is enterprise or equity value.
-
-### Presenting DCF precision that the forecast cannot support
-
-An early-stage five-year model is a scenario. Show sensitivity to survival, growth, margin, financing, discount rate, and terminal assumptions.
-
-### Assuming a 409A value should equal the preferred round price
-
-The valuations concern different securities and purposes. Common and preferred rights differ. The 409A process must value the relevant common stock under applicable tax rules, not mechanically apply a standard discount.
-
-### Letting the last round become a valuation floor
-
-An old price can become stale. Missed milestones, market repricing, churn, or financing terms can reduce value; strong execution can increase it.
 
 ## When this breaks
 
@@ -486,14 +456,14 @@ Before negotiating valuation:
 
 ## Related concepts and internal-link suggestions
 
-- [How Startup Funding Works](/wiki/fundraising) — place valuation within the funding-stage and instrument sequence.
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a) — connect valuation evidence to stage-specific milestones.
+- [How Startup Funding Works](/fundraising) — place valuation within the funding-stage and instrument sequence.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a) — connect valuation evidence to stage-specific milestones.
 - [TAM, SAM, and SOM](/wiki/go-to-market/tam-sam-som) — ground long-term opportunity in a defensible market model.
-- [SAFE Notes](/wiki/fundraising/safe-notes) — distinguish a valuation cap from a priced valuation.
-- [Convertible Notes](/wiki/fundraising/convertible-notes) — model cap- and discount-based conversion into the round.
-- [Dilution and Cap Tables](/wiki/fundraising/dilution-cap-tables) — translate valuation and share price into ownership.
-- [Term Sheets](/wiki/fundraising/term-sheets) — compare headline valuation with option-pool, preference, and control terms.
-- [Liquidation Preferences](/wiki/fundraising/liquidation-preferences) — bridge financing value to exit proceeds.
+- [SAFE Notes](/fundraising/safe-notes) — distinguish a valuation cap from a priced valuation.
+- [Convertible Notes](/fundraising/convertible-notes) — model cap- and discount-based conversion into the round.
+- [Dilution and Cap Tables](/fundraising/dilution-cap-tables) — translate valuation and share price into ownership.
+- [Term Sheets](/fundraising/term-sheets) — compare headline valuation with option-pool, preference, and control terms.
+- [Liquidation Preferences](/fundraising/liquidation-preferences) — bridge financing value to exit proceeds.
 
 ## Sources
 
@@ -507,11 +477,11 @@ Before negotiating valuation:
 
 # Recommended internal links for implementation
 
-1. `/wiki/fundraising` — anchor: **startup funding and valuation**
-2. `/wiki/fundraising/pre-seed-seed-series-a` — anchor: **stage-specific valuation evidence**
+1. `/fundraising` — anchor: **startup funding and valuation**
+2. `/fundraising/pre-seed-seed-series-a` — anchor: **stage-specific valuation evidence**
 3. `/wiki/go-to-market/tam-sam-som` — anchor: **defensible market size**
-4. `/wiki/fundraising/safe-notes` — anchor: **SAFE cap vs. valuation**
-5. `/wiki/fundraising/convertible-notes` — anchor: **convertible note valuation cap**
-6. `/wiki/fundraising/dilution-cap-tables` — anchor: **valuation and founder dilution**
-7. `/wiki/fundraising/term-sheets` — anchor: **valuation in a venture term sheet**
-8. `/wiki/fundraising/liquidation-preferences` — anchor: **valuation vs. exit proceeds**
+4. `/fundraising/safe-notes` — anchor: **SAFE cap vs. valuation**
+5. `/fundraising/convertible-notes` — anchor: **convertible note valuation cap**
+6. `/fundraising/dilution-cap-tables` — anchor: **valuation and founder dilution**
+7. `/fundraising/term-sheets` — anchor: **valuation in a venture term sheet**
+8. `/fundraising/liquidation-preferences` — anchor: **valuation vs. exit proceeds**

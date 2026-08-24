@@ -19,13 +19,20 @@ const STANDALONE_WIKI_AREAS = [
     categorySlug: 'go-to-market',
   },
   {
+    basePath: '/wiki/strategy',
+    categorySlug: 'strategy',
+  },
+  {
     basePath: '/wiki/economics-for-founders',
     categorySlug: 'economics-for-founders',
   },
   {
+    basePath: '/wiki/ai-economics',
+    categorySlug: 'ai-economics',
+  },
+  {
     basePath: '/wiki/unit-economics',
     categorySlug: 'unit-economics',
-    includeConcepts: false,
   },
   {
     basePath: '/fundraising',

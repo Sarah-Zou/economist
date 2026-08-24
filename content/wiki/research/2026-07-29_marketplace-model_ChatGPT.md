@@ -31,7 +31,7 @@ canonical: "https://sarahzou.com/wiki/business-models/marketplace-model"
 ---
 
 <!--
-Forward-links to pages that may not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/business-models (Business Model)
 - /wiki/go-to-market/product-market-fit (Product-Market Fit)
 - /wiki/economics-for-founders/network-effects (Network Effects)
@@ -379,120 +379,6 @@ The 32% unfulfilled demand is the largest operating gap. The team should split i
 
 Each cause implies a different product, supply, pricing, or policy response. “Acquire more users” is not a diagnosis.
 
-## How founders use the model in practice
-
-### Designing the initial market wedge
-
-Choose a market cell where:
-
-- demand has a painful, recurring search or coordination problem;
-- supply is fragmented and reachable;
-- the transaction is valuable enough to support trust and payment costs;
-- quality can be screened or signaled;
-- transaction intent and completion can be observed;
-- the platform can add value after the first introduction.
-
-A wedge is not simply a small TAM. It is a place where the marketplace can become meaningfully more liquid than alternatives.
-
-### Building the go-to-market plan
-
-Identify the constrained side. If qualified supply is scarce, demand marketing can worsen the experience. If demand is scarce, onboarding more suppliers can reduce provider earnings and response rates.
-
-Sequence acquisition around the atomic transaction:
-
-1. manually recruit enough relevant supply for one market cell;
-2. generate a controlled amount of qualified demand;
-3. concierge-match to learn failure reasons;
-4. standardize the repeated workflow;
-5. automate only after the transaction and exceptions are understood;
-6. expand to adjacent cells using explicit entry thresholds.
-
-### Setting marketplace pricing
-
-Start with four questions:
-
-1. Which side receives the more measurable economic value?
-2. Which side is scarcer or more price-sensitive?
-3. Which side creates more value for the other side by joining?
-4. Which costs and liabilities does the platform assume for each transaction?
-
-Then test fee allocation, not just fee level. A buyer fee can reduce checkout conversion; a seller fee can raise offered prices, reduce availability, or increase leakage. Subscriptions may work for high-frequency suppliers but deter occasional or long-tail supply. Listing fees can screen low-intent inventory but can also shrink variety.
-
-Treat pricing experiments as market experiments. Measure both sides, completed volume, repeat, off-platform leakage, and contribution—not only revenue per transaction.
-
-### Designing payments and the merchant model
-
-Map the flow of funds before implementation:
-
-- Who is the seller to the buyer?
-- Who sets price and contract terms?
-- Who is merchant of record?
-- Who collects identity and tax information?
-- Who pays payment and payout fees?
-- Who bears refunds, disputes, fraud, and negative balances?
-- When is supplier payout released?
-- Can funds be split among multiple parties?
-- Which jurisdiction's tax, licensing, employment, insurance, and consumer rules apply?
-
-Stripe's documentation distinguishes direct charges from charges made on the platform and warns that refunds, disputes, and unrecoverable negative balances follow the chosen structure. A payment provider can supply infrastructure, but it does not make the marketplace's commercial and legal allocation decisions disappear. ([Stripe Connect risk management](https://docs.stripe.com/connect/risk-management))
-
-### Planning trust and safety
-
-Trust controls should match the expected harm:
-
-- identity and business verification;
-- credential, license, or insurance checks;
-- listing and content review;
-- device, payment, and behavioral fraud signals;
-- transaction holds or rolling reserves;
-- reviews tied to verified transactions;
-- dispute intake, evidence, appeal, and enforcement;
-- incident response and user notification;
-- audit logs and policy versioning.
-
-Every control creates friction. Measure false positives, onboarding loss, appeal outcomes, and time to resolution alongside prevented loss.
-
-### Operating the marketplace
-
-Use three dashboard layers:
-
-**Market health**
-
-- qualified demand and effective supply;
-- match, completion, cancellation, and repeat rates;
-- time to match and supplier response;
-- cell-level concentration and coverage.
-
-**Economics**
-
-- GMV, transaction revenue, and non-transaction revenue;
-- transaction and blended take rates;
-- variable cost by driver;
-- contribution per transaction and market cell;
-- demand CAC, supply CAC, and payback by cohort.
-
-**Trust and governance**
-
-- dispute, refund, chargeback, fraud, and incident rates;
-- supplier verification and enforcement outcomes;
-- buyer and supplier support contact rates;
-- off-platform leakage;
-- ranking, access, or quality exceptions.
-
-### Using the model in the pitch deck
-
-A strong marketplace traction slide can show:
-
-- the atomic transaction and initial market cell;
-- qualified demand, effective supply, and completed transactions;
-- match rate, completion rate, and median time to match;
-- buyer repeat and supplier active retention;
-- GMV, transaction revenue, take rate, and contribution;
-- evidence that liquidity or economics improve for mature cohorts or dense cells;
-- expansion logic from one successful cell to the next.
-
-Avoid a vanity-metric collage. A graph of registered users says little about whether a market exists.
-
 ## How investors evaluate a marketplace
 
 ### Is the market actually liquid?
@@ -543,38 +429,6 @@ Overall fulfillment can rise because volume shifts toward an already-dense city 
 ### Confusing GMV with revenue or cash
 
 GMV is the value exchanged in the market. Revenue is the amount the company earns under its contracts and accounting policy. Cash held before supplier payout may be restricted or payable to others. Present all three distinctly.
-
-### Maximizing take rate before creating durable value
-
-A higher fee can improve current revenue while reducing supplier availability, increasing prices, lowering conversion, or pushing transactions off-platform. Measure the full market response.
-
-### Ignoring the second CAC
-
-Supply recruiting, verification, onboarding, and activation cost money. Treating provider acquisition as a free community motion overstates unit economics.
-
-### Calling subsidies network effects
-
-Discounts can coordinate the cold start, but volume that disappears when incentives stop is not evidence of an organic reinforcing loop. Show contribution and retention after normalizing incentives.
-
-### Assuming more supply always helps
-
-Excess undifferentiated supply can reduce supplier earnings, responsiveness, and retention while increasing search cost for buyers. Optimize relevant choice and fulfillment, not maximum listing count.
-
-### Ignoring off-platform leakage
-
-Leakage is both a revenue loss and a product signal. Participants may leave because fees exceed continuing value, payment timing is poor, rules are unclear, or the platform adds nothing after discovery.
-
-### Outsourcing risk thinking to a payment provider
-
-Payment software can verify accounts, route funds, and detect fraud, but the marketplace still chooses contractual roles, refund policies, guarantees, payout timing, and enforcement. Those choices determine exposure.
-
-### Over-controlling the interaction without updating the model
-
-If the operator sets price, owns inventory, directs providers, guarantees a uniform outcome, and bears fulfillment risk, its real economics may resemble a reseller or managed service. Reclassify the cost structure and legal analysis accordingly.
-
-### Claiming a network effect without a mechanism
-
-State who creates value for whom, which metric should change, and the time horizon. “More users make the product better” is not enough.
 
 ## When this breaks: limitations and failure modes
 
@@ -654,9 +508,9 @@ If the answers depend on “scale will fix it,” the marketplace mechanism is i
 
 - [Business Models](/wiki/business-models) — use as the parent hub and compare marketplace, subscription, reseller, and service structures.
 - [Two-Sided Markets](/wiki/economics-for-founders/two-sided-markets) — explain cross-side effects, price allocation, and platform competition.
-- [Transaction-Based Pricing](/wiki/models-and-metering/transaction-based-pricing) — connect take rates and per-transaction fees to the value event.
-- [Pricing Metric (Value Metric)](/wiki/models-and-metering/pricing-metric-value-metric) — choose a measurable unit that tracks exchange value.
-- [Subscription Model](/wiki/models-and-metering/subscription-model) — distinguish supplier subscriptions from transaction monetization.
+- [Transaction-Based Pricing](/wiki/pricing/models-and-metering/transaction-based-pricing) — connect take rates and per-transaction fees to the value event.
+- [Pricing Metric (Value Metric)](/wiki/pricing/models-and-metering/pricing-metric-value-metric) — choose a measurable unit that tracks exchange value.
+- [Subscription Model](/wiki/pricing/models-and-metering/subscription-model) — distinguish supplier subscriptions from transaction monetization.
 - [Managed Services](/wiki/business-models/managed-services) — compare independent-supplier governance with operator-controlled delivery.
 - [Product-Market Fit](/wiki/go-to-market/product-market-fit) — extend product-market fit to both sides and the transaction.
 - [Network Effects](/wiki/economics-for-founders/network-effects) — test whether participation actually improves value for others.
@@ -682,12 +536,12 @@ If the answers depend on “scale will fix it,” the marketplace mechanism is i
 **Highest priority:**
 
 1. `/wiki/economics-for-founders/two-sided-markets` — anchor: “two-sided markets” or “cross-side effects.”
-2. `/wiki/models-and-metering/transaction-based-pricing` — anchor: “transaction-based pricing” or “take rate.”
-3. `/wiki/models-and-metering/pricing-metric-value-metric` — anchor: “pricing metric” or “atomic transaction.”
+2. `/wiki/pricing/models-and-metering/transaction-based-pricing` — anchor: “transaction-based pricing” or “take rate.”
+3. `/wiki/pricing/models-and-metering/pricing-metric-value-metric` — anchor: “pricing metric” or “atomic transaction.”
 4. `/wiki/business-models/managed-services` — anchor: “managed service” when discussing operator control.
-5. `/wiki/models-and-metering/subscription-model` — anchor: “supplier subscription” or “subscription model.”
+5. `/wiki/pricing/models-and-metering/subscription-model` — anchor: “supplier subscription” or “subscription model.”
 
-**Add when the scheduled pages are published:**
+**Additional related pages:**
 
 6. `/wiki/go-to-market/product-market-fit` — anchor: “marketplace product-market fit.”
 7. `/wiki/economics-for-founders/network-effects` — anchor: “network effects.”

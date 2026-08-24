@@ -4,12 +4,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getAllCategories, getConceptBySlug } from '@/lib/mdx'
 import { FUNDRAISING_WIKI_AREA, PRICING_WIKI_AREA, WIKI_AREAS } from '@/lib/wiki-areas'
-import {
-  BUSINESS_MODELS_HUB,
-  ECONOMICS_FOR_FOUNDERS_HUB,
-  GO_TO_MARKET_HUB,
-  UNIT_ECONOMICS_HUB,
-} from '@/lib/wiki-hub-data'
+import { WIKI_HUB_CONFIGS } from '@/lib/wiki-hub-data'
 import WikiLicenseFooter from '@/components/wiki/WikiLicenseFooter'
 
 export const metadata: Metadata = {
@@ -49,11 +44,12 @@ export default function WikiHubPage() {
 
   const statsByPath: Record<string, string> = {
     [PRICING_WIKI_AREA.basePath]: `${pricingCategories.length} categories · ${pricingConceptCount} concepts`,
-    [BUSINESS_MODELS_HUB.basePath]: `${BUSINESS_MODELS_HUB.calendarTopicCount} topics · ${BUSINESS_MODELS_HUB.groups.length} tracks`,
-    [GO_TO_MARKET_HUB.basePath]: `${GO_TO_MARKET_HUB.calendarTopicCount} topics · ${GO_TO_MARKET_HUB.groups.length} tracks`,
-    [ECONOMICS_FOR_FOUNDERS_HUB.basePath]: `${ECONOMICS_FOR_FOUNDERS_HUB.calendarTopicCount} topic · ${ECONOMICS_FOR_FOUNDERS_HUB.groups.length} track`,
-    [UNIT_ECONOMICS_HUB.basePath]: `${UNIT_ECONOMICS_HUB.calendarTopicCount} topics · ${UNIT_ECONOMICS_HUB.groups.length} tracks`,
     [FUNDRAISING_WIKI_AREA.basePath]: `${fundraisingConceptCount} guide · expanding library`,
+  }
+
+  for (const hub of WIKI_HUB_CONFIGS) {
+    statsByPath[hub.basePath] =
+      `${hub.topics.length} concepts · ${hub.groups.length} decision tracks`
   }
 
   return (
@@ -90,11 +86,11 @@ export default function WikiHubPage() {
               Practical, evidence-based guides for the commercial decisions that shape how a startup
               grows, earns, and funds its next stage.
             </p>
-            
+
             <div className="mt-10 border-t border-border pt-5 max-w-sm">
               <p className="kicker-muted">A working reference</p>
               <p className="mt-3 text-[15px] leading-[1.8] text-text-muted">
-                Six connected knowledge areas, organized to move from a question to the relevant
+                Eight connected knowledge areas, organized to move from a question to the relevant
                 model, trade-off, or operating metric.
               </p>
             </div>

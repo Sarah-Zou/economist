@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-18  
 **Priority / phase:** 7 / P1  
 **Proposed page title:** Dilution and Cap Tables: Model Startup Ownership Correctly  
-**Recommended URL:** `/wiki/fundraising/dilution-cap-tables`  
+**Recommended URL:** `/fundraising/dilution-cap-tables`  
 **Primary keyword:** startup dilution and cap table  
 **Search intent:** Practical informational. The reader wants to understand a startup cap table, calculate fully diluted ownership and financing dilution, model option-pool increases and converting securities, reconcile legal records, and explain post-round ownership to founders, employees, and investors.  
 **Secondary keywords:** startup cap table, equity dilution formula, fully diluted shares, option pool dilution, founder dilution, cap table modeling, pre-money option pool
@@ -26,6 +26,7 @@ tags: ["cap table", "dilution", "fully diluted shares", "option pool", "fundrais
 readingTime: 18
 lastUpdated: "2026-07-19"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/fundraising/dilution-cap-tables"
 ---
 
 ## Snapshot (TL;DR)
@@ -372,39 +373,6 @@ These are different concepts:
 
 Anti-dilution protection does not prevent all dilution. A broad-based weighted-average adjustment can protect an investor in a down round while the investor is still diluted by a normal up round.
 
-## How founders, investors, and operators use the cap table
-
-| Role | Use | Required view |
-| --- | --- | --- |
-| Founder | Plan fundraising, hiring equity, and control | Current FD, pro forma financing, exit waterfall |
-| Investor | Underwrite ownership and rights | As-converted, pro forma, preference and voting schedules |
-| Finance | Forecast dilution and accounting | Grant-level data, conversion schedule, scenario model |
-| Legal | Verify valid issuance and approvals | Charter, stock ledger, board actions, signed securities |
-| People team | Make equity offers and manage grants | Pool capacity, grant status, dated ownership estimate |
-| Board | Approve grants and financings | Reconciled current and pro forma capitalization |
-| Acquirer | Determine closing and proceeds | Legal ownership, debt, preferences, options, consents |
-
-### In the pitch deck
-
-The main deck rarely needs the full cap table. The financing appendix should show:
-
-- current fully diluted ownership by major group;
-- outstanding SAFEs, notes, and warrants;
-- the proposed raise;
-- base-case post-round ownership;
-- pool assumptions; and
-- enough detail to reconcile use of funds and runway.
-
-Never omit convertibles because “they are not shares yet.”
-
-### In employee communication
-
-Give a dated, qualified estimate:
-
-> This grant represents approximately X% of the company's fully diluted capitalization as of [date], using [defined components], before future financing or grants.
-
-Also explain vesting, exercise price, expiration, tax uncertainty, liquidity, preferences, and future dilution. Percentage alone is not value.
-
 ## Common mistakes and misinterpretations
 
 ### Using only outstanding common shares
@@ -422,30 +390,6 @@ An unissued pool has no current recipient, but it is included in many fully dilu
 ### Showing percentages without share formulas
 
 Manual percentages drift. Calculate every percentage from share counts and one labeled denominator.
-
-### Mixing legal and pro forma data
-
-Forecasted financing shares should not appear as issued. Use scenario columns and clear status fields.
-
-### Forgetting accrued note interest
-
-Interest can convert into shares. Update through the expected closing date and a delayed case.
-
-### Using one SAFE shortcut for mixed instruments
-
-Pre-money SAFEs, post-money SAFEs, notes, discounts, caps, MFNs, and warrants need instrument-level calculations.
-
-### Ignoring promised equity
-
-An offer letter, advisor agreement, or board commitment can create a commercial and legal obligation even if the grant is missing from the platform.
-
-### Confusing ownership with proceeds
-
-A founder owning 60% on an as-converted basis may receive far less than 60% of a low-value exit after debt and preferences.
-
-### Failing to reconcile the cap table before a financing
-
-Missing approvals, wrong names, unsigned grants, inconsistent share totals, or inadequate authorized shares become closing problems.
 
 ## When this breaks
 
@@ -504,13 +448,13 @@ Before a financing:
 
 ## Related concepts and internal-link suggestions
 
-- [How Startup Funding Works](/wiki/fundraising) — place ownership changes within the funding lifecycle.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods) — connect pre-money valuation to price per share.
-- [SAFE Notes](/wiki/fundraising/safe-notes) — model post-money SAFE ownership and conversion.
-- [Convertible Notes](/wiki/fundraising/convertible-notes) — add principal, interest, caps, and discounts to the model.
-- [Term Sheets](/wiki/fundraising/term-sheets) — define option-pool timing, ownership method, and security rights.
-- [Liquidation Preferences](/wiki/fundraising/liquidation-preferences) — translate cap-table shares into exit proceeds.
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a) — anticipate dilution across financing stages.
+- [How Startup Funding Works](/fundraising) — place ownership changes within the funding lifecycle.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods) — connect pre-money valuation to price per share.
+- [SAFE Notes](/fundraising/safe-notes) — model post-money SAFE ownership and conversion.
+- [Convertible Notes](/fundraising/convertible-notes) — add principal, interest, caps, and discounts to the model.
+- [Term Sheets](/fundraising/term-sheets) — define option-pool timing, ownership method, and security rights.
+- [Liquidation Preferences](/fundraising/liquidation-preferences) — translate cap-table shares into exit proceeds.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a) — anticipate dilution across financing stages.
 
 ## Sources
 
@@ -524,10 +468,10 @@ Before a financing:
 
 # Recommended internal links for implementation
 
-1. `/wiki/fundraising` — anchor: **startup funding and ownership**
-2. `/wiki/fundraising/startup-valuation-methods` — anchor: **valuation and price per share**
-3. `/wiki/fundraising/safe-notes` — anchor: **SAFE dilution**
-4. `/wiki/fundraising/convertible-notes` — anchor: **convertible note dilution**
-5. `/wiki/fundraising/term-sheets` — anchor: **option pool and fully diluted capitalization**
-6. `/wiki/fundraising/liquidation-preferences` — anchor: **cap table vs. exit waterfall**
-7. `/wiki/fundraising/pre-seed-seed-series-a` — anchor: **dilution across funding rounds**
+1. `/fundraising` — anchor: **startup funding and ownership**
+2. `/fundraising/startup-valuation-methods` — anchor: **valuation and price per share**
+3. `/fundraising/safe-notes` — anchor: **SAFE dilution**
+4. `/fundraising/convertible-notes` — anchor: **convertible note dilution**
+5. `/fundraising/term-sheets` — anchor: **option pool and fully diluted capitalization**
+6. `/fundraising/liquidation-preferences` — anchor: **cap table vs. exit waterfall**
+7. `/fundraising/pre-seed-seed-series-a` — anchor: **dilution across funding rounds**

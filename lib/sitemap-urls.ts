@@ -66,8 +66,10 @@ export function getAllSitemapEntries(): MetadataRoute.Sitemap {
     { path: '/wiki', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/wiki/pricing', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/wiki/business-models', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/wiki/strategy', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/wiki/go-to-market', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/wiki/economics-for-founders', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/wiki/ai-economics', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/wiki/unit-economics', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/fundraising', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
@@ -188,11 +190,7 @@ export function getAllSitemapEntries(): MetadataRoute.Sitemap {
         continue
       }
 
-      const conceptPath = getWikiConceptPagePath(
-        wikiArea,
-        wikiArea.categorySlug,
-        concept.id
-      )
+      const conceptPath = getWikiConceptPagePath(wikiArea, wikiArea.categorySlug, concept.id)
       if (redirectSources.has(conceptPath)) {
         continue
       }

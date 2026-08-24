@@ -31,7 +31,7 @@ canonical: "https://sarahzou.com/wiki/go-to-market/distribution-channels"
 ---
 
 <!--
-Forward-links to pages that may not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/go-to-market/sales-funnel-metrics (Sales Funnel and Pipeline Metrics)
 - /wiki/unit-economics/customer-acquisition-cost (Customer Acquisition Cost)
 - /wiki/unit-economics/cac-payback-period (CAC Payback Period)
@@ -402,55 +402,6 @@ The blended result still looks respectable, but the next tranche of spend is muc
 
 Do not declare one universal winner. Paid self-serve offers more direct learning and volume but is already showing saturation. Partners produce larger, stickier accounts in this small test but create enablement, concentration, attribution, and relationship risk. The next experiment should isolate the largest uncertainty: whether another partner cohort reproduces the quality, and whether a narrower paid audience restores marginal efficiency.
 
-## How founders, operators, and investors use channel analysis
-
-### Founders: choose the learning route before the scaling route
-
-The best initial channel often maximizes information rather than volume. Founder-led direct sales can reveal the buyer, objection, use case, price anchor, and implementation burden. A self-serve flow can reveal activation friction. A domain specialist can reveal procurement and workflow constraints.
-
-Do the manual work long enough to understand the mechanism, then decide which work can be productized, delegated, automated, or transferred to a partner. Do not outsource customer learning before the product and segment are stable enough to specify.
-
-### Operators: run a channel P&L and constraint board
-
-For each channel, maintain:
-
-- stage volumes and conditional conversion;
-- time in stage and conversion lag;
-- acquisition, enablement, fee, discount, onboarding, and support cost;
-- activation and retention cohorts;
-- contribution and cash payback;
-- seller, partner, implementation, inventory, or support capacity;
-- largest dependency and current mitigation; and
-- owner, test, budget, and next decision date.
-
-Review exceptions rather than celebrating aggregate pipeline. A channel with rising bookings and falling activation is accumulating future churn and support cost.
-
-### Investors: test whether growth is repeatable and financeable
-
-An investor can use the same model to ask:
-
-- Is growth concentrated in one partner, platform, campaign, geography, or founder?
-- Are customers acquired through the new channel retaining at the same age and margin as the original cohort?
-- Does scaling require upfront spend, inventory, receivables, implementation staff, or minimum guarantees?
-- Are channel fees recorded transparently, and is revenue presented gross or net appropriately?
-- Does the company own the renewal and expansion path?
-- What happens if the intermediary changes terms or adds a competitor?
-
-The purpose is not to punish indirect distribution. It is to distinguish efficient leverage from hidden dependency.
-
-### Pitch decks: show the mechanism and evidence
-
-A useful go-to-market slide contains:
-
-1. the initial customer and buying trigger;
-2. the route from discovery to value;
-3. the reason this channel fits the customer and offer;
-4. mature funnel, retention, and contribution evidence;
-5. capacity and marginal economics; and
-6. the next experiment or use of funds.
-
-Logos, channel names, and a large pipeline number without denominators do not show repeatability.
-
 ## Common mistakes and misinterpretations
 
 ### Treating a source label as a channel
@@ -468,42 +419,6 @@ Lead volume is useful for diagnosing the funnel. It is not the denominator for C
 ### Ignoring lag
 
 This month's spend may create next quarter's revenue. Directly dividing same-month cost by same-month customers can make a growing channel look inefficient and a shrinking channel look efficient. Use cohort matching or a lag policy.
-
-### Treating attribution as causality
-
-Last-click credit can overvalue the closing touch. Self-reported attribution can overvalue memorable touches. Data-driven models inherit the available data and rules. Use experiments where the decision is material.
-
-### Double counting sourced, influenced, and transacted revenue
-
-A partner can introduce an account, a seller can close it, and a marketplace can process the order. Define mutually exclusive sourced revenue and separate influenced and transacted measures.
-
-### Assuming partners are free sales capacity
-
-Partners require recruitment, training, certification, account mapping, content, technical support, deal operations, and economic motivation. Track active producing partners, not signed partners.
-
-### Ignoring channel conflict
-
-Direct sellers and resellers can compete for the same deal. Unclear territories, lead ownership, discount authority, or renewal rights create customer confusion and internal gaming.
-
-### Ignoring customer control and exit rights
-
-A channel can work until the startup wants to communicate directly, change price, move a customer, or terminate the relationship. Contract for data access and transition before dependence forms.
-
-### Confusing sell-in with sell-through
-
-Inventory shipped to a distributor is not the same as product purchased and retained by the end customer. Track downstream sell-through, returns, inventory aging, and end demand.
-
-### Presenting gross transaction value as revenue
-
-When another party provides the good or service, accounting may require net commission revenue rather than gross customer consideration. GMV, billings, cash collected, and recognized revenue are different metrics.
-
-### Scaling before the mechanism is stable
-
-More spend can hide poor qualification, weak activation, or a market too small for the intended company. Require retained and economic evidence before adding fixed channel capacity.
-
-### Treating compliance as a launch checklist
-
-Responsibility can survive outsourcing. The FTC says commercial email rules apply to B2B messages and that a company cannot contract away responsibility by hiring another sender. Its endorsement guidance also requires truthful reviews and disclosure of material relationships. Review the actual geography, audience, product claims, and partner activity with qualified counsel. ([FTC CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business), [FTC endorsements, influencers, and reviews](https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews))
 
 ## When this breaks: limitations and boundary conditions
 
@@ -590,7 +505,7 @@ Before increasing fixed spend or signing an exclusive channel agreement, answer:
 - Marketplace Business Model and Two-Sided Markets, when distinguishing a marketplace business from using a marketplace as a distribution channel.
 - API-as-a-Product, Hardware-as-a-Service, Managed Services, and Everything-as-a-Service, when discussing product-specific routes and cost structures.
 
-### Forward links to add when those pages exist
+### Additional related links
 
 - Go-to-Market Strategy
 - Sales Funnel and Pipeline Metrics
@@ -621,7 +536,7 @@ Before increasing fixed spend or signing an exclusive channel agreement, answer:
 
 1. **Highest-priority existing links:** Positioning, Product-Market Fit, TAM/SAM/SOM, Ideal Customer Profile, Customer Segments, Customer Use Cases, Jobs to Be Done, Value Drivers, Willingness to Pay, Pricing Metric and Value Metric, Marketplace Business Model, Two-Sided Markets, and Data Moats.
 2. **Add inbound links from:** Positioning, Product-Market Fit, TAM/SAM/SOM, Marketplace Business Model, Two-Sided Markets, API-as-a-Product, Hardware-as-a-Service, Managed Services, and Everything-as-a-Service.
-3. **Queue forward links:** Sales Funnel and Pipeline Metrics, Customer Acquisition Cost, CAC Payback Period, Contribution Margin, Cohort Analysis, Product-Led Growth, Cloud Marketplaces, and Customer Success.
+3. **Additional related links:** Sales Funnel and Pipeline Metrics, Customer Acquisition Cost, CAC Payback Period, Contribution Margin, Cohort Analysis, Product-Led Growth, Cloud Marketplaces, and Customer Success.
 
 # Short source list
 

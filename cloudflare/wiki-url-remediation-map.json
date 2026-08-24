@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-08-11T15:03:46.535Z",
+  "generatedAt": "2026-08-24T17:01:12.145Z",
   "exact301": [
     [
       "/wiki/fundraising",
       "/fundraising"
+    ],
+    [
+      "/wiki/fundraising/bootstrapping-vs-vc",
+      "/fundraising/bootstrapping-vs-vc"
     ],
     [
       "/wiki/fundraising/convertible-notes",
@@ -22,6 +26,10 @@
       "/fundraising/liquidation-preferences"
     ],
     [
+      "/wiki/fundraising/oversubscribed",
+      "/fundraising/oversubscribed"
+    ],
+    [
       "/wiki/fundraising/pre-seed-seed-series-a",
       "/fundraising/pre-seed-seed-series-a"
     ],
@@ -38,8 +46,48 @@
       "/fundraising/term-sheets"
     ],
     [
+      "/wiki/pricing/ai-economics/ai-as-a-service",
+      "/wiki/ai-economics/ai-as-a-service"
+    ],
+    [
+      "/wiki/pricing/ai-economics/ai-unit-economics",
+      "/wiki/ai-economics/ai-unit-economics"
+    ],
+    [
+      "/wiki/pricing/ai-economics/copilots-vs-agents",
+      "/wiki/ai-economics/copilots-vs-agents"
+    ],
+    [
+      "/wiki/pricing/ai-economics/data-moats",
+      "/wiki/ai-economics/data-moats"
+    ],
+    [
+      "/wiki/pricing/ai-economics/gpu-compute-economics",
+      "/wiki/ai-economics/gpu-compute-economics"
+    ],
+    [
+      "/wiki/pricing/ai-economics/inference-vs-training-costs",
+      "/wiki/ai-economics/inference-vs-training-costs"
+    ],
+    [
+      "/wiki/pricing/ai-economics/token-economics",
+      "/wiki/ai-economics/token-economics"
+    ],
+    [
+      "/wiki/pricing/business-models/advertising-model",
+      "/wiki/business-models/advertising-model"
+    ],
+    [
+      "/wiki/pricing/business-models/ai-native-business-models",
+      "/wiki/business-models/ai-native-business-models"
+    ],
+    [
       "/wiki/pricing/business-models/api-as-a-product",
       "/wiki/business-models/api-as-a-product"
+    ],
+    [
+      "/wiki/pricing/business-models/direct-to-consumer",
+      "/wiki/business-models/direct-to-consumer"
     ],
     [
       "/wiki/pricing/business-models/everything-as-a-service",
@@ -58,12 +106,88 @@
       "/wiki/business-models/marketplace-model"
     ],
     [
+      "/wiki/pricing/business-models/open-source-business-models",
+      "/wiki/business-models/open-source-business-models"
+    ],
+    [
+      "/wiki/pricing/business-models/platform-business-model",
+      "/wiki/business-models/platform-business-model"
+    ],
+    [
+      "/wiki/pricing/business-models/razor-and-blades",
+      "/wiki/business-models/razor-and-blades"
+    ],
+    [
+      "/wiki/pricing/business-models/saas",
+      "/wiki/business-models/saas"
+    ],
+    [
+      "/wiki/pricing/business-models/vertical-saas",
+      "/wiki/business-models/vertical-saas"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/behavioral-economics",
+      "/wiki/economics-for-founders/behavioral-economics"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/economies-of-scale",
+      "/wiki/economics-for-founders/economies-of-scale"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/fixed-vs-variable-costs",
+      "/wiki/economics-for-founders/fixed-vs-variable-costs"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/game-theory-price-wars",
+      "/wiki/economics-for-founders/game-theory-price-wars"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/information-asymmetry",
+      "/wiki/economics-for-founders/information-asymmetry"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/marginal-cost-marginal-revenue",
+      "/wiki/economics-for-founders/marginal-cost-marginal-revenue"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/network-effects",
+      "/wiki/economics-for-founders/network-effects"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/opportunity-cost",
+      "/wiki/economics-for-founders/opportunity-cost"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/price-elasticity",
+      "/wiki/economics-for-founders/price-elasticity"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/sunk-cost-fallacy",
+      "/wiki/economics-for-founders/sunk-cost-fallacy"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/switching-costs",
+      "/wiki/economics-for-founders/switching-costs"
+    ],
+    [
+      "/wiki/pricing/economics-for-founders/transaction-costs",
+      "/wiki/economics-for-founders/transaction-costs"
+    ],
+    [
       "/wiki/pricing/economics-for-founders/two-sided-markets",
       "/wiki/economics-for-founders/two-sided-markets"
     ],
     [
+      "/wiki/pricing/economics-for-founders/winner-take-all-dynamics",
+      "/wiki/economics-for-founders/winner-take-all-dynamics"
+    ],
+    [
       "/wiki/pricing/fundraising",
       "/fundraising"
+    ],
+    [
+      "/wiki/pricing/fundraising/bootstrapping-vs-vc",
+      "/fundraising/bootstrapping-vs-vc"
     ],
     [
       "/wiki/pricing/fundraising/convertible-notes",
@@ -82,6 +206,10 @@
       "/fundraising/liquidation-preferences"
     ],
     [
+      "/wiki/pricing/fundraising/oversubscribed",
+      "/fundraising/oversubscribed"
+    ],
+    [
       "/wiki/pricing/fundraising/pre-seed-seed-series-a",
       "/fundraising/pre-seed-seed-series-a"
     ],
@@ -98,12 +226,28 @@
       "/fundraising/term-sheets"
     ],
     [
+      "/wiki/pricing/go-to-market/cloud-marketplaces",
+      "/wiki/go-to-market/cloud-marketplaces"
+    ],
+    [
+      "/wiki/pricing/go-to-market/customer-success",
+      "/wiki/go-to-market/customer-success"
+    ],
+    [
       "/wiki/pricing/go-to-market/distribution-channels",
       "/wiki/go-to-market/distribution-channels"
     ],
     [
+      "/wiki/pricing/go-to-market/land-and-expand",
+      "/wiki/go-to-market/land-and-expand"
+    ],
+    [
       "/wiki/pricing/go-to-market/positioning",
       "/wiki/go-to-market/positioning"
+    ],
+    [
+      "/wiki/pricing/go-to-market/product-led-growth",
+      "/wiki/go-to-market/product-led-growth"
     ],
     [
       "/wiki/pricing/go-to-market/product-market-fit",
@@ -114,8 +258,100 @@
       "/wiki/go-to-market/sales-funnel-metrics"
     ],
     [
+      "/wiki/pricing/go-to-market/sales-led-vs-product-led",
+      "/wiki/go-to-market/sales-led-vs-product-led"
+    ],
+    [
       "/wiki/pricing/go-to-market/tam-sam-som",
       "/wiki/go-to-market/tam-sam-som"
+    ],
+    [
+      "/wiki/pricing/strategy/blue-ocean-strategy",
+      "/wiki/strategy/blue-ocean-strategy"
+    ],
+    [
+      "/wiki/pricing/strategy/build-buy-partner",
+      "/wiki/strategy/build-buy-partner"
+    ],
+    [
+      "/wiki/pricing/strategy/crossing-the-chasm",
+      "/wiki/strategy/crossing-the-chasm"
+    ],
+    [
+      "/wiki/pricing/strategy/first-mover-advantage",
+      "/wiki/strategy/first-mover-advantage"
+    ],
+    [
+      "/wiki/pricing/strategy/flywheel-effects",
+      "/wiki/strategy/flywheel-effects"
+    ],
+    [
+      "/wiki/pricing/strategy/moats",
+      "/wiki/strategy/moats"
+    ],
+    [
+      "/wiki/pricing/strategy/platform-strategy",
+      "/wiki/strategy/platform-strategy"
+    ],
+    [
+      "/wiki/pricing/strategy/vertical-integration",
+      "/wiki/strategy/vertical-integration"
+    ],
+    [
+      "/wiki/pricing/unit-economics/arr-mrr",
+      "/wiki/unit-economics/arr-mrr"
+    ],
+    [
+      "/wiki/pricing/unit-economics/burn-multiple",
+      "/wiki/unit-economics/burn-multiple"
+    ],
+    [
+      "/wiki/pricing/unit-economics/burn-rate-runway",
+      "/wiki/unit-economics/burn-rate-runway"
+    ],
+    [
+      "/wiki/pricing/unit-economics/cac-payback-period",
+      "/wiki/unit-economics/cac-payback-period"
+    ],
+    [
+      "/wiki/pricing/unit-economics/churn-rate",
+      "/wiki/unit-economics/churn-rate"
+    ],
+    [
+      "/wiki/pricing/unit-economics/cohort-analysis",
+      "/wiki/unit-economics/cohort-analysis"
+    ],
+    [
+      "/wiki/pricing/unit-economics/contribution-margin",
+      "/wiki/unit-economics/contribution-margin"
+    ],
+    [
+      "/wiki/pricing/unit-economics/customer-acquisition-cost",
+      "/wiki/unit-economics/customer-acquisition-cost"
+    ],
+    [
+      "/wiki/pricing/unit-economics/customer-lifetime-value",
+      "/wiki/unit-economics/customer-lifetime-value"
+    ],
+    [
+      "/wiki/pricing/unit-economics/gross-margin",
+      "/wiki/unit-economics/gross-margin"
+    ],
+    [
+      "/wiki/pricing/unit-economics/ltv-cac-ratio",
+      "/wiki/unit-economics/ltv-cac-ratio"
+    ],
+    [
+      "/wiki/pricing/unit-economics/magic-number",
+      "/wiki/unit-economics/magic-number"
+    ],
+    [
+      "/wiki/pricing/unit-economics/net-revenue-retention",
+      "/wiki/unit-economics/net-revenue-retention"
+    ],
+    [
+      "/wiki/pricing/unit-economics/rule-of-40",
+      "/wiki/unit-economics/rule-of-40"
     ]
   ],
   "exact410": [

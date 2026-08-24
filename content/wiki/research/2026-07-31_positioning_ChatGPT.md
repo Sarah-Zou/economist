@@ -31,7 +31,7 @@ canonical: "https://sarahzou.com/wiki/go-to-market/positioning"
 ---
 
 <!--
-Forward-links to pages that may not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/go-to-market/distribution-channels (Distribution Channels)
 - /wiki/go-to-market/sales-funnel-metrics (Sales Funnel and Pipeline Metrics)
 - /wiki/unit-economics/customer-acquisition-cost (Customer Acquisition Cost)
@@ -442,73 +442,6 @@ Before scaling, the founders should:
 
 For causal copy or campaign tests, hold other variables constant. Google's current experiments guidance recommends a clear hypothesis, one variable at a time, one or two success metrics chosen in advance, and stable base-campaign conditions so the driver of the result remains interpretable. ([Google Ads, "Test with confidence with the Experiments page"](https://support.google.com/google-ads/answer/7281575?hl=en))
 
-## How founders, operators, and investors use positioning
-
-### Founders: allocate the next unit of attention
-
-Use the position to reject work as well as choose work. A request is strategically relevant when it improves the chosen capability, proof, segment, buying process, or delivery economics. A large logo can still be a distraction if the customer requires a different position and custom product.
-
-Review positioning during founder-led sales. Ask every serious prospect what they use now, why change is urgent, who owns the outcome, how they compare options, what proof reduces risk, and what would make the project fail.
-
-### Product: choose depth over feature accumulation
-
-The roadmap should reinforce the value mechanism. If source-cited, approval-controlled answers are the differentiation, product work on evidence freshness, permissions, auditability, and export reliability may matter more than a general chatbot.
-
-Measure whether new capabilities improve the promised outcome for the target segment. Shipping more features does not strengthen a position if customers cannot connect them to value.
-
-### Marketing: build a message house from evidence
-
-Translate the positioning thesis into:
-
-- a category and short description;
-- the primary customer problem and trigger;
-- two or three value pillars;
-- proof points for each pillar;
-- the alternative and differentiated capability;
-- audience-specific objections and responses; and
-- claims that must not be used without qualification.
-
-Atlassian's current messaging-house template follows a similar operating structure: positioning statement, target audience, value pillars, customer pain points, and product proof points. ([Atlassian, "Messaging house"](https://www.atlassian.com/dam/jcr%3Ab0e52606-f145-418c-bcbf-2369b68234ea/Messaging%20House.pdf))
-
-### Sales: qualify around the position
-
-Discovery should test whether the account is in the buying situation the position assumes. Sales should capture:
-
-- trigger and deadline;
-- current alternative;
-- cost or risk of the status quo;
-- decision roles and budget;
-- required proof;
-- technical prerequisites;
-- reason won or lost; and
-- discount reason.
-
-This creates evidence for product and marketing instead of reducing win/loss analysis to a generic reason code such as "price."
-
-### Pricing: anchor to the right alternative and value
-
-Use the position to identify the reference value, but validate with research. If the product replaces 40 hours of scarce security and sales-engineering work and shortens a revenue-blocking cycle, the relevant value is not merely the price of a generic AI seat.
-
-Do not automatically capture the full estimated value. Consider alternatives, uncertainty, implementation cost, switching risk, bargaining power, competitive response, and the surplus the customer needs to justify action.
-
-### Customer success: make the promise operational
-
-Onboarding should reach the value event named in the position. The success plan should track the same metric used in the claim. If sales promises a 30-day reduction in questionnaire cycle time but customer success tracks only logins, the company cannot learn whether the position is true.
-
-### Investors: test whether the narrative matches behavior
-
-Investors can ask:
-
-- Do wins come from the named segment?
-- Is the stated alternative present in real decisions?
-- Does the differentiated capability affect the outcome?
-- Are claims supported by customer and product evidence?
-- Do price realization, CAC, retention, and margin improve in the target segment?
-- Can the wedge expand without abandoning the source of advantage?
-- Would an incumbent neutralize the difference cheaply?
-
-Box's fiscal 2026 Form 10-K illustrates why the comparison set can expand as a product expands: Box identifies competition across content management, file sharing, collaboration, e-signature, workflow automation, AI, and security and governance. ([Box, Fiscal 2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/1372612/000119312526098466/box-20260131.htm)) A startup should expect its alternatives and category expectations to change as use cases broaden.
-
 ## A practical positioning test plan
 
 ### Phase 1: evidence collection
@@ -585,46 +518,6 @@ Technical similarity does not prove substitution. Look at what customers actuall
 ### Treating "do nothing" as no competitor
 
 No action often wins because change carries implementation cost, political risk, procurement burden, or uncertain value. The position must explain why acting now is better than delay.
-
-### Using a feature as value
-
-"Uses generative AI" describes an input. It does not state whether the customer saves time, reduces error, earns revenue, avoids risk, or improves experience.
-
-### Claiming universal superiority
-
-"Best," "only," "fastest," and "most accurate" create proof obligations and often hide the boundary within which the claim might be true. GitLab's public messaging guidance explicitly avoids "first" and "only" because they are difficult to prove. ([GitLab](https://handbook.gitlab.com/handbook/marketing/brand-and-product-marketing/product-and-solution-marketing/messaging/))
-
-### Letting testimonials substitute for evidence
-
-A vivid customer quote can communicate value, but it does not automatically substantiate an objective performance claim. The FTC requires a reasonable basis for objective advertising claims. Its 2024 rule also prohibits specified fake or false reviews and testimonials, sentiment-conditioned review incentives, certain undisclosed insider reviews, and review suppression practices. ([FTC advertising substantiation policy](https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation); [FTC final review and testimonial rule announcement](https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials))
-
-### Optimizing for response rather than customer quality
-
-A broad AI message may generate more leads while lowering activation, price, retention, or margin. Follow cohorts through realized value and economics.
-
-### Confusing a vertical label with an ICP
-
-"Healthcare" or "fintech" is rarely sufficient. Buyers inside the same industry may have different triggers, regulations, systems, alternatives, and willingness to pay.
-
-### Choosing a new category to avoid competition
-
-Inventing a category can increase education cost without eliminating alternatives. Customers still allocate budget away from something. Category creation requires proof that the new frame is useful, not just novel.
-
-### Copying an incumbent's position
-
-An incumbent may win through brand, installed base, distribution, procurement status, integrations, or bundling. Repeating its category claim without those assets puts the startup in a comparison it cannot win.
-
-### Ignoring service and implementation
-
-The position may promise a product outcome that is actually delivered by founder labor or custom work. Include onboarding, review, integration, support, and exceptions in the mechanism and margin.
-
-### Repositioning after every lost deal
-
-One loss is evidence, not a mandate. Review patterns across comparable decisions. Separate position, product gap, price, timing, procurement, trust, and sales execution.
-
-### Using the investor story as the customer story
-
-Investors may care about a platform, category expansion, and market size. An initial buyer may care only about resolving a specific urgent workflow. The narratives should be consistent, but not identical.
 
 ## When this breaks: limitations and failure modes
 
@@ -734,7 +627,7 @@ Clear framing can improve comprehension and comparison. It cannot create a neede
 - [Pricing Metric / Value Metric](/wiki/pricing/models-and-metering/pricing-metric-value-metric): chooses a charge unit that scales with customer value.
 - [Packaging](/wiki/pricing/packaging-and-bundling/packaging): turns the position into an offer with deliberate feature, service, and limit choices.
 - [Two-Sided Markets](/wiki/economics-for-founders/two-sided-markets): extends positioning to cross-side alternatives, value, and liquidity.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc): connects market focus and the cost of category education to capital strategy.
+- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc): connects market focus and the cost of category education to capital strategy.
 
 ## Sources used
 
@@ -768,8 +661,8 @@ Clear framing can improve comprehension and comparison. It cannot create a neede
 | Pricing Metric / Value Metric | `/wiki/pricing/models-and-metering/pricing-metric-value-metric` | Existing page; link from commercial model |
 | Packaging | `/wiki/pricing/packaging-and-bundling/packaging` | Existing page; link from offer design |
 | Two-Sided Markets | `/wiki/economics-for-founders/two-sided-markets` | Existing page; link from marketplace limitations |
-| Bootstrapping vs. Venture Capital | `/wiki/fundraising/bootstrapping-vs-vc` | Existing page; link from capital and category-education discussion |
-| Distribution Channels | `/wiki/go-to-market/distribution-channels` | Forward link; use after the page exists |
-| Sales Funnel and Pipeline Metrics | `/wiki/go-to-market/sales-funnel-metrics` | Forward link; use from the funnel-measurement section after publication |
-| Customer Acquisition Cost | `/wiki/unit-economics/customer-acquisition-cost` | Forward link; use from CAC and payback formulas |
-| Contribution Margin | `/wiki/unit-economics/contribution-margin` | Forward link; use from the worked example and economic guardrails |
+| Bootstrapping vs. Venture Capital | `/fundraising/bootstrapping-vs-vc` | Existing page; link from capital and category-education discussion |
+| Distribution Channels | `/wiki/go-to-market/distribution-channels` | Use in channel-message fit analysis |
+| Sales Funnel and Pipeline Metrics | `/wiki/go-to-market/sales-funnel-metrics` | Use in funnel measurement |
+| Customer Acquisition Cost | `/wiki/unit-economics/customer-acquisition-cost` | Use in CAC and payback formulas |
+| Contribution Margin | `/wiki/unit-economics/contribution-margin` | Use in the worked example and economic guardrails |

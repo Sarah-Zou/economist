@@ -31,11 +31,11 @@ canonical: "https://sarahzou.com/wiki/business-models/hardware-as-a-service"
 ---
 
 <!--
-Forward-links to pages that do not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/business-models/api-as-a-product (API-as-a-Product)
 - /wiki/unit-economics/gross-margin (Gross Margin)
 - /wiki/unit-economics/customer-acquisition-cost (Customer Acquisition Cost)
-- /wiki/economics-and-metrics/recurring-revenue-arr (Recurring Revenue and ARR)
+- /wiki/unit-economics/arr-mrr (Recurring Revenue and ARR)
 -->
 
 ## Snapshot (TL;DR)
@@ -301,74 +301,6 @@ The conclusion is not "raise price" by default. The founder has six levers:
 5. improve recovery and redeployment yield; or
 6. target a segment with greater measurable value and willingness to pay.
 
-## How founders, operators, and investors use the model
-
-### Founders: design the offer and financing together
-
-Before launch, founders should decide:
-
-- whether the company, customer, or financing partner owns the asset;
-- how much deployment cash the customer pays;
-- the minimum term and early-termination amount;
-- whether a returned unit can be securely and economically redeployed;
-- which service and failure risks the company can control;
-- whether usage or outcome pricing is measurable and auditable; and
-- how many months of growth the balance sheet can fund.
-
-The pitch deck should not present HaaS as "SaaS multiples plus a device." Show the cash bridge from order to activation to payback, cohort NPV, hardware financing requirement, failure data, and downside sensitivity. If debt or asset-backed financing is planned, explain when receivables or devices become financeable and who bears customer, technology, and residual risk.
-
-### Operators: run an installed-base system, not just a shipment system
-
-Operations needs a device ledger joined to customer, contract, firmware, service, billing, and accounting records. Every serial number should have a current state, location or custodian, activation date, entitlement, software version, warranty status, incidents, and expected end-of-life action.
-
-A useful weekly operating view includes:
-
-- ordered, available, allocated, shipped, installed, and activated units;
-- activation lead time and first-time installation success;
-- active and billable units by cohort;
-- device uptime, connectivity, and data completeness;
-- failures and replacements per 1,000 device-months;
-- remote resolution, truck-roll rate, and cost per incident;
-- patch eligibility and patch coverage by version;
-- suspended, lost, returned, refurbishing, redeployed, and retired units;
-- inventory age, safety stock, and obsolete stock; and
-- billed usage reconciled to device telemetry.
-
-Do not let CRM, inventory, device management, help desk, and billing each maintain a different definition of "active."
-
-### Finance: forecast deployment cohorts and cash gaps
-
-Finance should build a cohort schedule with unit volume, deployment cash, activation lag, invoicing terms, collections, operating contribution, failure curve, active-life curve, and residual value. Reconcile that schedule to the P&L, balance sheet, and cash-flow statement.
-
-The minimum board dashboard should include:
-
-- net deployment cash per activation;
-- gross and net hardware cash payback;
-- recurring revenue and contribution per active unit;
-- economic contribution margin by cohort and product revision;
-- 12-, 24-, and 36-month cohort NPV;
-- logo, unit, and revenue retention;
-- failure, loss, return, refurbish, and redeploy rates;
-- inventory days and committed component purchases;
-- monthly cash required for planned activations; and
-- concentration by manufacturer, carrier, installer, and customer.
-
-### Investors: distinguish recurring quality from capital intensity
-
-Investors will ask whether growth makes cash generation better or worse. Expect diligence on:
-
-- what percentage of recurring revenue is contractually committed;
-- whether the customer can cancel before device payback;
-- how hardware cost is classified and amortized;
-- which costs sit above and below reported gross profit;
-- whether failure and service reserves match observed cohorts;
-- whether residual value has been realized in cash;
-- whether inventory and activation cash scale faster than recurring revenue;
-- whether customer value creates pricing power beyond financing convenience; and
-- whether third-party lenders can fund mature deployments without recourse to the startup.
-
-Good HaaS can create durable relationships and high-lifetime-value cohorts. Weak HaaS can be negative-margin hardware leasing funded with venture equity and described as ARR.
-
 ## Common mistakes and misinterpretations
 
 ### "The hardware is free"
@@ -386,30 +318,6 @@ Direct cost may include device amortization or depreciation, cloud, cellular ser
 ### Matching price to the device instead of customer value
 
 "Device cost divided by 36 months plus markup" is cost recovery, not value-based pricing. Measure avoided loss, labor, downtime, compliance work, or increased output. Use cost as a floor and customer value as the ceiling.
-
-### Setting the term shorter than realistic payback
-
-An average payback of 14 months does not fit a cancellable 12-month contract. Payback must survive discounts, activation delay, failure, and early exits—not only the average unit.
-
-### Assuming returned devices equal residual value
-
-A unit has value only after recovery, shipping, inspection, cleaning, repair, data wiping, recertification, storage, matching to a new customer, and redeployment. Track realized net cash and time-to-redeploy by product revision.
-
-### Promising outcomes before controlling the system
-
-Do not guarantee uptime, energy savings, yield, or loss reduction when site conditions, customer behavior, maintenance access, upstream connectivity, or input quality drive the result. Begin with an access or availability promise and move toward outcomes as evidence and control improve.
-
-### Leaving ownership and data rights ambiguous
-
-Contracts should say who owns the device, data, derived insights, and improvements; who may access or export data; what happens at termination; and who is responsible for removal and deletion. The EU Data Act already gives users of connected products important access and sharing rights, including for rented or leased products. ([Regulation (EU) 2023/2854](https://eur-lex.europa.eu/eli/reg/2023/2854/oj?locale=en))
-
-### Treating security support as optional overhead
-
-An unpatchable deployed fleet is an operating liability. Budget for signed updates, vulnerability intake, component inventory, support communication, fleet observability, and secure decommissioning before pricing the service.
-
-### Scaling shipments before proving the service loop
-
-A pilot should validate installation, activation, telemetry, billing, support, failure, and recovery—not merely that a device can function in a demo. Scaling an incomplete loop multiplies field exceptions and working-capital exposure.
 
 ## When this breaks
 
@@ -490,7 +398,7 @@ Outcome contracts work when results are measurable, attributable, and materially
 - [Value-Based Pricing](/wiki/pricing/foundations/value-based-pricing): quantify avoided cost and operating value rather than pricing from device cost alone.
 - [Bundling](/wiki/pricing/packaging-and-bundling/bundling): decide which hardware, software, support, and services belong in the base package.
 - [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc): connect asset intensity and growth cash needs to financing strategy.
-- **Forward link:** `/wiki/business-models/api-as-a-product` for device APIs, integrations, metering, and external developer contracts once that draft is published.
+- **Related link:** `/wiki/business-models/api-as-a-product` for device APIs, integrations, metering, and external developer contracts.
 
 ## Sources
 
@@ -519,4 +427,4 @@ Outcome contracts work when results are measurable, attributable, and materially
 - `/wiki/pricing/models-and-metering/usage-based-pricing` — consumption meters and overages
 - `/wiki/pricing/packaging-and-bundling/bundling` — hardware-software-service bundle design
 - `/fundraising/bootstrapping-vs-vc` — capital intensity and financing strategy
-- `/wiki/business-models/api-as-a-product` — forward link after publication
+- `/wiki/business-models/api-as-a-product` — device APIs, integrations, and metering

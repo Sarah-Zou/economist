@@ -14,7 +14,13 @@ export interface WikiHubGroup {
 }
 
 export interface WikiHubConfig {
-  slug: 'business-models' | 'go-to-market' | 'economics-for-founders' | 'unit-economics'
+  slug:
+    | 'business-models'
+    | 'strategy'
+    | 'go-to-market'
+    | 'economics-for-founders'
+    | 'ai-economics'
+    | 'unit-economics'
   categorySlug: string
   basePath: string
   title: string
@@ -25,8 +31,6 @@ export interface WikiHubConfig {
   guidingQuestion: string
   lastUpdated: string
   heroImage?: string
-  calendarTopicCount: number
-  liveTopicSlugs: string[]
   startHere: string[]
   topics: WikiHubTopic[]
   groups: WikiHubGroup[]
@@ -45,16 +49,8 @@ export const BUSINESS_MODELS_HUB: WikiHubConfig = {
     'Use this hub to compare operating models, understand where margin and defensibility come from, and choose an architecture that fits the product, customer, and cost structure.',
   guidingQuestion:
     'How should this company deliver value—and where should revenue and margin accrue?',
-  lastUpdated: '2026-07-30',
-  calendarTopicCount: 14,
-  liveTopicSlugs: [
-    'managed-services',
-    'api-as-a-product',
-    'hardware-as-a-service',
-    'everything-as-a-service',
-    'marketplace-model',
-  ],
-  startHere: ['managed-services', 'api-as-a-product', 'hardware-as-a-service', 'marketplace-model'],
+  lastUpdated: '2026-08-24',
+  startHere: ['saas', 'managed-services', 'api-as-a-product', 'marketplace-model'],
   topics: [
     {
       title: 'Managed Services',
@@ -150,17 +146,30 @@ export const BUSINESS_MODELS_HUB: WikiHubConfig = {
   ],
   groups: [
     {
-      title: 'Deliver the product',
-      description: 'Choose what the customer buys and how the offer reaches them.',
+      title: 'Choose the delivery model',
+      description:
+        'Decide what the customer receives, who operates it, and where service responsibility sits.',
       topicSlugs: [
+        'saas',
+        'vertical-saas',
         'managed-services',
-        'api-as-a-product',
         'hardware-as-a-service',
         'everything-as-a-service',
       ],
     },
     {
-      title: 'Structure the market',
+      title: 'Choose the product boundary',
+      description:
+        'Decide whether the offer is a capability, an owned customer experience, a community asset, or an AI-native workflow.',
+      topicSlugs: [
+        'api-as-a-product',
+        'direct-to-consumer',
+        'open-source-business-models',
+        'ai-native-business-models',
+      ],
+    },
+    {
+      title: 'Choose the revenue architecture',
       description:
         'Decide whether value moves through a pipeline, platform, marketplace, or installed base.',
       topicSlugs: [
@@ -170,17 +179,101 @@ export const BUSINESS_MODELS_HUB: WikiHubConfig = {
         'advertising-model',
       ],
     },
+  ],
+}
+
+export const STRATEGY_HUB: WikiHubConfig = {
+  slug: 'strategy',
+  categorySlug: 'strategy',
+  basePath: '/wiki/strategy',
+  title: 'Strategy Wiki',
+  shortTitle: 'Strategy',
+  areaLabel: 'Strategy library',
+  description:
+    'A founder-focused guide to choosing where to compete, what to own, and which mechanisms can turn an early advantage into a durable position.',
+  intro:
+    'Use this hub to connect market entry, company boundaries, ecosystem choices, growth loops, and defensibility into one coherent set of strategic decisions.',
+  guidingQuestion:
+    'Where should this company compete—and what must become difficult for a rival to reproduce?',
+  lastUpdated: '2026-08-24',
+  heroImage: '/images/wiki-hub-hero.webp',
+  startHere: ['moats', 'crossing-the-chasm', 'build-buy-partner', 'flywheel-effects'],
+  topics: [
     {
-      title: 'Scale and specialize',
+      title: 'Competitive Advantage & Moats',
+      slug: 'moats',
+      summary:
+        'Separate superior economics from the mechanism that prevents rivals from quickly eroding them.',
+      phase: 'P2',
+    },
+    {
+      title: 'Crossing the Chasm',
+      slug: 'crossing-the-chasm',
+      summary:
+        'Move from visionary early adopters to a pragmatic beachhead that expects a complete, referenced solution.',
+      phase: 'P2',
+    },
+    {
+      title: 'Blue Ocean Strategy',
+      slug: 'blue-ocean-strategy',
+      summary:
+        'Test new demand through coordinated changes in buyer utility, price, and cost—not novelty alone.',
+      phase: 'P3',
+    },
+    {
+      title: 'First-Mover Advantage',
+      slug: 'first-mover-advantage',
+      summary:
+        'Ask whether early action creates an asset, position, or learning loop that followers cannot cheaply reproduce.',
+      phase: 'P2',
+    },
+    {
+      title: 'Build vs. Buy vs. Partner',
+      slug: 'build-buy-partner',
+      summary:
+        'Choose the governance mode that preserves control of distinctive capabilities at the lowest lifecycle risk.',
+      phase: 'P2',
+    },
+    {
+      title: 'Vertical Integration',
+      slug: 'vertical-integration',
+      summary:
+        'Own another stage of the value chain only when coordination and control outweigh market flexibility.',
+      phase: 'P2',
+    },
+    {
+      title: 'Platform Strategy & Ecosystems',
+      slug: 'platform-strategy',
+      summary:
+        'Set openness, governance, and pricing rules that make third-party participation worth the control exchanged.',
+      phase: 'P2',
+    },
+    {
+      title: 'Flywheel Effects',
+      slug: 'flywheel-effects',
+      summary:
+        'Design and measure a reinforcing loop in which one cycle improves an input to the next.',
+      phase: 'P2',
+    },
+  ],
+  groups: [
+    {
+      title: 'Choose the market position',
       description:
-        'Compare repeatable software models and the economics of focused verticals and new technology.',
-      topicSlugs: [
-        'vertical-saas',
-        'open-source-business-models',
-        'ai-native-business-models',
-        'saas',
-        'direct-to-consumer',
-      ],
+        'Decide where to concentrate, how to move beyond early enthusiasm, and whether timing or market creation changes the odds.',
+      topicSlugs: ['crossing-the-chasm', 'blue-ocean-strategy', 'first-mover-advantage'],
+    },
+    {
+      title: 'Choose the company boundary',
+      description:
+        'Decide which capabilities and value-chain stages to own and where an ecosystem creates more value than control.',
+      topicSlugs: ['build-buy-partner', 'vertical-integration', 'platform-strategy'],
+    },
+    {
+      title: 'Build a durable advantage',
+      description:
+        'Name the defensibility mechanism and test whether the reinforcing loop is measurable and hard to copy.',
+      topicSlugs: ['moats', 'flywheel-effects'],
     },
   ],
 }
@@ -198,9 +291,7 @@ export const GO_TO_MARKET_HUB: WikiHubConfig = {
     'Use this hub to connect market selection, positioning, channels, sales mechanics, and customer success into one coherent growth system.',
   guidingQuestion:
     'Which customers should we reach, with what promise, through which repeatable motion?',
-  lastUpdated: '2026-07-30',
-  calendarTopicCount: 11,
-  liveTopicSlugs: ['tam-sam-som', 'product-market-fit'],
+  lastUpdated: '2026-08-24',
   startHere: ['tam-sam-som', 'product-market-fit', 'positioning', 'distribution-channels'],
   topics: [
     {
@@ -311,12 +402,99 @@ export const ECONOMICS_FOR_FOUNDERS_HUB: WikiHubConfig = {
     'Use this hub to understand how participants respond to one another, where feedback loops emerge, and which rules make a market more useful and durable.',
   guidingQuestion:
     'How will customers, suppliers, and competitors respond when we change the rules or the price?',
-  lastUpdated: '2026-07-30',
+  lastUpdated: '2026-08-24',
   heroImage: '/images/editorial-analysis.webp',
-  calendarTopicCount: 1,
-  liveTopicSlugs: ['two-sided-markets'],
-  startHere: ['two-sided-markets'],
+  startHere: [
+    'opportunity-cost',
+    'marginal-cost-marginal-revenue',
+    'price-elasticity',
+    'network-effects',
+  ],
   topics: [
+    {
+      title: 'Opportunity Cost',
+      slug: 'opportunity-cost',
+      summary:
+        'Value the best alternative forgone when scarce founder time, cash, or capacity is committed.',
+      phase: 'P3',
+    },
+    {
+      title: 'Sunk Cost Fallacy',
+      slug: 'sunk-cost-fallacy',
+      summary:
+        'Separate unrecoverable past spending from the future costs and benefits that should drive the next decision.',
+      phase: 'P3',
+    },
+    {
+      title: 'Fixed vs. Variable Costs',
+      slug: 'fixed-vs-variable-costs',
+      summary:
+        'Classify costs by how they respond to an activity driver over a defined range and horizon.',
+      phase: 'P2',
+    },
+    {
+      title: 'Marginal Cost & Marginal Revenue',
+      slug: 'marginal-cost-marginal-revenue',
+      summary:
+        'Compare the incremental revenue and cost caused by the next customer, workload, or capacity block.',
+      phase: 'P2',
+    },
+    {
+      title: 'Transaction Costs',
+      slug: 'transaction-costs',
+      summary:
+        'Account for the cost of finding, negotiating, coordinating, enforcing, and exiting an exchange.',
+      phase: 'P3',
+    },
+    {
+      title: 'Price Elasticity of Demand',
+      slug: 'price-elasticity',
+      summary:
+        'Measure how quantity demanded responds to a price change over a defined interval and market.',
+      phase: 'P2',
+    },
+    {
+      title: 'Information Asymmetry',
+      slug: 'information-asymmetry',
+      summary:
+        'Design signals, screening, and governance when one party knows something the other cannot cheaply verify.',
+      phase: 'P2',
+    },
+    {
+      title: 'Behavioral Economics for Founders',
+      slug: 'behavioral-economics',
+      summary:
+        'Design choices for real human attention and judgment while treating behavioral claims as testable hypotheses.',
+      phase: 'P2',
+    },
+    {
+      title: 'Game Theory & Price Wars',
+      slug: 'game-theory-price-wars',
+      summary:
+        'Evaluate a competitive move after likely rival responses, contribution effects, and runway risk.',
+      phase: 'P2',
+    },
+    {
+      title: 'Economies of Scale',
+      slug: 'economies-of-scale',
+      summary:
+        'Test whether producing more quality-adjusted output actually lowers long-run average cost.',
+      phase: 'P2',
+    },
+    {
+      title: 'Switching Costs & Lock-In',
+      slug: 'switching-costs',
+      summary:
+        'Measure the loss, effort, delay, or risk customers expect when replacing one solution with another.',
+      phase: 'P2',
+    },
+    {
+      title: 'Network Effects',
+      slug: 'network-effects',
+      summary:
+        'Identify when another relevant participant changes user value—and when the loop saturates or turns negative.',
+      phase: 'P2',
+    },
     {
       title: 'Two-Sided Markets',
       slug: 'two-sided-markets',
@@ -324,13 +502,143 @@ export const ECONOMICS_FOR_FOUNDERS_HUB: WikiHubConfig = {
         'Design for cross-side network effects, liquidity, price allocation, and marketplace governance.',
       phase: 'P1',
     },
+    {
+      title: 'Winner-Take-All Dynamics',
+      slug: 'winner-take-all-dynamics',
+      summary:
+        'Test whether feedback loops are strong, global, and protected from multi-homing enough for a market to tip.',
+      phase: 'P2',
+    },
   ],
   groups: [
     {
-      title: 'Design the market',
+      title: 'Make the next decision',
       description:
-        'Identify the participant groups, the interaction that creates value, and the rules that sustain liquidity.',
-      topicSlugs: ['two-sided-markets'],
+        'Put scarce resources, future trade-offs, and the economics of the next unit on the same decision frame.',
+      topicSlugs: [
+        'opportunity-cost',
+        'sunk-cost-fallacy',
+        'fixed-vs-variable-costs',
+        'marginal-cost-marginal-revenue',
+        'transaction-costs',
+      ],
+    },
+    {
+      title: 'Predict market response',
+      description:
+        'Understand how buyers and competitors react when information, choice architecture, or price changes.',
+      topicSlugs: [
+        'price-elasticity',
+        'information-asymmetry',
+        'behavioral-economics',
+        'game-theory-price-wars',
+      ],
+    },
+    {
+      title: 'Design for scale and feedback',
+      description:
+        'Test the cost, retention, and participation mechanisms that can make an advantage compound.',
+      topicSlugs: [
+        'economies-of-scale',
+        'switching-costs',
+        'network-effects',
+        'two-sided-markets',
+        'winner-take-all-dynamics',
+      ],
+    },
+  ],
+}
+
+export const AI_ECONOMICS_HUB: WikiHubConfig = {
+  slug: 'ai-economics',
+  categorySlug: 'ai-economics',
+  basePath: '/wiki/ai-economics',
+  title: 'AI Economics Wiki',
+  shortTitle: 'AI Economics',
+  areaLabel: 'AI economics library',
+  description:
+    'A founder-focused guide to AI product boundaries, compute costs, metering, margins, and the evidence required for a defensible data advantage.',
+  intro:
+    'Use this hub to connect model architecture and product behavior to cost per successful outcome, pricing, gross margin, and long-run defensibility.',
+  guidingQuestion:
+    'What does each successful AI outcome cost—and which part of the system can improve faster than rivals can copy it?',
+  lastUpdated: '2026-08-24',
+  heroImage: '/images/editorial-analysis.webp',
+  startHere: [
+    'inference-vs-training-costs',
+    'gpu-compute-economics',
+    'token-economics',
+    'ai-unit-economics',
+  ],
+  topics: [
+    {
+      title: 'Copilots vs. Agents',
+      slug: 'copilots-vs-agents',
+      summary:
+        'Choose whether AI advises a responsible human or acts inside a defined authority boundary.',
+      phase: 'P2',
+    },
+    {
+      title: 'AI-as-a-Service',
+      slug: 'ai-as-a-service',
+      summary:
+        'Give customers managed access to AI capability without making them own the model and serving stack.',
+      phase: 'P2',
+    },
+    {
+      title: 'Inference vs. Training Costs',
+      slug: 'inference-vs-training-costs',
+      summary:
+        'Separate periodic investment in model capability from the compute spent each time that capability is used.',
+      phase: 'P2',
+    },
+    {
+      title: 'GPU & Compute Economics',
+      slug: 'gpu-compute-economics',
+      summary:
+        'Translate capacity, utilization, throughput, and reliability into cost per successful customer outcome.',
+      phase: 'P2',
+    },
+    {
+      title: 'Token Economics & Metering',
+      slug: 'token-economics',
+      summary:
+        'Connect provider usage, successful customer work, price, and margin through auditable metering.',
+      phase: 'P2',
+    },
+    {
+      title: 'AI Unit Economics & Gross Margins',
+      slug: 'ai-unit-economics',
+      summary:
+        'Measure the revenue and directly attributable cost of delivering one successful AI outcome.',
+      phase: 'P2',
+    },
+    {
+      title: 'Data Moats',
+      slug: 'data-moats',
+      summary:
+        'Test whether lawful, hard-to-replicate data creates better outcomes and a repeatable acquisition loop.',
+      phase: 'P1',
+    },
+  ],
+  groups: [
+    {
+      title: 'Choose the product boundary',
+      description:
+        'Decide how much autonomy the product should have and how customers consume the underlying capability.',
+      topicSlugs: ['copilots-vs-agents', 'ai-as-a-service'],
+    },
+    {
+      title: 'Model compute and metering',
+      description:
+        'Trace training, inference, capacity, and usage units from infrastructure through the customer bill.',
+      topicSlugs: ['inference-vs-training-costs', 'gpu-compute-economics', 'token-economics'],
+    },
+    {
+      title: 'Protect margin and advantage',
+      description:
+        'Measure cost per outcome, then test whether proprietary data creates an improvement loop rivals cannot cheaply reproduce.',
+      topicSlugs: ['ai-unit-economics', 'data-moats'],
     },
   ],
 }
@@ -348,9 +656,7 @@ export const UNIT_ECONOMICS_HUB: WikiHubConfig = {
     'Use this hub to connect customer-level economics to company-level growth, then test whether scale improves or weakens the business.',
   guidingQuestion:
     'Does each unit of growth create durable gross profit—and can the company fund the path?',
-  lastUpdated: '2026-07-14',
-  calendarTopicCount: 15,
-  liveTopicSlugs: [],
+  lastUpdated: '2026-08-24',
   startHere: [
     'customer-acquisition-cost',
     'customer-lifetime-value',
@@ -455,35 +761,38 @@ export const UNIT_ECONOMICS_HUB: WikiHubConfig = {
   ],
   groups: [
     {
-      title: 'Acquire and retain',
-      description: 'Understand what a customer costs, contributes, and does over time.',
+      title: 'Read the customer base',
+      description:
+        'Use recurring-revenue and cohort measures to see retention, contraction, and expansion clearly.',
+      topicSlugs: ['cohort-analysis', 'arr-mrr', 'churn-rate', 'net-revenue-retention'],
+    },
+    {
+      title: 'Measure the unit',
+      description:
+        'Connect acquisition cost and customer value to the margins and timing that make growth economic.',
       topicSlugs: [
-        'cohort-analysis',
         'customer-acquisition-cost',
         'customer-lifetime-value',
         'ltv-cac-ratio',
         'cac-payback-period',
-        'churn-rate',
-        'net-revenue-retention',
+        'gross-margin',
+        'contribution-margin',
       ],
-    },
-    {
-      title: 'Revenue and margin',
-      description: 'Connect recurring revenue to the direct economics of delivering it.',
-      topicSlugs: ['arr-mrr', 'gross-margin', 'contribution-margin'],
     },
     {
       title: 'Capital efficiency',
       description: 'Judge whether the pace and quality of growth justify the cash required.',
-      topicSlugs: ['burn-rate-runway', 'rule-of-40', 'burn-multiple', 'magic-number'],
+      topicSlugs: ['burn-rate-runway', 'burn-multiple', 'magic-number', 'rule-of-40'],
     },
   ],
 }
 
 export const WIKI_HUB_CONFIGS = [
   BUSINESS_MODELS_HUB,
+  STRATEGY_HUB,
   GO_TO_MARKET_HUB,
   ECONOMICS_FOR_FOUNDERS_HUB,
+  AI_ECONOMICS_HUB,
   UNIT_ECONOMICS_HUB,
 ]
 

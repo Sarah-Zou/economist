@@ -31,7 +31,7 @@ canonical: "https://sarahzou.com/wiki/go-to-market/sales-funnel-metrics"
 ---
 
 <!--
-Forward-links to pages that may not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/go-to-market/distribution-channels (Distribution Channels)
 - /wiki/go-to-market/customer-success (Customer Success)
 - /wiki/unit-economics/customer-acquisition-cost (Customer Acquisition Cost)
@@ -430,54 +430,6 @@ The correct action is not automatically "generate more leads." The founder shoul
 
 If proposal-stage losses cluster around price, revisit value proof, packaging, and qualification. If deals stall because security review starts too late, change the process. If partner-sourced opportunities have lower data quality but higher retention, repair the handoff instead of discarding the channel.
 
-## How founders, operators, and investors use these metrics
-
-### Founders: manage the constraint and the clock
-
-In a weekly review, founders should ask:
-
-1. What credible pipeline was created, by which source and segment?
-2. What advanced because the buyer did something—not because a seller changed a field?
-3. What slipped, shrank, was lost, or has no dated next step?
-4. What is the remaining target gap under a clearly named value basis?
-5. What does the calibrated model imply, and where does human judgment differ?
-6. Which closed-won customers failed to activate, retain, or pay?
-
-The meeting should end with decisions: disqualify, get evidence, change an owner, pull in product or security support, revise an amount, update the forecast, or change pipeline-generation effort.
-
-### Operators: maintain a reproducible system
-
-Revenue operations should own the data contract, stage history, validation rules, snapshots, duplicate policy, amount basis, currency conversion, and report logic. Sales managers should own evidence quality and actions. Finance should own the bridge from signed commercial outcome to billing, revenue, and cash. Marketing and product should own upstream event quality and source definitions.
-
-When CRM stage probabilities are used, preserve the mapping and effective dates. Salesforce notes that opportunity stages map to forecast categories and that users may override the default forecast category on owned opportunities. A report must therefore distinguish system defaults from user judgment. ([Salesforce Help, "Manage Opportunity Stage to Forecast Category Mappings for Pipeline Forecasts"](https://help.salesforce.com/s/articleView?id=sales.faq_forecasts_category_mapping.htm&language=en_US&type=5))
-
-### Investors: test repeatability, not dashboard polish
-
-Investors can use the same metrics to test:
-
-- whether demand reaches an objective qualification threshold;
-- whether conversion is stable across cohorts and sellers;
-- whether the company has enough mature pipeline for the plan;
-- whether large opportunities dominate the result;
-- whether forecast error is shrinking;
-- whether a founder-led close process is transferring to the team;
-- whether higher ACV or faster growth is purchased with discounting, services, concentration, or poor retention.
-
-Do not present customer logos, opportunity counts, and dollar pipeline as interchangeable evidence. Show the definitions and the reconciliation.
-
-### Pitch decks: show one auditable system
-
-A strong GTM slide can show:
-
-- the funnel start and qualification rule;
-- mature cohort conversion and cycle distribution;
-- pipeline created per month by primary channel;
-- new-business ACV or ARR won, with average and median contract size;
-- downstream activation and retention;
-- one sentence on what is still founder-led or statistically uncertain.
-
-A weak slide says "5x pipeline" without defining the target gap, stage threshold, amount, timing, or historical conversion.
-
 ## Common mistakes and misinterpretations
 
 ### Dividing a stock by a flow
@@ -495,62 +447,6 @@ Marketing may count people, sales may count accounts, finance may count contract
 ### Treating seller activity as buyer progress
 
 Sending a proposal does not establish that the economic buyer agreed with the business case. Stage evidence should prefer verified customer actions and decisions.
-
-### Counting skipped stages as completed stages
-
-Imports, automation, or field changes may stamp intermediate stages. Inspect system behavior before interpreting those timestamps as real progression.
-
-### Treating default probabilities as empirical truth
-
-HubSpot and Salesforce let teams associate probabilities or forecast categories with stages. Those are configurations, not universal benchmarks. Calibrate them on mature, comparable cohorts.
-
-### Treating weighted pipeline as a forecast distribution
-
-Two independent `$100,000` deals at 50% produce `$100,000` of expected value, but the actual outcome could be `$0`, `$100,000`, or `$200,000`. Correlation, concentration, capacity, and common procurement risk make the distribution wider than the simple sum suggests.
-
-### Borrowing another company's coverage ratio
-
-GitLab's 2026 enterprise playbook states a 3.5x pipeline-coverage expectation for its enterprise sellers. That is an operating policy for GitLab's defined stages, segments, team, and history—not a law of SaaS. A startup with a 10% amount win rate may need more than 3.5x; a mature late-stage stock may need less. ([GitLab, "Enterprise Sales"](https://handbook.gitlab.com/handbook/sales/playbook/))
-
-### Mixing new business, renewal, and expansion
-
-They have different denominators, owners, cycle times, win probabilities, and economics. Separate them before calculating a blended rate.
-
-### Mixing sales motions and channels
-
-HubSpot's 2025 Form 10-K describes freemium conversion, direct engagement, and a solutions-partner network within one company. A single blended funnel across touchless, sales-assisted, and partner-assisted paths can hide meaningful differences. ([HubSpot 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm))
-
-### Using final deal size to evaluate early pipeline
-
-Won amounts may expand during sales while lost amounts remain speculative. Preserve original, current, and final values and choose a consistent baseline for amount conversion.
-
-### Looking only at averages
-
-Median and percentile cycle times, deal sizes, and stage ages reveal skew. One large, slow enterprise deal can dominate an average.
-
-### Measuring cycle time only for wins
-
-Lost and still-open opportunities also consume capacity. Excluding them can make the motion look faster than it is.
-
-### Ignoring censoring and cohort maturity
-
-Young cohorts have not had enough time to win. Treating every open record as an eventual loss understates conversion; ignoring open records overstates certainty.
-
-### Letting close dates overwrite history
-
-If a deal moves from June to July to September and only the current close date survives, the team cannot measure slippage or reproduce old forecasts.
-
-### Confusing pipeline, bookings, revenue, and cash
-
-An unsigned opportunity is not contracted. A signature does not necessarily create the same amount of recognized revenue. An invoice is not cash. Use separate fields and owners for each state.
-
-### Optimizing close rate while degrading economics
-
-Heavy discounts, free implementation, weak terms, or poor-fit customers can raise win rate while lowering contribution, lengthening payback, and increasing churn.
-
-### Reporting precision the sample cannot support
-
-A win rate of 33.3% from three opportunities is not a stable benchmark. Show counts, concentration, and uncertainty, especially in an early enterprise motion.
 
 ## When this breaks: limitations and boundary conditions
 
@@ -651,7 +547,7 @@ Deals can pause, recycle, regress, split, merge, or run technical and commercial
 - Subscription Model, API-as-a-Product, Managed Services, Hardware-as-a-Service, and Everything-as-a-Service, when defining opportunity amount, cycle, and post-sale economics.
 - Marketplace Business Model and Two-Sided Markets, when explaining why a linear funnel can fail.
 
-### Forward links to add when those pages exist
+### Additional related links
 
 - Go-to-Market Strategy
 - Distribution Channels
@@ -688,7 +584,7 @@ Deals can pause, recycle, regress, split, merge, or run technical and commercial
 
 1. **Highest-priority existing links:** Positioning, Product-Market Fit, TAM/SAM/SOM, Ideal Customer Profile, Customer Segments, Customer Use Cases, Jobs to Be Done, Value Drivers, Willingness to Pay, Pricing Metric and Value Metric, Subscription Model, Marketplace Business Model, Two-Sided Markets, API-as-a-Product, and Managed Services.
 2. **Add inbound links from:** Positioning, Product-Market Fit, TAM/SAM/SOM, Ideal Customer Profile, Customer Segments, Subscription Model, API-as-a-Product, Managed Services, Hardware-as-a-Service, Everything-as-a-Service, Marketplace Business Model, and Two-Sided Markets.
-3. **Queue forward links:** Distribution Channels, Customer Acquisition Cost, CAC Payback Period, ARR and MRR, Cohort Analysis, Customer Success, Product-Led Growth, Sales-Led versus Product-Led, Land-and-Expand, Churn Rate, NRR and GRR, and Contribution Margin.
+3. **Additional related links:** Distribution Channels, Customer Acquisition Cost, CAC Payback Period, ARR and MRR, Cohort Analysis, Customer Success, Product-Led Growth, Sales-Led versus Product-Led, Land-and-Expand, Churn Rate, NRR and GRR, and Contribution Margin.
 
 # Short source list
 

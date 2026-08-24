@@ -18,6 +18,7 @@ import WikiLayout from '@/components/wiki/WikiLayout'
 import WikiLicenseFooter from '@/components/wiki/WikiLicenseFooter'
 import TableOfContents from '@/components/wiki/TableOfContents'
 import CiteThisPage from '@/components/wiki/CiteThisPage'
+import AuthorCard from '@/components/wiki/AuthorCard'
 import { WikiMarkdownHtml } from '@/components/wiki/WikiMarkdownHtml'
 import FAQList from '@/components/FAQList'
 import Link from 'next/link'
@@ -27,18 +28,11 @@ import remarkMath from 'remark-math'
 import rehypeRaw from 'rehype-raw'
 import rehypeKatex from 'rehype-katex'
 import {
-  Zap,
-  Info,
   TrendingUp,
-  Clock,
   CheckCircle,
   DollarSign,
-  Users,
   AlertCircle,
   TrendingDown,
-  XCircle,
-  ArrowLeftRight,
-  Target,
   ArrowRight,
   BarChart,
   Percent,
@@ -57,6 +51,14 @@ const SITE_ORIGIN = 'https://sarahzou.com'
 
 function resolveWikiArea(wikiArea?: WikiAreaConfig): WikiAreaConfig {
   return wikiArea ?? PRICING_WIKI_AREA
+}
+
+function getDisplayTitle(title: string, explicitDisplayTitle?: string): string {
+  if (explicitDisplayTitle?.trim()) return explicitDisplayTitle.trim()
+  if (title.length <= 48) return title
+
+  const colonIndex = title.indexOf(':')
+  return colonIndex > 0 ? title.slice(0, colonIndex).trim() : title
 }
 
 function resolvePagePath(options: WikiConceptArticlePageOptions): string {
@@ -184,10 +186,9 @@ function extractHeadings(content: string): Array<{ id: string; text: string; lev
 type SnapshotData = {
   whatItIs?: string
   whyItMatters?: string
-  whyItsTempting?: string
-  whereItFails?: string
   whenToUse?: string
   keyTakeaways?: string[]
+  details: Array<{ label: string; value: string }>
 }
 
 // Helper function to parse Snapshot section from markdown content
@@ -196,7 +197,7 @@ function parseSnapshot(content: string): {
   snapshot: SnapshotData | null
   afterSnapshot: string
 } {
-  const snapshotRegex = /##\s+Snapshot\s*\(TL;DR\)\s*\n([\s\S]*?)(?=\n##|$)/
+  const snapshotRegex = /##\s+Snapshot(?:\s*\(TL;DR\))?\s*\n([\s\S]*?)(?=\n##|$)/i
   const match = content.match(snapshotRegex)
 
   if (!match) {
@@ -208,216 +209,140 @@ function parseSnapshot(content: string): {
   const beforeSnapshot = content.substring(0, snapshotStartIndex).trim()
   const afterSnapshot = content.substring(snapshotStartIndex + match[0].length).trim()
 
-  // Parse snapshot fields
-  const snapshot: SnapshotData = {}
+  const snapshot: SnapshotData = { details: [] }
+  const fieldRegex = /(?:^|\n)\*\*([^*\r\n]+?):\*\*\s*([\s\S]*?)(?=\n\*\*[^*\r\n]+?:\*\*|$)/gi
+  let fieldMatch: RegExpExecArray | null
 
-  // Extract "What it is:" - stop at newline followed by next field
-  const whatItIsMatch = snapshotContent.match(
-    /\*\*What it is:\*\*\s*([\s\S]*?)(?=\n\*\*(?:Why it matters|Why it's tempting|Where it fails|When to use|Key Takeaways):|$)/
-  )
-  if (whatItIsMatch) {
-    snapshot.whatItIs = whatItIsMatch[1].trim()
-  }
+  while ((fieldMatch = fieldRegex.exec(snapshotContent)) !== null) {
+    const label = normalizeHeadingText(fieldMatch[1].trim())
+    const normalizedLabel = label.toLowerCase()
+    const value = fieldMatch[2].trim()
+    if (!value) continue
 
-  // Extract "Why it matters:" - stop at newline followed by next field
-  const whyItMattersMatch = snapshotContent.match(
-    /\*\*Why it matters:\*\*\s*([\s\S]*?)(?=\n\*\*(?:Why it's tempting|Where it fails|When to use|Key Takeaways):|$)/
-  )
-  if (whyItMattersMatch) {
-    snapshot.whyItMatters = whyItMattersMatch[1].trim()
-  }
-
-  // Extract "Why it's tempting:" - stop at newline followed by next field
-  const whyItsTemptingMatch = snapshotContent.match(
-    /\*\*Why it's tempting:\*\*\s*([\s\S]*?)(?=\n\*\*(?:Where it fails|When to use|Key Takeaways):|$)/
-  )
-  if (whyItsTemptingMatch) {
-    snapshot.whyItsTempting = whyItsTemptingMatch[1].trim()
-  }
-
-  // Extract "Where it fails:" - stop at newline followed by next field
-  const whereItFailsMatch = snapshotContent.match(
-    /\*\*Where it fails:\*\*\s*([\s\S]*?)(?=\n\*\*(?:When to use|Key Takeaways):|$)/
-  )
-  if (whereItFailsMatch) {
-    snapshot.whereItFails = whereItFailsMatch[1].trim()
-  }
-
-  // Extract "When to use:" - stop at newline followed by **Key Takeaways:
-  const whenToUseMatch = snapshotContent.match(
-    /\*\*When to use:\*\*\s*([\s\S]*?)(?=\n\*\*Key Takeaways:|$)/
-  )
-  if (whenToUseMatch) {
-    snapshot.whenToUse = whenToUseMatch[1].trim()
-  }
-
-  // Extract "Key Takeaways:"
-  const keyTakeawaysMatch = snapshotContent.match(/\*\*Key Takeaways:\*\*\s*([\s\S]*?)(?=\n##|$)/)
-  if (keyTakeawaysMatch) {
-    const takeawaysText = keyTakeawaysMatch[1].trim()
-    // Extract bullet points (lines starting with -)
-    const takeaways = takeawaysText
-      .split('\n')
-      .filter((line) => line.trim().startsWith('-'))
-      .map((line) => line.replace(/^-\s*/, '').trim())
-    if (takeaways.length > 0) {
-      snapshot.keyTakeaways = takeaways
+    if (normalizedLabel === 'what it is') {
+      snapshot.whatItIs = value
+    } else if (normalizedLabel === 'why it matters') {
+      snapshot.whyItMatters = value
+    } else if (normalizedLabel === 'when to use') {
+      snapshot.whenToUse = value
+    } else if (normalizedLabel === 'key takeaways') {
+      const takeaways = value
+        .split('\n')
+        .filter((line) => /^\s*[-*]\s+/.test(line))
+        .map((line) => line.replace(/^\s*[-*]\s+/, '').trim())
+        .filter(Boolean)
+      if (takeaways.length > 0) snapshot.keyTakeaways = takeaways
+    } else {
+      snapshot.details.push({ label, value })
     }
   }
 
-  return { beforeSnapshot, snapshot, afterSnapshot }
+  const hasSnapshotContent = Boolean(
+    snapshot.whatItIs ||
+      snapshot.whyItMatters ||
+      snapshot.whenToUse ||
+      snapshot.keyTakeaways?.length ||
+      snapshot.details.length
+  )
+
+  return {
+    beforeSnapshot,
+    snapshot: hasSnapshotContent ? snapshot : null,
+    afterSnapshot,
+  }
+}
+
+function SnapshotMarkdown({ markdown }: { markdown: string }) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        p: ({ node, ...props }) => (
+          <p className="m-0 text-[16px] leading-[1.7] text-text" {...props} />
+        ),
+        strong: ({ node, ...props }) => <strong className="font-semibold text-ink" {...props} />,
+        a: ({ node, href, ...props }: any) => {
+          const className =
+            'font-medium text-brand-ink underline decoration-border underline-offset-2'
+          return href?.startsWith('/') ? (
+            <Link href={href} className={className} {...props} />
+          ) : (
+            <a
+              href={href}
+              className={className}
+              target={href?.startsWith('http') ? '_blank' : undefined}
+              rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+              {...props}
+            />
+          )
+        },
+      }}
+    >
+      {markdown}
+    </ReactMarkdown>
+  )
 }
 
 function SnapshotTopCard({ snapshot }: { snapshot: SnapshotData }) {
+  const secondary = snapshot.whyItMatters
+    ? { label: 'Why it matters', value: snapshot.whyItMatters }
+    : snapshot.whenToUse
+      ? { label: 'When to use', value: snapshot.whenToUse }
+      : null
+  const snapshotFields = [
+    ...(snapshot.whatItIs ? [{ label: 'What it is', value: snapshot.whatItIs }] : []),
+    ...(secondary ? [secondary] : []),
+    ...(snapshot.whenToUse && snapshot.whyItMatters
+      ? [{ label: 'When to use', value: snapshot.whenToUse }]
+      : []),
+    ...snapshot.details,
+  ]
+
   return (
-    <div className="border-t border-border pt-7">
-      <div className="mb-5">
-        <p id="snapshot" className="kicker-muted scroll-mt-24">
-          Snapshot
-        </p>
+    <section aria-labelledby="snapshot" className="border-t border-border pt-7">
+      <h2 id="snapshot" className="sr-only scroll-mt-24">
+        Snapshot
+      </h2>
+
+      <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+        {snapshotFields.map((field, index) => (
+          <div
+            key={field.label}
+            className={
+              index === 0
+                ? ''
+                : index === 1
+                  ? 'border-t border-border pt-4 md:border-t-0 md:pt-0'
+                  : 'border-t border-border pt-4'
+            }
+          >
+            <h3 className="mb-2 font-serif-playfair text-[20px] font-semibold text-ink sm:text-[22px]">
+              {field.label}
+            </h3>
+            <SnapshotMarkdown markdown={field.value} />
+          </div>
+        ))}
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
-        {snapshot.whatItIs && (
-          <div className="border-t border-border pt-4">
-            <h3 className="mb-2 font-serif-playfair text-[20px] font-semibold text-text sm:text-[22px]">
-              What it is
-            </h3>
-            <div className="text-base sm:text-[17px] text-text leading-[1.65]">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  p: ({ node, ...props }) => (
-                    <p className="text-base sm:text-[17px] text-text leading-[1.65]" {...props} />
-                  ),
-                  strong: ({ node, ...props }) => (
-                    <strong className="font-bold text-text" {...props} />
-                  ),
-                }}
+
+      {snapshot.keyTakeaways && snapshot.keyTakeaways.length > 0 && (
+        <div className="mt-6 border-t border-brand/25 pt-5">
+          <h3 className="mb-3 text-[12px] font-semibold uppercase tracking-[0.13em] text-brand-ink">
+            Key takeaways
+          </h3>
+          <ul className="grid gap-3 md:grid-cols-3">
+            {snapshot.keyTakeaways.map((takeaway, index) => (
+              <li
+                key={index}
+                className="flex items-start gap-2.5 text-[15px] leading-[1.65] text-text"
               >
-                {snapshot.whatItIs}
-              </ReactMarkdown>
-            </div>
-          </div>
-        )}
-        {snapshot.whenToUse && (
-          <div className="border-t border-border pt-4">
-            <h3 className="mb-2 font-serif-playfair text-[20px] font-semibold text-text sm:text-[22px]">
-              When to use
-            </h3>
-            <div className="text-base sm:text-[17px] text-text leading-[1.65]">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  p: ({ node, ...props }) => (
-                    <p className="text-base sm:text-[17px] text-text leading-[1.65]" {...props} />
-                  ),
-                  strong: ({ node, ...props }) => (
-                    <strong className="font-bold text-text" {...props} />
-                  ),
-                }}
-              >
-                {snapshot.whenToUse}
-              </ReactMarkdown>
-            </div>
-          </div>
-        )}
-        {snapshot.whyItMatters && (
-          <div className="border-t border-border pt-4">
-            <h3 className="mb-2 font-serif-playfair text-[20px] font-semibold text-text sm:text-[22px]">
-              Why it matters
-            </h3>
-            <div className="text-base sm:text-[17px] text-text leading-[1.65]">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  p: ({ node, ...props }) => (
-                    <p className="text-base sm:text-[17px] text-text leading-[1.65]" {...props} />
-                  ),
-                  strong: ({ node, ...props }) => (
-                    <strong className="font-bold text-text" {...props} />
-                  ),
-                }}
-              >
-                {snapshot.whyItMatters}
-              </ReactMarkdown>
-            </div>
-          </div>
-        )}
-        {snapshot.whyItsTempting && (
-          <div className="border-t border-border pt-4">
-            <h3 className="mb-2 font-serif-playfair text-[20px] font-semibold text-text sm:text-[22px]">
-              Why it's tempting
-            </h3>
-            <div className="text-base sm:text-[17px] text-text leading-[1.65]">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  p: ({ node, ...props }) => (
-                    <p className="text-base sm:text-[17px] text-text leading-[1.65]" {...props} />
-                  ),
-                  strong: ({ node, ...props }) => (
-                    <strong className="font-bold text-text" {...props} />
-                  ),
-                }}
-              >
-                {snapshot.whyItsTempting}
-              </ReactMarkdown>
-            </div>
-          </div>
-        )}
-        {snapshot.whereItFails && (
-          <div className="border-t border-border pt-4">
-            <h3 className="mb-2 font-serif-playfair text-[20px] font-semibold text-text sm:text-[22px]">
-              Where it fails
-            </h3>
-            <div className="text-base sm:text-[17px] text-text leading-[1.65]">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  p: ({ node, ...props }) => (
-                    <p className="text-base sm:text-[17px] text-text leading-[1.65]" {...props} />
-                  ),
-                  strong: ({ node, ...props }) => (
-                    <strong className="font-bold text-text" {...props} />
-                  ),
-                }}
-              >
-                {snapshot.whereItFails}
-              </ReactMarkdown>
-            </div>
-          </div>
-        )}
-        {snapshot.keyTakeaways && snapshot.keyTakeaways.length > 0 && (
-          <div className="md:col-span-2 border-t border-brand/25 pt-5">
-            <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-ink">
-              Key Takeaways
-            </h3>
-            <ul className="space-y-2">
-              {snapshot.keyTakeaways.map((takeaway, index) => (
-                <li
-                  key={index}
-                  className="text-base sm:text-[17px] text-text leading-[1.65] flex items-start gap-2"
-                >
-                  <CheckCircle className="w-4 h-4 text-brand-ink mt-1 flex-shrink-0" />
-                  <span>
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm]}
-                      components={{
-                        strong: ({ node, ...props }) => (
-                          <strong className="font-bold text-text" {...props} />
-                        ),
-                      }}
-                    >
-                      {takeaway}
-                    </ReactMarkdown>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    </div>
+                <CheckCircle className="mt-1 h-4 w-4 flex-shrink-0 text-brand-ink" />
+                <SnapshotMarkdown markdown={takeaway} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
   )
 }
 
@@ -501,13 +426,20 @@ function parseKeyFacts(content: string): {
     description = description.replace(/\s*\(\s*\)\s*/g, '').trim() // Remove empty parentheses
     description = description.replace(/\s+/g, ' ').trim()
 
-    // Extract title (text before colon) and description (text after colon)
+    // Prefer the authored leading bold sentence as the fact label. Falling back to a colon
+    // can accidentally turn most of a sentence into a heading when a later clause contains one.
     let title = ''
     let descriptionText = description
-    const colonIndex = description.indexOf(':')
-    if (colonIndex > 0) {
-      title = description.substring(0, colonIndex).trim()
-      descriptionText = description.substring(colonIndex + 1).trim()
+    const leadingBoldMatch = description.match(/^\*\*([^*]+?)\*\*\s*([\s\S]*)$/)
+    if (leadingBoldMatch) {
+      title = leadingBoldMatch[1].replace(/[.:]\s*$/, '').trim()
+      descriptionText = leadingBoldMatch[2].trim()
+    } else {
+      const colonIndex = description.indexOf(':')
+      if (colonIndex > 0 && colonIndex < 80) {
+        title = description.substring(0, colonIndex).trim()
+        descriptionText = description.substring(colonIndex + 1).trim()
+      }
     }
 
     // Keep titles plain text only (no embedded markdown links)
@@ -679,7 +611,8 @@ function parseFAQ(content: string): {
   faqItems: Array<{ question: string; answer: string }>
   afterFAQ: string
 } {
-  const faqRegex = /##\s+FAQ\s*\n([\s\S]*?)(?=\n##|$)/
+  const faqRegex =
+    /(?:^|\n)##\s+(?:FAQ|Frequently asked questions)\s*\r?\n([\s\S]*?)(?=\r?\n##\s+|$)/i
   const match = content.match(faqRegex)
 
   if (!match) {
@@ -691,12 +624,17 @@ function parseFAQ(content: string): {
   const beforeFAQ = content.substring(0, faqStartIndex).trim()
   const afterFAQ = content.substring(faqStartIndex + match[0].length).trim()
 
-  // Parse Q/A pairs
-  const qaRegex = /\*\*Q:\*\*\s*([\s\S]+?)\n+\*\*A:\*\*\s*([\s\S]+?)(?=\n+\*\*Q:|$)/g
+  // Normalize both supported authored forms:
+  // **Q:** What is it?  and  **Q: What is it?**
+  const normalizedFaqContent = faqContent.replace(
+    /^\*\*Q:\s*([^*\r\n]+?)\*\*[ \t]*$/gim,
+    '**Q:** $1'
+  )
+  const qaRegex = /\*\*Q:\*\*\s*([\s\S]+?)\r?\n+\*\*A:\*\*\s*([\s\S]+?)(?=\r?\n+\*\*Q:\*\*|$)/gi
   const faqItems: Array<{ question: string; answer: string }> = []
   let qaMatch
 
-  while ((qaMatch = qaRegex.exec(faqContent)) !== null) {
+  while ((qaMatch = qaRegex.exec(normalizedFaqContent)) !== null) {
     faqItems.push({
       question: qaMatch[1].trim(),
       answer: qaMatch[2].trim(),
@@ -733,6 +671,7 @@ export default async function WikiConceptArticlePage({
     // Try to get concept content
     const conceptData = getConceptBySlug(categorySlug, conceptSlug, { includeNonPublished })
     const conceptName = conceptData?.title || concept?.text.split(':')[0].trim() || conceptSlug
+    const displayTitle = getDisplayTitle(conceptName, conceptData?.displayTitle)
     const description =
       conceptData?.oneLiner ||
       (concept?.text.includes(':') ? concept.text.split(':').slice(1).join(':').trim() : '')
@@ -747,9 +686,13 @@ export default async function WikiConceptArticlePage({
     try {
       tocItems =
         hasContent && conceptData
-          ? extractHeadings(conceptData.content).filter(
-              (item) => item.level === 2 && !item.id.startsWith('snapshot')
-            )
+          ? extractHeadings(conceptData.content)
+              .filter((item) => item.level === 2 && !item.id.startsWith('snapshot'))
+              .map((item) =>
+                item.id === 'faq' || item.id === 'frequently-asked-questions'
+                  ? { ...item, id: 'faq', text: 'Frequently asked questions' }
+                  : item
+              )
           : []
     } catch (error) {
       console.error('Error extracting headings:', error)
@@ -873,6 +816,7 @@ export default async function WikiConceptArticlePage({
     }
 
     const references = (conceptData?.references || []).filter((ref) => ref?.title && ref?.url)
+    const hasInlineRelatedConcepts = /^##\s+Related concepts\s*$/im.test(conceptData?.content || '')
     const relatedConceptIdsFromFrontmatter = (conceptData?.relatedConcepts || []).filter(
       (id) => id && id !== conceptSlug
     )
@@ -887,33 +831,46 @@ export default async function WikiConceptArticlePage({
         ).slice(0, 4)
       )
     )
-    const relatedConceptCards = relatedConceptIds
-      .map((relatedId) => {
-        const data = getConceptBySlug(categorySlug, relatedId, { includeNonPublished })
-        if (!data) {
-          return null
-        }
-        return {
-          id: relatedId,
-          title: data.title || relatedId,
-          summary: data.oneLiner || '',
-          href: getWikiConceptPagePath(resolvedWikiArea, categorySlug, relatedId),
-        }
-      })
-      .filter((item): item is NonNullable<typeof item> => item !== null)
-    const conceptBodyWidthClass = 'w-full max-w-[64rem]'
+    const relatedConceptCards = hasInlineRelatedConcepts
+      ? []
+      : relatedConceptIds
+          .map((relatedId) => {
+            const data = getConceptBySlug(categorySlug, relatedId, { includeNonPublished })
+            if (!data) return null
+            return {
+              id: relatedId,
+              title: getDisplayTitle(data.title || relatedId, data.displayTitle),
+              summary: data.oneLiner || '',
+              href: getWikiConceptPagePath(resolvedWikiArea, categorySlug, relatedId),
+            }
+          })
+          .filter((item): item is NonNullable<typeof item> => item !== null)
+    const conceptHeaderWidthClass = 'mx-auto w-full max-w-[64rem]'
+    const conceptBodyWidthClass = 'mx-auto w-full max-w-[70ch]'
+    const categoryHref =
+      resolvedWikiArea.basePath === PRICING_WIKI_AREA.basePath
+        ? `${PRICING_WIKI_AREA.basePath}/${category.slug}`
+        : resolvedWikiArea.basePath
+    const updatedDateLabel = conceptData?.lastUpdated
+      ? new Date(`${conceptData.lastUpdated}T00:00:00Z`).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          timeZone: 'UTC',
+        })
+      : null
     const breadcrumbs =
       resolvedWikiArea.basePath === PRICING_WIKI_AREA.basePath
         ? [
             { name: 'Pricing', url: '/wiki/pricing' },
             { name: category.title, url: `${PRICING_WIKI_AREA.basePath}/${category.slug}` },
-            { name: conceptName, url: pagePath },
+            { name: displayTitle, url: pagePath },
           ]
         : pagePath === resolvedWikiArea.basePath
           ? [{ name: category.title, url: pagePath }]
           : [
               { name: category.title, url: resolvedWikiArea.basePath },
-              { name: conceptName, url: pagePath },
+              { name: displayTitle, url: pagePath },
             ]
 
     const entityAbout = getWikiConceptEntityLink(categorySlug, conceptSlug)
@@ -980,25 +937,12 @@ export default async function WikiConceptArticlePage({
               </div>
             )}
 
-            {tocItems.length > 0 && (
-              <div className="mb-8 xl:hidden">
-                <details className="border-y border-border-soft">
-                  <summary className="cursor-pointer list-none py-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-text">
-                    On this page
-                  </summary>
-                  <div className="pb-5">
-                    <TableOfContents items={tocItems} title={conceptName} />
-                  </div>
-                </details>
-              </div>
-            )}
-
             <div className="flex gap-10">
               {/* Table of Contents Sidebar - Left side, outside content box */}
               {tocItems.length > 0 && (
                 <aside className="hidden w-56 flex-shrink-0 xl:block">
                   <div className="sticky top-24">
-                    <TableOfContents items={tocItems} title={conceptName} />
+                    <TableOfContents items={tocItems} title={displayTitle} />
                   </div>
                 </aside>
               )}
@@ -1007,92 +951,17 @@ export default async function WikiConceptArticlePage({
               <div className="min-w-0 flex-1">
                 <WikiLayout
                   breadcrumbs={[]}
-                  customGridRatio="10:2"
                   noOuterWrapper={true}
+                  showAuthorCard={false}
                   showAreasFooter={false}
-                  rightSidebarContent={
-                    <div className="space-y-6">
-                      <div className="border-t border-border pt-6">
-                        <p className="kicker-muted mb-5">Article details</p>
-                        <div className="space-y-4">
-                          <div>
-                            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.13em] text-text-subtle">
-                              Category
-                            </p>
-                            <Link
-                              href={
-                                resolvedWikiArea.basePath === PRICING_WIKI_AREA.basePath
-                                  ? `${PRICING_WIKI_AREA.basePath}/${category.slug}`
-                                  : resolvedWikiArea.basePath
-                              }
-                              className="text-[13px] font-medium text-brand-ink hover:underline"
-                            >
-                              {category.title}
-                            </Link>
-                          </div>
-                          {conceptData?.lastUpdated && (
-                            <div>
-                              <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.13em] text-text-subtle">
-                                Last updated
-                              </p>
-                              <p className="text-[13px] text-text-muted">
-                                {new Date(
-                                  `${conceptData.lastUpdated}T00:00:00Z`
-                                ).toLocaleDateString('en-US', {
-                                  year: 'numeric',
-                                  month: 'long',
-                                  day: 'numeric',
-                                  timeZone: 'UTC',
-                                })}
-                              </p>
-                            </div>
-                          )}
-                          {conceptData?.readingTime && (
-                            <div>
-                              <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.13em] text-text-subtle">
-                                Reading time
-                              </p>
-                              <p className="text-[13px] text-text-muted">
-                                {conceptData.readingTime} minutes
-                              </p>
-                            </div>
-                          )}
-                          {conceptData?.tags && conceptData.tags.length > 0 && (
-                            <div>
-                              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-text-subtle">
-                                Tags
-                              </p>
-                              <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-                                {conceptData.tags.map((tag, index) => (
-                                  <span
-                                    key={index}
-                                    className="border-b border-border pb-0.5 text-[11px] text-text-muted"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      <CiteThisPage
-                        canonicalUrl={`${SITE_ORIGIN}${pagePath}`}
-                        title={conceptName}
-                        categoryTitle={category.title}
-                        lastUpdated={conceptData?.lastUpdated || category.updated}
-                        conceptSlug={conceptSlug}
-                      />
-                    </div>
-                  }
                 >
                   {/* Header */}
                   <header
-                    className={`mb-14 border-y border-border-soft bg-surface px-6 py-10 sm:px-9 sm:py-12 ${conceptBodyWidthClass}`}
+                    className={`mb-10 border-y border-border-soft bg-surface px-6 py-9 sm:px-9 sm:py-10 ${conceptHeaderWidthClass}`}
                   >
                     <p className="kicker-accent">{resolvedWikiArea.areaLabel}</p>
-                    <h1 className="mt-5 font-serif-playfair text-[length:clamp(2.25rem,2vw+1.3rem,3.6rem)]">
-                      {conceptName}
+                    <h1 className="mt-4 font-serif-playfair text-[length:clamp(2.25rem,2vw+1.3rem,3.45rem)]">
+                      {displayTitle}
                     </h1>
                     {description && (
                       <ReactMarkdown
@@ -1130,12 +999,28 @@ export default async function WikiConceptArticlePage({
                         {description}
                       </ReactMarkdown>
                     )}
+                    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border-soft pt-4 text-[10px] uppercase tracking-[0.12em] text-text-subtle">
+                      <Link
+                        href={categoryHref}
+                        className="font-semibold text-brand-ink hover:underline"
+                      >
+                        {category.title}
+                      </Link>
+                      {updatedDateLabel && <span>Updated {updatedDateLabel}</span>}
+                      {conceptData?.readingTime && <span>{conceptData.readingTime} min read</span>}
+                    </div>
                     {snapshot && (
-                      <div className="mt-8">
+                      <div className="mt-7">
                         <SnapshotTopCard snapshot={snapshot} />
                       </div>
                     )}
                   </header>
+
+                  {tocItems.length > 0 && (
+                    <div className={`mb-12 xl:hidden ${conceptBodyWidthClass}`}>
+                      <TableOfContents items={tocItems} title={displayTitle} variant="mobile" />
+                    </div>
+                  )}
 
                   {/* Content */}
                   <div className={`wiki-concept-main-copy prose prose-lg ${conceptBodyWidthClass}`}>
@@ -1176,118 +1061,64 @@ export default async function WikiConceptArticlePage({
                             >
                               Key Facts
                             </h2>
-                            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                              {keyFacts.map((fact, index) => {
-                                // Choose icon based on content (check both title and description)
-                                const contentLower =
-                                  `${fact.title} ${fact.description}`.toLowerCase()
-                                let Icon = DollarSign
-                                if (
-                                  contentLower.includes('hour') ||
-                                  contentLower.includes('time')
-                                ) {
-                                  Icon = Clock
-                                } else if (
-                                  contentLower.includes('cream') ||
-                                  contentLower.includes('segment')
-                                ) {
-                                  Icon = Target
-                                } else if (
-                                  contentLower.includes('loyal') ||
-                                  contentLower.includes('brand') ||
-                                  contentLower.includes('retention')
-                                ) {
-                                  Icon = CheckCircle
-                                } else if (
-                                  contentLower.includes('wtp') ||
-                                  contentLower.includes('premium') ||
-                                  contentLower.includes('tier') ||
-                                  contentLower.includes('growth')
-                                ) {
-                                  Icon = TrendingUp
-                                } else if (
-                                  contentLower.includes('failure') ||
-                                  contentLower.includes('risk') ||
-                                  contentLower.includes('fail')
-                                ) {
-                                  Icon = AlertCircle
-                                } else if (
-                                  contentLower.includes('compan') ||
-                                  contentLower.includes('companies') ||
-                                  contentLower.includes('firms')
-                                ) {
-                                  Icon = Users
-                                } else if (
-                                  contentLower.includes('profit') ||
-                                  contentLower.includes('profitability') ||
-                                  contentLower.includes('operating profit')
-                                ) {
-                                  Icon = DollarSign
-                                } else if (
-                                  contentLower.includes('value-based') ||
-                                  contentLower.includes('pricing strategy')
-                                ) {
-                                  Icon = DollarSign
-                                }
-
-                                return (
-                                  <div key={index} className="border-t border-border pt-5">
-                                    <div className="mb-4 flex items-center gap-3">
-                                      <div className="flex items-center justify-center w-12 h-12 rounded-full bg-surface flex-shrink-0">
-                                        <Icon className="w-6 h-6 text-brand-ink" />
-                                      </div>
-                                      {fact.title && (
-                                        <h3 className="text-lg font-semibold text-text">
-                                          <strong>{fact.title}</strong>
-                                        </h3>
-                                      )}
-                                    </div>
-                                    <div className="text-sm sm:text-base text-text leading-[1.65] text-left">
-                                      {fact.description && (
-                                        <ReactMarkdown
-                                          remarkPlugins={[remarkGfm]}
-                                          rehypePlugins={[rehypeRaw]}
-                                          components={{
-                                            p: ({ node, ...props }) => (
-                                              <p className="mb-0 text-left" {...props} />
-                                            ),
-                                            strong: ({ node, ...props }) => (
-                                              <strong className="font-bold text-text" {...props} />
-                                            ),
-                                            a: ({ node, href, ...props }) => (
-                                              <a
-                                                href={href}
-                                                className="text-brand-ink hover:underline font-medium"
-                                                target={
-                                                  href?.startsWith('http') ? '_blank' : undefined
-                                                }
-                                                rel={
-                                                  href?.startsWith('http')
-                                                    ? 'noopener noreferrer'
-                                                    : undefined
-                                                }
-                                                {...props}
-                                              />
-                                            ),
-                                          }}
-                                        >
-                                          {fact.description}
-                                        </ReactMarkdown>
-                                      )}
-                                      {fact.sourceUrl && (
-                                        <a
-                                          href={fact.sourceUrl}
-                                          className="text-brand-ink hover:underline font-medium text-sm mt-2 block"
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                        >
-                                          {fact.sourceText || fact.sourceUrl}
-                                        </a>
-                                      )}
-                                    </div>
+                            <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
+                              {keyFacts.map((fact, index) => (
+                                <div key={index} className="border-t border-border pt-5">
+                                  <div className="mb-4 flex items-start gap-3">
+                                    <span className="pt-1 text-[10px] font-semibold tracking-[0.14em] text-brand-ink">
+                                      {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                    {fact.title && (
+                                      <h3 className="m-0 text-[18px] font-semibold leading-[1.35] text-ink">
+                                        {fact.title}
+                                      </h3>
+                                    )}
                                   </div>
-                                )
-                              })}
+                                  <div className="text-left text-[15px] leading-[1.7] text-text sm:text-[16px]">
+                                    {fact.description && (
+                                      <ReactMarkdown
+                                        remarkPlugins={[remarkGfm]}
+                                        rehypePlugins={[rehypeRaw]}
+                                        components={{
+                                          p: ({ node, ...props }) => (
+                                            <p className="mb-0 text-left" {...props} />
+                                          ),
+                                          strong: ({ node, ...props }) => (
+                                            <strong className="font-bold text-text" {...props} />
+                                          ),
+                                          a: ({ node, href, ...props }) => (
+                                            <a
+                                              href={href}
+                                              className="text-brand-ink hover:underline font-medium"
+                                              target={
+                                                href?.startsWith('http') ? '_blank' : undefined
+                                              }
+                                              rel={
+                                                href?.startsWith('http')
+                                                  ? 'noopener noreferrer'
+                                                  : undefined
+                                              }
+                                              {...props}
+                                            />
+                                          ),
+                                        }}
+                                      >
+                                        {fact.description}
+                                      </ReactMarkdown>
+                                    )}
+                                    {fact.sourceUrl && (
+                                      <a
+                                        href={fact.sourceUrl}
+                                        className="text-brand-ink hover:underline font-medium text-sm mt-2 block"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                      >
+                                        {fact.sourceText || fact.sourceUrl}
+                                      </a>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
                             </div>
                           </div>
                         )}
@@ -1817,6 +1648,34 @@ export default async function WikiConceptArticlePage({
                             </div>
                           </section>
                         )}
+
+                        <section className="not-prose mt-16 grid gap-10 border-y border-border-soft py-2 md:grid-cols-[0.85fr_1.15fr]">
+                          <div>
+                            <AuthorCard />
+                            {conceptData.tags && conceptData.tags.length > 0 && (
+                              <div className="border-t border-border-soft py-6">
+                                <p className="kicker-muted">Topics</p>
+                                <div className="mt-4 flex flex-wrap gap-x-3 gap-y-2">
+                                  {conceptData.tags.map((tag) => (
+                                    <span
+                                      key={tag}
+                                      className="border-b border-border pb-0.5 text-[11px] text-text-muted"
+                                    >
+                                      {tag}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                          <CiteThisPage
+                            canonicalUrl={`${SITE_ORIGIN}${pagePath}`}
+                            title={conceptName}
+                            categoryTitle={category.title}
+                            lastUpdated={conceptData?.lastUpdated || category.updated}
+                            conceptSlug={conceptSlug}
+                          />
+                        </section>
 
                         {/* License Footer */}
                         <WikiLicenseFooter />

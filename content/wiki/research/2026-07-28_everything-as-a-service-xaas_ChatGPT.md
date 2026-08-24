@@ -31,13 +31,13 @@ canonical: "https://sarahzou.com/wiki/business-models/everything-as-a-service"
 ---
 
 <!--
-Forward-links to pages that do not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/business-models/hardware-as-a-service (Hardware-as-a-Service)
 - /wiki/business-models/api-as-a-product (API-as-a-Product)
 - /wiki/unit-economics/gross-margin (Gross Margin)
 - /wiki/unit-economics/customer-acquisition-cost (Customer Acquisition Cost)
-- /wiki/economics-and-metrics/recurring-revenue-arr (Recurring Revenue and ARR)
-- /wiki/economics-and-metrics/net-revenue-retention (Net Revenue Retention)
+- /wiki/unit-economics/arr-mrr (Recurring Revenue and ARR)
+- /wiki/unit-economics/net-revenue-retention (Net Revenue Retention)
 -->
 
 ## Snapshot (TL;DR)
@@ -349,103 +349,6 @@ The shorter device life raises monthly economic allocation to `$18,000 / 24 = $7
 
 The downside is still contribution-positive, but margin nearly halves and payback moves beyond a year. This is why a founder should price the distribution of service outcomes, not only the average month.
 
-## How founders, operators, and investors use XaaS in practice
-
-### Founders: decide whether the model improves the customer decision
-
-Use XaaS when it removes a real adoption barrier, matches an ongoing job, and lets the provider operate the capability better than the customer. Ask:
-
-- Does the customer prefer access, flexibility, or risk transfer to ownership?
-- Does continuing operation create continuing value?
-- Can one offer replace fragmented vendors, maintenance, and internal work?
-- Can the provider measure and control enough of the result to price it?
-- Does the contract term support cash payback without trapping a poor-fit customer?
-
-If the only advantage is that a monthly price looks smaller on a slide, the model is probably shifting risk without creating value.
-
-### Product leaders: turn the service boundary into the roadmap
-
-The roadmap should include operational capabilities, not only features:
-
-- provisioning and entitlement;
-- metering and billing reconciliation;
-- customer-visible usage and limits;
-- reliability and incident evidence;
-- role-based access and audit history;
-- data export and deletion;
-- support diagnostics;
-- safe upgrades and backward compatibility; and
-- deprovisioning, returns, or migration.
-
-Every manual exception should be tagged to an account and a reason. Repeated exceptions are product requirements; unrepeatable exceptions are custom-service cost.
-
-### Pricing teams: match the metric to value and marginal cost
-
-Estimate willingness to pay for the recurring job, then test the meter against cost. A useful price architecture often has three layers:
-
-1. **access fee** to cover availability and the minimum service footprint;
-2. **usage, unit, or capacity fee** that scales with workload or value; and
-3. **premium or outcome component** for risk transfer, priority, or verified performance.
-
-Keep the number of components small enough that a buyer can forecast the bill. Provide thresholds and alerts before charging surprising overages. A technically precise meter that customers cannot predict is commercially weak.
-
-### Operators: manage a service P&L by cohort
-
-Track each activation cohort from signed contract through payback and renewal. Useful measures include:
-
-| Area | Metric | Founder question |
-| --- | --- | --- |
-| Activation | Median and 90th-percentile time to value | Are implementations repeatable? |
-| Entitlement | Active units ÷ paid units | Is the customer using what it bought? |
-| Consumption | Usage by account, unit, and workload | Is growth valuable or merely costly? |
-| Reliability | Availability, failed jobs, error budget | Is the promise being delivered? |
-| Support | Hours and tickets per $1,000 revenue | Is human effort falling with maturity? |
-| Credits | Credits and refunds ÷ service revenue | Is service failure material? |
-| Economics | Contribution per account and unit | Which segments actually make money? |
-| Cash | Deployment cash and payback by cohort | Can growth be funded? |
-| Retention | Gross retention and net revenue retention | Does value persist and expand? |
-| Exit | Export and deprovisioning time | Can the service end cleanly? |
-
-### Investors: test the quality behind recurring metrics
-
-Ask for metric definitions before comparisons.
-
-#### ARR or annualized run-rate
-
-State whether ARR includes fixed subscription, contracted capacity, current consumption, leases, maintenance, outcome fees, or professional services. State whether it uses month-end, quarter-end, trailing-period, or contract value. Reconcile the opening balance, new business, expansion, contraction, churn, and metric-policy changes.
-
-#### Net revenue retention
-
-`NRR = (opening cohort revenue + expansion - contraction - churn) / opening cohort revenue`
-
-Exclude new customers from the numerator. Define the cohort, period, currency treatment, acquisitions, and whether usage or contract values are used. Snowflake's filing is a useful example of a company describing its exact two-year consumption cohort rather than presenting NRR as a universal formula.
-
-#### Remaining performance obligations, bookings, and backlog
-
-These are not cash and do not necessarily become revenue on the original schedule. Snowflake reported about $9.8 billion of remaining performance obligations at January 31, 2026 and expected about 46% to be recognized in the following 12 months, while cautioning that timing depends on variable customer consumption and that some unused capacity can roll forward. ([Snowflake FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm))
-
-#### Gross margin and service intensity
-
-Segment software, infrastructure, hardware, professional services, support, and financing where the data permits. Review direct labor, third-party cloud, connectivity, replacement, and credit trends. A blended margin can hide a profitable software layer subsidizing a structurally low-margin service layer.
-
-#### Cash conversion
-
-Compare upfront provider cash with deposits, prepayments, financing facilities, supplier terms, activation time, and collections. Growth that requires large deployments before payback can be valuable, but it is not capital-light.
-
-### Finance and accounting: map promises before recording revenue
-
-FASB Topic 606 applies a contract-based framework to the nature, timing, and uncertainty of revenue from transfers of goods and services; leases and certain other arrangements fall under other guidance. ([FASB revenue-recognition project](https://fasb.org/projects/recently-completed-projects/revenue-recognition-summary)) A hybrid XaaS contract may contain setup, equipment, software access, support, usage, variable consideration, financing, or lease elements.
-
-Founders do not need to become technical accountants, but they should avoid creating sales terms that finance has not modeled. Before launch, document:
-
-- promised goods and services;
-- when each promise transfers;
-- fixed and variable consideration;
-- refunds, credits, bonuses, and penalties;
-- material financing or asset-control features;
-- contract acquisition and fulfillment costs; and
-- evidence that billing, revenue, and cash schedules reconcile.
-
 ## Common mistakes and misinterpretations
 
 ### Treating “XaaS” as a strategy
@@ -463,38 +366,6 @@ These streams have different predictability and risk. Separate them in forecasts
 ### Annualizing a peak month or quarter without disclosure
 
 Seasonality, implementation catch-up, a one-time usage spike, service credits, or an acquisition can distort annualized run-rate. Explain the observation window and reconcile it to recognized revenue.
-
-### Using the wrong value metric
-
-Seats fail when automation reduces users. API calls fail when efficiency improvements reduce requests without reducing customer value. Device counts fail when inactive assets remain installed. Revenue share fails when the service affects only a small part of the customer's economics.
-
-### Building billing before measurement governance
-
-Meters require identity, timestamps, aggregation, idempotency, corrections, late events, exclusions, and audit evidence. Billing disputes are product failures, not merely finance tickets.
-
-### Omitting the provider's own commitments
-
-Usage revenue may be variable while cloud reservations, staff, connectivity contracts, or equipment purchases are fixed. Model the spread between customer flexibility and provider commitment. Do not fund a pay-as-you-go promise with inflexible cost unless the portfolio is sufficiently predictable.
-
-### Calling all service labor “customer success”
-
-If labor is required to provision, configure, monitor, repair, or deliver the contracted result, it is part of the economic cost of the service regardless of departmental label. Track direct hours even if reported accounting classifications differ.
-
-### Promising outcomes the provider cannot control
-
-An outcome fee or guarantee requires control, attribution, a baseline, exclusions, and a cap. Weather, customer behavior, third-party systems, input quality, and regulatory changes can turn an attractive alignment mechanism into unpriced insurance.
-
-### Treating the SLA credit as the full cost of failure
-
-Service credits reduce revenue, but an incident also creates response labor, customer escalation, lost trust, delayed expansion, and churn. The contract remedy is not the economic loss.
-
-### Using lock-in as the retention plan
-
-Opaque data formats, punitive exit fees, and difficult exports can delay switching, but they also slow sales and attract regulatory risk. Retention should come from continuing value, workflow integration, trust, and efficient operation.
-
-### Ignoring accounting, tax, and financing classification
-
-The customer may control an asset even when the offer is marketed as a service. Setup fees may not be recognized when invoiced. Usage estimates may be variable consideration. Hardware ownership can create property, insurance, or sales-tax questions. Obtain qualified advice for the actual contract and jurisdictions.
 
 ## When this breaks: limitations and failure modes
 
@@ -601,11 +472,11 @@ Customers learn to use fewer resources, archive data, automate seats, consolidat
 - [Add-Ons and Modular Packaging](/wiki/pricing/packaging-and-bundling/add-ons-modular): separate optional premium services from the core promise.
 - [Economic Value Estimation](/wiki/pricing/value-and-customers/economic-value-estimation): quantify the customer's alternative cost, avoided risk, and operating benefit.
 - [Managed Services](/wiki/business-models/managed-services): distinguish repeatable product operation from labor-led delivery.
-- **Forward link:** `/wiki/business-models/hardware-as-a-service` for provider-funded devices, maintenance, residual value, and cash payback.
-- **Forward link:** `/wiki/business-models/api-as-a-product` for API entitlements, rate limits, usage meters, and developer experience.
-- **Forward link:** `/wiki/unit-economics/gross-margin` for cost classification and cohort contribution.
-- **Forward link:** `/wiki/economics-and-metrics/recurring-revenue-arr` for ARR policy and reconciliation.
-- **Forward link:** `/wiki/economics-and-metrics/net-revenue-retention` for cohort expansion, contraction, and churn.
+- **Related link:** `/wiki/business-models/hardware-as-a-service` for provider-funded devices, maintenance, residual value, and cash payback.
+- **Related link:** `/wiki/business-models/api-as-a-product` for API entitlements, rate limits, usage meters, and developer experience.
+- **Related link:** `/wiki/unit-economics/gross-margin` for cost classification and cohort contribution.
+- **Related link:** `/wiki/unit-economics/arr-mrr` for ARR policy and reconciliation.
+- **Related link:** `/wiki/unit-economics/net-revenue-retention` for cohort expansion, contraction, and churn.
 
 ## Sources
 
@@ -638,8 +509,8 @@ Customers learn to use fewer resources, archive data, automate seats, consolidat
 - `/wiki/pricing/packaging-and-bundling/packaging` - service scope, entitlements, and tiers
 - `/wiki/pricing/packaging-and-bundling/add-ons-modular` - optional premium service components
 - `/wiki/pricing/value-and-customers/economic-value-estimation` - customer value and alternative cost
-- `/wiki/business-models/hardware-as-a-service` - forward link after publication
-- `/wiki/business-models/api-as-a-product` - forward link after publication
-- `/wiki/unit-economics/gross-margin` - forward link after publication
-- `/wiki/economics-and-metrics/recurring-revenue-arr` - forward link after publication
-- `/wiki/economics-and-metrics/net-revenue-retention` - forward link after publication
+- `/wiki/business-models/hardware-as-a-service` - device financing and lifecycle economics
+- `/wiki/business-models/api-as-a-product` - entitlements, rate limits, and developer experience
+- `/wiki/unit-economics/gross-margin` - cost classification and cohort contribution
+- `/wiki/unit-economics/arr-mrr` - ARR and MRR policy and reconciliation
+- `/wiki/unit-economics/net-revenue-retention` - expansion, contraction, and churn

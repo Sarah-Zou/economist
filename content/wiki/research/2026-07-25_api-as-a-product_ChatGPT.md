@@ -326,75 +326,6 @@ Assume direct cost becomes:
 
 Volume doubled and revenue grew, yet margin collapsed. The example shows why "more API calls" is not a sufficient traction story. Founders need the realized price, cost per billable unit, work multiplier, and margin by cohort.
 
-## How founders, operators, and investors use the model
-
-### Founders: design the wedge and the pitch
-
-In a pitch deck, explain four things without relying on "API-first" as shorthand:
-
-1. **The embedded job:** What production outcome does the customer delegate?
-2. **Why buy:** Why is integrating faster, safer, or cheaper than building or using an alternative?
-3. **The expansion mechanism:** Which customer activity increases usage and revenue?
-4. **The cost boundary:** Which upstream or infrastructure costs grow with that activity?
-
-Show one real integration path and time to activated value. Separate product revenue from implementation services. If design partners require custom work, state what is temporary discovery and what will become the standard contract.
-
-For fundraising, report usage with quality. Ten million free test calls do not equal ten million valuable transactions. Useful evidence includes production billable units, paying organizations, cohort retention, expansion, margin, uptime, successful outcomes, and customer concentration.
-
-### Product and engineering: manage an external contract
-
-Use an API review that covers behavior, documentation, security, billing, and support before release. Maintain the OpenAPI or equivalent description as part of the tested build. Contract-test SDKs and examples. Record request IDs across the gateway, service, upstream provider, usage ledger, and invoice.
-
-Release decisions should consider customer code that the provider cannot update. Stripe's current versioning documentation, for example, distinguishes backward-compatible monthly releases from major releases that may contain breaking changes and supports explicit version selection. The specific cadence is company-specific; the transferable practice is to make compatibility promises explicit and testable. ([Stripe API versioning](https://docs.stripe.com/api/versioning))
-
-### Revenue and finance: reconcile consumption to cash
-
-Build a monthly control from raw usage to rated usage, invoice, credit, recognized revenue, and cash. Investigate gaps such as:
-
-- valid usage events that did not reach the billing system;
-- duplicate events counted twice;
-- late-arriving events after invoice finalization;
-- test or internal traffic billed as production;
-- unapproved manual credits;
-- unit definitions that differ between contract and code;
-- account hierarchy changes that split or merge usage;
-- committed spend that is mistaken for consumption revenue.
-
-Usage-based customers often ask for budget alerts, hard caps, and spend forecasts. These controls reduce bill shock and can increase willingness to deploy the API more broadly.
-
-### Operators: run by customer impact
-
-Monitor at least:
-
-- successful production calls or outcomes;
-- p50, p95, and p99 latency for critical endpoints;
-- server error, client error, timeout, and rate-limit rates;
-- dependency failures and route-level unit cost;
-- webhook success, retry count, and delivery lag;
-- metering lag and invoice reconciliation differences;
-- credential anomalies and abusive consumption;
-- incidents, time to detect, and time to recover;
-- version adoption and deprecated-version traffic.
-
-Do not aggregate away the customer. A 99.99% global success rate can coexist with a total failure for one tenant, region, or provider route.
-
-### Investors: distinguish an API surface from an API business
-
-An investor should ask:
-
-- Who owns the integration decision and budget?
-- How long does activation take, including security and procurement?
-- What percentage of usage is production and billable?
-- Does expansion come from customer success, price increases, or acquired accounts?
-- What are gross margin and contribution margin by product and large customer?
-- Which upstream providers can change price, policy, or capacity?
-- How much revenue lacks a minimum commitment?
-- What is the cost and timeline to replace the API?
-- How many public versions are supported, and what does that support cost?
-- What happens to the customer when the API fails?
-
-A high switching cost can improve retention, but it does not excuse weak reliability. If the customer's cost of failure is high, it may demand redundancy, contractual protections, escrow, multi-provider routing, or the ability to exit.
-
 ## Common mistakes and misinterpretations
 
 ### Mistake 1: "We have endpoints, so we have a product"
@@ -412,30 +343,6 @@ Customers design concurrency, queues, retries, and launch capacity around limits
 ### Mistake 4: Assuming "exactly once" without designing idempotency
 
 Distributed systems time out. The client may not know whether the server completed an operation. Without an idempotency policy, a retry can duplicate a charge, message, order, or job. Document which operations are idempotent, the key scope and retention period, and how conflicting replays behave.
-
-### Mistake 5: Changing semantics without changing the schema
-
-A field can keep the same name and type while its meaning, default, ordering, precision, or freshness changes. Customer code may break even though schema validation passes. Compatibility review must cover behavior, not just syntax.
-
-### Mistake 6: Confusing committed spend, usage, revenue, and ARR
-
-A signed commitment may be cancellable or may not be consumed. Prepaid cash may be a liability until service is delivered. Usage can occur before billing. Define each metric and reconcile it to the financial statements instead of multiplying one month's volatile usage by twelve.
-
-### Mistake 7: Reporting blended gross margin only
-
-Mix can hide loss-making endpoints, routes, and large accounts. Discounts, geography, customer-specific support, provider pass-through, and model selection can change margin. Price and routing decisions require unit-level views.
-
-### Mistake 8: Launching a free tier without an abuse model
-
-Free access can improve discovery and testing. It can also fund scraping, credential testing, resale, model extraction, or expensive automated workloads. Isolate test capabilities, restrict sensitive functions, set budgets and velocity controls, and require stronger verification before raising limits.
-
-### Mistake 9: Shipping many SDKs that drift from the service
-
-An unsupported SDK becomes another broken contract. Start with the languages that serve real customers, generate stable parts where possible, contract-test them, and publish their support and version policy.
-
-### Mistake 10: Calling pass-through cost "nearly free software"
-
-Some API products depend on carriers, data licensors, payment networks, cloud infrastructure, or model providers. Those costs can vary by route, region, product, or supplier policy. Software delivery does not guarantee software-like margin.
 
 ## When this breaks: limitations and poor-fit conditions
 

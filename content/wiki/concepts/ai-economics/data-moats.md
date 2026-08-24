@@ -251,8 +251,8 @@ At day 90, choose among four honest conclusions: (1) **moat forming** — durabl
 ## Related concepts
 
 - [TAM, SAM, SOM](/wiki/go-to-market/tam-sam-som): estimate the reachable market that can generate the required data density.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods): connect defensibility claims to valuation without treating data volume as an asset appraisal.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc): decide whether the cost and speed of building the data system justify external capital.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods): connect defensibility claims to valuation without treating data volume as an asset appraisal.
+- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc): decide whether the cost and speed of building the data system justify external capital.
 - [Value-Based Pricing](/wiki/pricing/foundations/value-based-pricing): price the outcome created by the data advantage.
 - [Economic Value Estimation](/wiki/pricing/value-and-customers/economic-value-estimation): quantify avoided costs or incremental profit in pilots.
 - [Customer Use Cases](/wiki/pricing/value-and-customers/customer-use-cases): start with the decision and outcome before designing the dataset.

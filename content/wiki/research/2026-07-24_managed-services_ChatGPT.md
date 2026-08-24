@@ -286,70 +286,6 @@ Suppose automation reduces average delivery time from 18 to 15 hours without deg
 
 Coverage rises to 1.31. Gross margin does not improve immediately if the team remains fully employed; the business has created capacity. Margin improves when that capacity prevents hiring, supports more customers, replaces contractors, or reduces service failures. Treating saved hours as instant accounting profit would overstate the benefit.
 
-## How founders, operators, and investors use the model
-
-### Founders: choose the wedge and sequence productization
-
-Start with a narrow customer and problem where the desired outcome repeats, access can be obtained safely, and workload can be counted. Deliver manually enough to learn the workflow, but instrument every handoff and exception. Standardize before automating; automate before expanding scope.
-
-A practical sequence is:
-
-1. sell one defined outcome to one [ideal customer profile](/wiki/pricing/value-and-customers/ideal-customer-profile);
-2. document the service catalog and responsibility matrix;
-3. measure hours, events, exceptions, and quality by account;
-4. turn common work into runbooks and product features;
-5. move variable workload into a [hybrid pricing](/wiki/pricing/models-and-metering/hybrid-pricing) meter or add-on; and
-6. add adjacent services only after the first offer has stable economics.
-
-### Operators: run one service ledger
-
-Review these metrics by offer and customer cohort:
-
-- recurring service revenue and gross margin;
-- direct labor hours per managed unit;
-- productive capacity, required hours, and coverage;
-- ticket or event volume by severity;
-- acknowledgement, response, restoration, and resolution attainment;
-- repeat incidents and rework;
-- exception and straight-through rates;
-- onboarding time and onboarding cost;
-- service credits and unbilled work;
-- gross and net revenue retention;
-- customer concentration; and
-- privileged-access and subcontractor inventory.
-
-Blended averages can hide one profitable standardized offer subsidizing a custom, loss-making one.
-
-### Investors: separate recurrence from operating leverage
-
-An investor should ask:
-
-- What portion of revenue is recurring managed-service fees versus projects, setup, resale, or pass-through spend?
-- How much contract value is non-cancelable?
-- Does gross margin improve by cohort after onboarding?
-- Are delivery hours per comparable unit falling?
-- Which tasks are standardized or automated, with what quality result?
-- How concentrated are customers, vendors, platforms, and key operators?
-- What liability, service-credit, breach, and business-continuity exposure sits behind the contract?
-- Can a software vendor or customer internalize the managed layer?
-
-Accenture's filings are a useful caution against optimizing one metric in isolation. The company reports utilization because compensation is a major operating cost, while its 2025 annual report warns that utilization that is too high or too low can hurt engagement, work quality, staffing ability, and results. A startup should target resilient coverage, not maximum busyness. ([Accenture 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1467373/000146737325000217/acn-20250831.htm))
-
-### Pitch deck: show the service engine
-
-A credible business-model slide should show:
-
-1. the managed unit and customer outcome;
-2. base and variable price;
-3. recurring gross margin by offer;
-4. delivery hours and exception rate by customer cohort;
-5. capacity coverage and hiring trigger;
-6. retention and expansion from managed units;
-7. the automation or productization roadmap; and
-8. the security and responsibility boundary.
-
-Do not label total contract bookings as ARR. If a contract is cancelable, volume-dependent, or contains one-time work, show those attributes.
-
 ## Contract and revenue-recognition implications
 
 A managed-services agreement commonly covers term and termination, scope, pricing and indexation, service levels, service credits, customer duties, change control, data use, security, subcontractors, intellectual property, insurance, liability, incident cooperation, business continuity, audit evidence, transition assistance, and data return or deletion.
@@ -375,26 +311,6 @@ Flat pricing works only when the workload distribution is bounded. Without manag
 ### "High utilization proves efficiency"
 
 Near-total utilization leaves no room for incidents, coaching, process improvement, sales support, or leave. It can increase service failures and attrition. Measure coverage and workload variability, not only billable time.
-
-### "We will automate it later"
-
-Automation is hardest when every customer has a unique process and exception policy. Narrow the offer and normalize inputs first. Otherwise the company automates one-off work repeatedly.
-
-### "Fast response means the problem is solved"
-
-Acknowledgement, response, restoration, resolution, and outcome are different clocks. Sales materials and contracts should use the same definitions as the operating dashboard.
-
-### "The customer owns security because it owns the data"
-
-The provider may hold credentials, logs, backups, configurations, or sensitive data and may be an attractive path into many customers. Security duties must follow actual access and control.
-
-### "Customer-specific work creates a moat"
-
-Bespoke knowledge can increase switching costs, but it can also trap the provider in non-transferable labor. A defensible service system produces reusable tooling, procedures, benchmarks, and learning without violating customer confidentiality.
-
-### "Automation savings are immediate profit"
-
-Saved hours first create capacity. Financial benefit arrives when the company avoids cost, serves more demand, improves retention or quality, or changes price. Keep operational capacity and recognized profit distinct.
 
 ## When this breaks: limitations of managed services
 
@@ -487,7 +403,7 @@ At day 90, classify the model honestly:
 - [Economic Value Estimation](/wiki/pricing/value-and-customers/economic-value-estimation): quantify savings, risk reduction, or released capacity.
 - [Ideal Customer Profile](/wiki/pricing/value-and-customers/ideal-customer-profile): target customers with similar systems, workload, and risk.
 - [Customer Use Cases](/wiki/pricing/value-and-customers/customer-use-cases): define the workflow and outcome before designing the service catalog.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc): match the model's labor and working-capital needs to financing strategy.
+- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc): match the model's labor and working-capital needs to financing strategy.
 
 ### Planned pages to cross-link when published
 
@@ -529,8 +445,7 @@ At day 90, classify the model honestly:
 | economic value estimation | `/wiki/pricing/value-and-customers/economic-value-estimation` | Buyer outcome and worked example |
 | ideal customer profile | `/wiki/pricing/value-and-customers/ideal-customer-profile` | Founder implementation sequence |
 | customer use cases | `/wiki/pricing/value-and-customers/customer-use-cases` | Definition and offer design |
-| bootstrapping vs. venture capital | `/wiki/fundraising/bootstrapping-vs-vc` | Financing and pitch-deck discussion |
-| API as a product | `/wiki/business-models/api-as-a-product` | Adjacent-model comparison; add after publication |
-| service-level agreements | `/wiki/governance-and-process/service-level-agreements` | Contract and operating framework; add when published |
-| gross margin | `/wiki/unit-economics/gross-margin` | Formulas and investor diligence; add when published |
-| recurring revenue and ARR | `/wiki/economics-and-metrics/recurring-revenue-arr` | Bookings-versus-ARR warning; add when published |
+| bootstrapping vs. venture capital | `/fundraising/bootstrapping-vs-vc` | Financing and pitch-deck discussion |
+| API as a product | `/wiki/business-models/api-as-a-product` | Adjacent-model comparison |
+| gross margin | `/wiki/unit-economics/gross-margin` | Formulas and investor diligence |
+| recurring revenue and ARR | `/wiki/unit-economics/arr-mrr` | Bookings-versus-ARR warning |

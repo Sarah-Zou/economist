@@ -31,13 +31,13 @@ canonical: "https://sarahzou.com/wiki/go-to-market/product-market-fit"
 ---
 
 <!--
-Forward-links to pages that may not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/go-to-market/positioning (Positioning)
 - /wiki/unit-economics/customer-acquisition-cost (Customer Acquisition Cost)
 - /wiki/unit-economics/customer-lifetime-value (Customer Lifetime Value)
 - /wiki/unit-economics/contribution-margin (Contribution Margin)
-- /wiki/economics-and-metrics/churn (Churn)
-- /wiki/economics-and-metrics/net-revenue-retention (Net Revenue Retention)
+- /wiki/unit-economics/churn-rate (Churn)
+- /wiki/unit-economics/net-revenue-retention (Net Revenue Retention)
 -->
 
 ## Snapshot (TL;DR)
@@ -164,7 +164,7 @@ Specify the customer tightly enough that two analysts would classify the same ac
 
 A useful segment definition is not "small businesses." It is "independent US accounting firms with 5-25 employees that prepare more than 300 individual returns per season and currently collect client documents by email."
 
-Use [Ideal Customer Profile](/wiki/value-and-customers/ideal-customer-profile), [Customer Segments](/wiki/value-and-customers/customer-segments), and [Customer Use Cases](/wiki/value-and-customers/customer-use-cases) to keep the market boundary explicit.
+Use [Ideal Customer Profile](/wiki/pricing/value-and-customers/ideal-customer-profile), [Customer Segments](/wiki/pricing/value-and-customers/customer-segments), and [Customer Use Cases](/wiki/pricing/value-and-customers/customer-use-cases) to keep the market boundary explicit.
 
 ### 2. Define the outcome and critical event
 
@@ -219,7 +219,7 @@ Payment is behavior. For a commercial product, measure whether target customers 
 - expansion into more seats, workflows, volume, or locations;
 - a purchasing process that becomes faster as references and category understanding improve.
 
-Connect pricing to [Willingness to Pay](/wiki/value-and-customers/willingness-to-pay), [Value Drivers](/wiki/value-and-customers/value-drivers), and the chosen [Pricing Metric](/wiki/models-and-metering/pricing-metric-value-metric).
+Connect pricing to [Willingness to Pay](/wiki/pricing/value-and-customers/willingness-to-pay), [Value Drivers](/wiki/pricing/value-and-customers/value-drivers), and the chosen [Pricing Metric](/wiki/pricing/models-and-metering/pricing-metric-value-metric).
 
 ### 6. Measure customer economics
 
@@ -466,137 +466,6 @@ The next tests are to:
 6. understand the six points of GRR loss before expansion hides it;
 7. repeat the survey with clear respondent and nonrespondent analysis.
 
-## How founders use PMF evidence in practice
-
-### Build a one-page PMF contract
-
-Before examining the dashboard, write the measurement contract:
-
-- target segment;
-- excluded populations;
-- use case and buying trigger;
-- critical outcome;
-- activation window;
-- retention or repeat-purchase window;
-- cohort start event;
-- revenue definition;
-- survey eligibility;
-- contribution cost definition;
-- thresholds that would trigger continue, narrow, change, or stop decisions.
-
-This prevents the team from changing definitions after seeing an inconvenient result.
-
-### Run discovery against behavior
-
-Interview customers from at least four groups:
-
-1. activated and retained;
-2. activated and churned;
-3. qualified but never activated;
-4. evaluated but did not buy.
-
-Ask about the prior workflow, trigger event, consequences of inaction, alternatives considered, buying process, realized outcome, and reason for stopping. Feature requests are less useful unless tied to a failed or expensive job.
-
-### Use cohorts to choose the roadmap
-
-Find behaviors associated with durable value, then test interventions that cause more qualified customers to reach them. Avoid simply copying power-user behavior into onboarding. Power users may take an action because they were already highly motivated.
-
-The operating loop is:
-
-`cohort difference -> qualitative investigation -> causal hypothesis -> experiment -> retained outcome`
-
-Prioritize changes that improve the critical outcome, time to value, retention, or cost to serve. A feature that raises clicks but does not improve these downstream measures may be activity without fit.
-
-### Use PMF to narrow the ICP
-
-Compare activation, retention, payment, support burden, and expansion across segments. The strongest wedge is not always the largest segment. A smaller segment with a severe problem, high retention, low service burden, and concentrated channels may be a better starting market than a broad segment with many low-intent leads.
-
-Use [TAM, SAM, and SOM](/wiki/go-to-market/tam-sam-som) after identifying the wedge. Market-size slides cannot establish fit; they estimate how far a proven wedge might expand.
-
-### Use PMF to design pricing and packaging
-
-Identify the benefit retained customers value and the unit that grows with it. Then test:
-
-- whether the economic buyer will pay before full implementation;
-- whether the price metric tracks value without producing bill shock;
-- whether packaging guides customers to the critical outcome;
-- whether expansion follows real value or contractual friction;
-- whether discounts change retention quality;
-- whether gross and contribution margins remain viable.
-
-Connect the result to [Packaging](/wiki/packaging-and-bundling/packaging), [Subscription Model](/wiki/models-and-metering/subscription-model), [Usage-Based Pricing](/wiki/models-and-metering/usage-based-pricing), or [Transaction-Based Pricing](/wiki/models-and-metering/transaction-based-pricing), depending on the mechanism.
-
-### Use PMF to decide when to add growth spend
-
-Scale a channel only after its cohorts retain and contribute acceptably. Track each channel from qualified entry through activation, retention, revenue, and contribution. A lower cost per lead can be worse if those leads do not activate or stay.
-
-As spend rises, watch whether:
-
-- the segment becomes less qualified;
-- sales cycles lengthen;
-- discounts increase;
-- onboarding time rises;
-- retention declines;
-- support cost grows;
-- payback stretches.
-
-These are signs that the company may be exhausting a narrow wedge or buying growth outside the fit boundary.
-
-### Use PMF in the pitch deck
-
-A clear PMF slide can contain five panels:
-
-1. **Who and what:** precise segment, trigger, and critical outcome.
-2. **Cohorts:** activation and retention by cohort age, with counts.
-3. **Economics:** price, gross or contribution margin, CAC, and payback.
-4. **Pull:** organic/referral share, sales-cycle trend, repeat purchase, or expansion.
-5. **Constraint:** what breaks next and how capital changes it.
-
-Label every denominator and date. Show new-customer revenue separately from same-customer expansion. Distinguish contracted revenue from usage and collected cash. If fit exists only in one segment or one acquisition motion, say so.
-
-## How investors and operators use PMF
-
-### Investors triangulate independent evidence
-
-An investor may test whether customer claims, cohort data, invoices, pipeline, product telemetry, and reference calls tell the same story.
-
-Common questions include:
-
-- Who is the customer with the strongest pull, and who is not?
-- What do customers stop doing after adopting the product?
-- Which cohort is old enough to support the retention claim?
-- How many retained customers remain active versus merely contracted?
-- How much growth comes from new logos, expansion, price, or discounts ending?
-- Which founder actions have not yet been productized?
-- Does unit economics improve or deteriorate as less obvious customers enter?
-- What would falsify management's PMF claim?
-
-The purpose is not to demand a universal benchmark. It is to find out whether real market demand persists after accounting for measurement choices and subsidies.
-
-### Product operators manage the outcome chain
-
-Product teams use the evidence stack to connect roadmap decisions to activation and durable use. They instrument the critical event, inspect drop-off, compare behavioral cohorts, run experiments, and monitor whether the improvement persists in later cohorts.
-
-### Revenue operators separate landing from expanding
-
-Sales and customer-success teams compare:
-
-- qualified opportunity conversion;
-- time to first value;
-- implementation completion;
-- renewal and GRR;
-- expansion and NRR;
-- support or success hours per account;
-- retention by seller, channel, segment, and discount band.
-
-Expansion is especially useful in B2B because customers can begin with a limited deployment. But NRR above 100% must never be used to hide weak logo retention or concentration in a few expanding accounts.
-
-### Finance operators test the economic boundary
-
-Finance reconciles product metrics to invoices, revenue, cash, refunds, credits, and delivery costs. It also tests whether cohort economics change as the company scales.
-
-The key question is not only "Do customers stay?" It is "Can the company repeatedly acquire and serve the customers who stay while retaining enough value to fund the next customer?"
-
 ## Common mistakes and misinterpretations
 
 ### Treating PMF as a binary company-wide badge
@@ -614,46 +483,6 @@ Revenue can come from custom work, founder relationships, deep discounts, channe
 ### Counting growth without retention
 
 Paid acquisition can refill a leaking bucket. Plot mature cohorts and acquisition-source quality.
-
-### Counting retention without defining value
-
-An annual contract may remain paid after users stop receiving value. A mobile user can log in frequently because the interface is confusing. Define behavioral, logo, and revenue retention separately.
-
-### Reporting only blended averages
-
-Blended activation or retention hides differences by cohort age, segment, channel, product version, seller, geography, and price. Aggregate only after inspecting the parts.
-
-### Including immature cohorts
-
-Do not calculate six-month retention using customers that have not had six months to churn or return. Publish the eligible denominator.
-
-### Letting NRR hide logo churn
-
-A few large expansions can offset many customer losses. Report GRR, NRR, logo retention, concentration, and the distribution of expansion.
-
-### Calling founder-led sales repeatable
-
-Founder selling is valuable discovery. It becomes repeatable only when the qualification, message, proof, pricing, implementation, and renewal mechanics can be taught and reproduced.
-
-### Confusing market size with market pull
-
-A large TAM is an opportunity estimate, not evidence that customers want this product now.
-
-### Assuming high engagement is always good
-
-Usage must map to value. Customers may use a support channel heavily because the product is broken, or open a dashboard repeatedly because the underlying process failed.
-
-### Optimizing a correlated activation event
-
-If retained users invite teammates, forcing every new user to invite teammates may not cause retention. Test the intervention.
-
-### Scaling before the cost definition is honest
-
-Exclude implementation, customer success, incentives, payment losses, model inference, refunds, or founder labor and contribution can look far better than the business really is.
-
-### Assuming PMF never weakens
-
-New competition, technology shifts, regulation, market saturation, price changes, or quality regressions can reduce fit. Monitor new cohorts and existing customers separately.
 
 ## When this breaks: limitations and failure modes
 
@@ -752,19 +581,19 @@ Future-vision products may need education before customers can ask for them. Tra
 
 - [Go-to-Market Strategy](/wiki/go-to-market) - turns a proven customer and use case into a repeatable acquisition, sales, onboarding, and expansion system.
 - [Positioning](/wiki/go-to-market/positioning) - communicates who the product is for, the alternative it displaces, and the differentiated value.
-- [Ideal Customer Profile](/wiki/value-and-customers/ideal-customer-profile) - defines the accounts most likely to experience and retain value.
-- [Customer Segments](/wiki/value-and-customers/customer-segments) - creates mutually useful market groups for cohort and economic comparison.
-- [Customer Use Cases](/wiki/value-and-customers/customer-use-cases) - specifies the job, workflow, trigger, and outcome behind the fit claim.
-- [Jobs to Be Done](/wiki/value-and-customers/jobs-to-be-done) - explains the progress a customer is trying to make and the competing status quo.
-- [Willingness to Pay](/wiki/value-and-customers/willingness-to-pay) - tests whether perceived and realized value supports a price.
-- [Value Drivers](/wiki/value-and-customers/value-drivers) - identifies the measurable sources of customer benefit.
+- [Ideal Customer Profile](/wiki/pricing/value-and-customers/ideal-customer-profile) - defines the accounts most likely to experience and retain value.
+- [Customer Segments](/wiki/pricing/value-and-customers/customer-segments) - creates mutually useful market groups for cohort and economic comparison.
+- [Customer Use Cases](/wiki/pricing/value-and-customers/customer-use-cases) - specifies the job, workflow, trigger, and outcome behind the fit claim.
+- [Jobs to Be Done](/wiki/pricing/value-and-customers/jobs-to-be-done) - explains the progress a customer is trying to make and the competing status quo.
+- [Willingness to Pay](/wiki/pricing/value-and-customers/willingness-to-pay) - tests whether perceived and realized value supports a price.
+- [Value Drivers](/wiki/pricing/value-and-customers/value-drivers) - identifies the measurable sources of customer benefit.
 - [TAM, SAM, and SOM](/wiki/go-to-market/tam-sam-som) - estimates expansion potential after the initial wedge is demonstrated.
-- [Subscription Model](/wiki/models-and-metering/subscription-model) - connects recurring value to recurring payment and retention.
-- [Freemium Model](/wiki/models-and-metering/freemium-model) - separates free-product engagement from paid conversion and economic fit.
-- [Pricing Metric / Value Metric](/wiki/models-and-metering/pricing-metric-value-metric) - aligns expansion revenue with customer value.
+- [Subscription Model](/wiki/pricing/models-and-metering/subscription-model) - connects recurring value to recurring payment and retention.
+- [Freemium Model](/wiki/pricing/models-and-metering/freemium-model) - separates free-product engagement from paid conversion and economic fit.
+- [Pricing Metric / Value Metric](/wiki/pricing/models-and-metering/pricing-metric-value-metric) - aligns expansion revenue with customer value.
 - [Two-Sided Markets](/wiki/economics-for-founders/two-sided-markets) - extends PMF analysis to cross-side participation and liquidity.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc) - connects the PMF path to capital strategy, pace, and dilution.
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a) - shows how evidence expectations change across funding stages.
+- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc) - connects the PMF path to capital strategy, pace, and dilution.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a) - shows how evidence expectations change across funding stages.
 
 ## Sources used
 
@@ -783,22 +612,22 @@ Future-vision products may need education before customers can ask for them. Tra
 | Anchor text | Target | Status / placement |
 | --- | --- | --- |
 | Go-to-Market Strategy | `/wiki/go-to-market` | Existing category hub; link from the definition and scaling sections |
-| Ideal Customer Profile | `/wiki/value-and-customers/ideal-customer-profile` | Existing page; link from segment definition and founder checklist |
-| Customer Segments | `/wiki/value-and-customers/customer-segments` | Existing page; link from cohort segmentation guidance |
-| Customer Use Cases | `/wiki/value-and-customers/customer-use-cases` | Existing page; link from outcome definition |
-| Jobs to Be Done | `/wiki/value-and-customers/jobs-to-be-done` | Existing page; link from discovery and alternatives discussion |
-| Willingness to Pay | `/wiki/value-and-customers/willingness-to-pay` | Existing page; link from pricing and payment evidence |
-| Value Drivers | `/wiki/value-and-customers/value-drivers` | Existing page; link from benefit and outcome selection |
+| Ideal Customer Profile | `/wiki/pricing/value-and-customers/ideal-customer-profile` | Existing page; link from segment definition and founder checklist |
+| Customer Segments | `/wiki/pricing/value-and-customers/customer-segments` | Existing page; link from cohort segmentation guidance |
+| Customer Use Cases | `/wiki/pricing/value-and-customers/customer-use-cases` | Existing page; link from outcome definition |
+| Jobs to Be Done | `/wiki/pricing/value-and-customers/jobs-to-be-done` | Existing page; link from discovery and alternatives discussion |
+| Willingness to Pay | `/wiki/pricing/value-and-customers/willingness-to-pay` | Existing page; link from pricing and payment evidence |
+| Value Drivers | `/wiki/pricing/value-and-customers/value-drivers` | Existing page; link from benefit and outcome selection |
 | TAM, SAM, and SOM | `/wiki/go-to-market/tam-sam-som` | Existing page; link where market size is distinguished from fit |
-| Subscription Model | `/wiki/models-and-metering/subscription-model` | Existing page; link from recurring payment and retention |
-| Freemium Model | `/wiki/models-and-metering/freemium-model` | Existing page; link from free-product limitation |
-| Pricing Metric / Value Metric | `/wiki/models-and-metering/pricing-metric-value-metric` | Existing page; link from expansion and pricing design |
+| Subscription Model | `/wiki/pricing/models-and-metering/subscription-model` | Existing page; link from recurring payment and retention |
+| Freemium Model | `/wiki/pricing/models-and-metering/freemium-model` | Existing page; link from free-product limitation |
+| Pricing Metric / Value Metric | `/wiki/pricing/models-and-metering/pricing-metric-value-metric` | Existing page; link from expansion and pricing design |
 | Two-Sided Markets | `/wiki/economics-for-founders/two-sided-markets` | Existing page; link from marketplace limitations |
-| Bootstrapping vs. Venture Capital | `/wiki/fundraising/bootstrapping-vs-vc` | Existing page; link from capital allocation |
-| Pre-Seed, Seed, and Series A | `/wiki/fundraising/pre-seed-seed-series-a` | Existing page; link from investor evidence |
-| Positioning | `/wiki/go-to-market/positioning` | Forward link; scheduled next in the editorial calendar |
-| Marketplace Model | `/wiki/business-models/marketplace-model` | Forward link until the July 29 draft is published |
-| Customer Acquisition Cost | `/wiki/unit-economics/customer-acquisition-cost` | Forward link; use in CAC payback section after page exists |
-| Customer Lifetime Value | `/wiki/unit-economics/customer-lifetime-value` | Forward link; use only with observed retention and margin caveats |
-| Contribution Margin | `/wiki/unit-economics/contribution-margin` | Forward link; use in economics and scaling sections |
-| Net Revenue Retention | `/wiki/economics-and-metrics/net-revenue-retention` | Forward link; use in formula and investor sections |
+| Bootstrapping vs. Venture Capital | `/fundraising/bootstrapping-vs-vc` | Existing page; link from capital allocation |
+| Pre-Seed, Seed, and Series A | `/fundraising/pre-seed-seed-series-a` | Existing page; link from investor evidence |
+| Positioning | `/wiki/go-to-market/positioning` | Use in segmentation, category, and messaging sections |
+| Marketplace Model | `/wiki/business-models/marketplace-model` | Use for marketplace-specific PMF evidence |
+| Customer Acquisition Cost | `/wiki/unit-economics/customer-acquisition-cost` | Use in acquisition and payback analysis |
+| Customer Lifetime Value | `/wiki/unit-economics/customer-lifetime-value` | Use only with observed retention and margin caveats |
+| Contribution Margin | `/wiki/unit-economics/contribution-margin` | Use in economics and scaling sections |
+| Net Revenue Retention | `/wiki/unit-economics/net-revenue-retention` | Use in retention and expansion analysis |

@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-19  
 **Priority / phase:** 8 / P1  
 **Proposed page title:** Startup Term Sheets: Economics, Control, and Negotiation  
-**Recommended URL:** `/wiki/fundraising/term-sheets`  
+**Recommended URL:** `/fundraising/term-sheets`  
 **Primary keyword:** startup term sheet  
 **Search intent:** Practical informational. The reader wants to understand a venture-capital term sheet, identify the economic and control provisions that matter, model valuation, option-pool and liquidation-preference outcomes, negotiate efficiently, and know what must happen before the financing actually closes.  
 **Secondary keywords:** venture capital term sheet, Series A term sheet, term sheet negotiation, liquidation preference, protective provisions, startup option pool, non-binding term sheet
@@ -26,6 +26,7 @@ tags: ["term sheet", "venture capital", "fundraising", "liquidation preference",
 readingTime: 19
 lastUpdated: "2026-07-19"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/fundraising/term-sheets"
 ---
 
 ## Snapshot (TL;DR)
@@ -198,7 +199,7 @@ State:
 - the hiring plan that supports the size; and
 - treatment of grants made before closing.
 
-A pre-money pool top-up dilutes existing holders, not the new investor's negotiated percentage. See the worked model in [Dilution and Cap Tables](/wiki/fundraising/dilution-cap-tables).
+A pre-money pool top-up dilutes existing holders, not the new investor's negotiated percentage. See the worked model in [Dilution and Cap Tables](/fundraising/dilution-cap-tables).
 
 ### Liquidation preference
 
@@ -467,18 +468,6 @@ Use a decision table:
 
 Convert non-price terms to scenarios and dollars where possible. Do not assign them arbitrary “valuation points.”
 
-## How founders, investors, and operators use term sheets
-
-| Role | Practical use | Deliverable |
-| --- | --- | --- |
-| Founder | Choose capital and partner; negotiate priorities | Ranked issues list and decision model |
-| Investor | Reserve economics, governance, and diligence path | Approved investment outline |
-| Board | Evaluate financing alternatives and fiduciary trade-offs | Board materials and authorization |
-| Finance | Model ownership, pool, runway, and exits | Pro forma cap table and waterfall |
-| Legal | Translate business deal into consistent documents | Issues list and definitive agreements |
-| People team | Plan pool and retention | Hiring grant forecast |
-| Existing investors | Evaluate conversion, waivers, and participation | Consent and pro rata plan |
-
 ## Common mistakes and misinterpretations
 
 ### Negotiating valuation in isolation
@@ -496,38 +485,6 @@ Participation, seniority, cumulative dividends, and stacked rounds can make a 1x
 ### Ignoring the exit breakpoint
 
 Model when preferred takes its preference versus converts. A preference matters most in low and medium outcomes.
-
-### Accepting an undefined independent director
-
-Selection and removal rights determine who controls the swing seat.
-
-### Reading protective provisions as boilerplate
-
-Thresholds and class votes can give one investor a veto over future financing or sale.
-
-### Accepting full-ratchet anti-dilution without modeling it
-
-Full ratchet can transfer severe dilution to common and other holders in a down round.
-
-### Resetting founder vesting casually
-
-Vesting affects termination leverage, acquisition proceeds, and founder retention. Give credit for time and value already created where appropriate.
-
-### Signing a long no-shop with little runway
-
-If the investor delays or withdraws, the company may return to market in a weaker position.
-
-### Treating the term sheet as funded cash
-
-Continue managing runway through the expected closing date plus delay. A signed term sheet can still fail.
-
-### Leaving known diligence problems for later
-
-Missing IP assignments, inaccurate cap tables, unapproved grants, tax issues, security incidents, and customer-contract restrictions can reprice or stop the deal.
-
-### Allowing the definitive documents to reopen the bargain
-
-Keep an issues list mapping every term-sheet point to the implementing document. Escalate deviations immediately.
 
 ## When this breaks
 
@@ -610,14 +567,14 @@ Before closing:
 
 ## Related concepts and internal-link suggestions
 
-- [How Startup Funding Works](/wiki/fundraising) — place the term sheet within the fundraising and closing sequence.
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a) — connect deal structure to stage and investor expectations.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods) — establish the valuation range and ownership backsolve.
-- [Dilution and Cap Tables](/wiki/fundraising/dilution-cap-tables) — calculate price, pool, conversion, and post-round ownership.
-- [SAFE Notes](/wiki/fundraising/safe-notes) — model conversion and side rights entering the priced round.
-- [Convertible Notes](/wiki/fundraising/convertible-notes) — include principal, interest, cap, discount, and maturity.
-- [Liquidation Preferences](/wiki/fundraising/liquidation-preferences) — deepen the exit-waterfall analysis.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc) — compare the term sheet with non-VC capital strategies.
+- [How Startup Funding Works](/fundraising) — place the term sheet within the fundraising and closing sequence.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a) — connect deal structure to stage and investor expectations.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods) — establish the valuation range and ownership backsolve.
+- [Dilution and Cap Tables](/fundraising/dilution-cap-tables) — calculate price, pool, conversion, and post-round ownership.
+- [SAFE Notes](/fundraising/safe-notes) — model conversion and side rights entering the priced round.
+- [Convertible Notes](/fundraising/convertible-notes) — include principal, interest, cap, discount, and maturity.
+- [Liquidation Preferences](/fundraising/liquidation-preferences) — deepen the exit-waterfall analysis.
+- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc) — compare the term sheet with non-VC capital strategies.
 
 ## Sources
 
@@ -631,11 +588,11 @@ Before closing:
 
 # Recommended internal links for implementation
 
-1. `/wiki/fundraising` — anchor: **startup funding and closing process**
-2. `/wiki/fundraising/pre-seed-seed-series-a` — anchor: **seed and Series A term sheets**
-3. `/wiki/fundraising/startup-valuation-methods` — anchor: **term sheet valuation**
-4. `/wiki/fundraising/dilution-cap-tables` — anchor: **fully diluted capitalization and option pool**
-5. `/wiki/fundraising/safe-notes` — anchor: **SAFE conversion at a priced round**
-6. `/wiki/fundraising/convertible-notes` — anchor: **convertible notes in the term sheet**
-7. `/wiki/fundraising/liquidation-preferences` — anchor: **liquidation preference waterfall**
-8. `/wiki/fundraising/bootstrapping-vs-vc` — anchor: **venture capital vs. bootstrapping**
+1. `/fundraising` — anchor: **startup funding and closing process**
+2. `/fundraising/pre-seed-seed-series-a` — anchor: **seed and Series A term sheets**
+3. `/fundraising/startup-valuation-methods` — anchor: **term sheet valuation**
+4. `/fundraising/dilution-cap-tables` — anchor: **fully diluted capitalization and option pool**
+5. `/fundraising/safe-notes` — anchor: **SAFE conversion at a priced round**
+6. `/fundraising/convertible-notes` — anchor: **convertible notes in the term sheet**
+7. `/fundraising/liquidation-preferences` — anchor: **liquidation preference waterfall**
+8. `/fundraising/bootstrapping-vs-vc` — anchor: **venture capital vs. bootstrapping**

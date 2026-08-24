@@ -31,9 +31,9 @@ canonical: "https://sarahzou.com/wiki/economics-for-founders/two-sided-markets"
 ---
 
 <!--
-Forward-links to pages that do not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/economics-for-founders/network-effects (Network Effects)
-- /wiki/economics-for-founders/marketplace-liquidity (Marketplace Liquidity)
+- /wiki/business-models/marketplace-model (Marketplace Liquidity)
 - /wiki/unit-economics/customer-acquisition-cost (Customer Acquisition Cost)
 - /wiki/unit-economics/contribution-margin (Contribution Margin)
 -->
@@ -375,100 +375,6 @@ With the same variable-cost assumptions:
 
 The total fee per completed transaction did not change, but transaction contribution fell from $5,132.40 to $4,385.23 because the allocation reduced demand more than it improved the binding constraint. A different market could produce the opposite result. The point is to measure the joint response, not to assume a universal "correct" side to charge.
 
-## How founders, operators, and investors use the model
-
-### Founders: choose a beachhead that can become liquid
-
-Start narrower than the headline market. Define one market cell where participant needs are frequent, supply can be verified, and the company can observe a completed interaction. Sequence expansion only after the first cell has reliable fulfillment, repeat use, and contribution.
-
-A credible launch plan says:
-
-- which side is seeded first and why;
-- the minimum useful variety or availability;
-- the activation event for each side;
-- the initial subsidy and its stop condition;
-- the liquidity threshold for opening demand;
-- the trust and dispute process; and
-- the rule for expanding into the next cell.
-
-Manual matching can be appropriate early. It reveals constraint data. The risk is disguising a managed service as scalable software, so record human time and intervention per match.
-
-### Product and growth teams: optimize completed value, not sign-ups
-
-Instrument the funnel separately for both sides:
-
-1. acquired;
-2. approved or verified;
-3. serviceable or discoverable;
-4. offered a match;
-5. accepted;
-6. completed;
-7. paid or settled;
-8. repeated; and
-9. retained.
-
-Growth experiments should specify the expected cross-side path. "Add 100 tutors" is incomplete. "Add 25 verified calculus tutors with Tuesday-evening availability to reduce p90 match time and increase first-request completion" is testable.
-
-### Pricing teams: treat subsidies as investments with a causal return
-
-For each promotion, guarantee, or fee reduction, define:
-
-- targeted side and market cell;
-- expected incremental serviceable participation;
-- expected cross-side lift in completed transactions;
-- transaction contribution after the subsidy;
-- repeat behavior after the subsidy ends; and
-- payback period and stop-loss.
-
-Uber's filing illustrates how expensive this can become: it reports that incentives and promotions may be needed to generate network scale and liquidity, but may not succeed and can harm financial performance. ([Uber 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm))
-
-### Operators: balance quality-adjusted supply and demand
-
-The weekly operating dashboard should show, by market cell:
-
-- qualified demand and serviceable supply;
-- fulfillment and utilization;
-- median and p90 time-to-match;
-- acceptance, cancellation, no-show, refund, and dispute rates;
-- repeat and retention for each side;
-- average transaction value and frequency;
-- effective take rate and contribution per match;
-- incentives by side and transaction cohort;
-- off-platform leakage;
-- participant concentration and multi-homing; and
-- manual operations minutes per completed match.
-
-Use distributions, not just averages. A platform can have acceptable average match time while the most valuable or vulnerable segment experiences systematic failure.
-
-### Investors: test whether the network claim is causal and economic
-
-A strong pitch-deck network slide shows a chain of evidence:
-
-`More serviceable supply -> better buyer outcome -> more completed demand -> better supplier outcome -> higher retention or organic acquisition`
-
-Support each arrow with a cohort, experiment, or operating metric. Good evidence includes:
-
-- fulfillment and time-to-match improving as density rises;
-- buyer conversion or retention improving with relevant supply;
-- supplier utilization, earnings, or retention improving with qualified demand;
-- repeat use rising while incentives per transaction fall;
-- contribution per market cell improving after liquidity;
-- a lower share of transactions requiring manual intervention; and
-- multi-homing declining because outcomes are better, not because contracts prohibit alternatives.
-
-Expect investors to ask:
-
-- Is the network global, local, or category-specific?
-- Which side is binding today?
-- How much subsidy is required to launch a new cell?
-- What happens when incentives stop?
-- Are participants active, serviceable, and transacting, or merely registered?
-- Can suppliers and buyers multi-home easily?
-- Does the platform control enough of the interaction to monetize it?
-- Does take-rate growth reduce liquidity or drive transactions off-platform?
-- Are trust, insurance, fulfillment, and support costs included in contribution?
-- Can a focused entrant achieve better liquidity in a narrow niche?
-
 ## Common mistakes and misinterpretations
 
 ### "We have buyers and sellers, so we have network effects"
@@ -486,38 +392,6 @@ GMV is transaction value, not platform revenue. Platform revenue depends on fees
 ### Calling take rate a margin
 
 An effective take rate of 20% says the platform reports $20 of revenue per $100 of GMV. It does not say how much remains after payments, insurance, fulfillment, fraud, support, guarantees, or promotions.
-
-### Assuming more supply is always better
-
-Excess low-quality or inactive supply increases search cost and reduces supplier utilization. The goal is not maximum listings; it is enough differentiated, reliable supply to fulfill qualified demand while providing attractive supplier outcomes.
-
-### Optimizing one side's conversion in isolation
-
-Lowering buyer price can increase demand but cause longer waits, supplier overload, or quality decline. Raising seller fees can lift near-term revenue but reduce availability and investment. Measure delayed effects on the other side.
-
-### Launching too many markets at once
-
-Dispersed supply and demand can make every cell illiquid. A smaller focused network can beat a larger broad platform. Uber's filing expressly warns that absolute network size can matter less than local supply-demand balance and execution.
-
-### Assuming network effects guarantee winner-take-all
-
-Participants may multi-home, needs may differ by segment, networks may be local, switching costs may be low, and congestion may rise with scale. Differentiated platforms can coexist. Network effects can support concentration, but they do not guarantee monopoly or durable margins.
-
-### Using permanent subsidies as proof of liquidity
-
-Paid activity can disappear when promotions stop. Report transactions and retention by incentive exposure. A market is not self-sustaining until repeat value and contribution survive normalized pricing.
-
-### Forcing exclusivity to manufacture a moat
-
-Exclusivity can sometimes protect investment or service quality, but it can also reduce participant choice and attract competition-law scrutiny. In a 2026 discussion of FTC v. Surescripts, FTC staff describes how de facto exclusive loyalty contracts on both sides can amplify the chicken-and-egg entry barrier and make multi-homing costly. Founders should obtain jurisdiction-specific legal advice before using exclusivity, parity clauses, loyalty pricing, or most-favored-nation terms. ([FTC, 2026](https://www.ftc.gov/enforcement/competition-matters/2026/02/how-loyalty-discounts-between-firms-harm-competition-when-there-are-network-effects-ftc-v-surescripts?page=0))
-
-### Confusing data scale with a network effect
-
-More interactions may generate data that improves ranking, fraud detection, or matching. That is a data-learning loop, not automatically a cross-side network effect. State the mechanism separately and test whether the improvement survives data portability, competitor data, or model commoditization. See [Data Moats](/wiki/ai-economics/data-moats).
-
-### Ignoring operator-participant conflicts
-
-When the platform sells its own product alongside independent participants, it may have incentives to favor itself in ranking, data access, pricing, or enforcement. DOJ platform guidance identifies this conflict as a competition concern. Even before regulation matters, perceived unfairness can cause the best suppliers to leave. ([DOJ, 2023 Merger Guidelines, Guideline 9](https://www.justice.gov/atr/merger-guidelines/applying-merger-guidelines/guideline-9))
 
 ## When this breaks
 
@@ -609,8 +483,8 @@ Broad scale can hide weak category execution. A specialist platform may verify s
 - [Ideal Customer Profile](/wiki/pricing/value-and-customers/ideal-customer-profile): prioritize the demand and supply participants most likely to create repeatable liquidity.
 - [Managed Services](/wiki/business-models/managed-services): distinguish a platform's scalable interaction layer from human-operated delivery.
 - [Data Moats](/wiki/ai-economics/data-moats): separate cross-side network effects from data-learning advantages.
-- **Forward link:** `/wiki/economics-for-founders/network-effects` for direct, indirect, data, and social network effects.
-- **Forward link:** `/wiki/economics-for-founders/marketplace-liquidity` for market-cell design, fulfillment, utilization, and time-to-match.
+- **Related link:** `/wiki/economics-for-founders/network-effects` for direct, indirect, data, and social network effects.
+- **Related link:** `/wiki/business-models/marketplace-model` for market-cell design, fulfillment, utilization, and time-to-match.
 
 ## Sources
 
@@ -639,5 +513,5 @@ Broad scale can hide weak category execution. A specialist platform may verify s
 - `/wiki/pricing/models-and-metering/hybrid-pricing` - access plus transaction pricing
 - `/wiki/pricing/value-and-customers/ideal-customer-profile` - priority participants on each side
 - `/wiki/business-models/managed-services` - manual delivery versus platform operations
-- `/wiki/economics-for-founders/network-effects` - forward link after publication
-- `/wiki/economics-for-founders/marketplace-liquidity` - forward link after publication
+- `/wiki/economics-for-founders/network-effects` - direct and cross-side network effects
+- `/wiki/business-models/marketplace-model` - market-cell liquidity and marketplace operations

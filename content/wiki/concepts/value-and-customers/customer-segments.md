@@ -1,5 +1,6 @@
 ---
 title: "Segmentation by Willingness to Pay (WTP) / Use Case"
+displayTitle: "Customer Segmentation"
 metaTitle: "Segmenting by Willingness to Pay: Building Fences That Hold"
 metaDescription: "Needs-based segmentation for pricing: finding segments that genuinely differ in WTP, building fences buyers accept, and sizing the profit gain from charging different prices."
 oneLiner: "Partition customers by jobs-to-be-done and willingness to pay, then package and price to capture maximum value."

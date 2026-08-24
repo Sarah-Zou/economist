@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-20  
 **Priority / phase:** 9 / P1  
 **Proposed page title:** Liquidation Preferences: How Startup Exit Waterfalls Work  
-**Recommended URL:** `/wiki/fundraising/liquidation-preferences`  
+**Recommended URL:** `/fundraising/liquidation-preferences`  
 **Primary keyword:** liquidation preference  
 **Search intent:** Practical informational. The reader wants to understand how preferred-stock liquidation preferences divide startup sale proceeds, compare nonparticipating and participating terms, model multiple financing rounds, and recognize the term-sheet provisions that can change founder and employee outcomes.  
 **Secondary keywords:** startup liquidation preference, 1x liquidation preference, participating preferred stock, nonparticipating preferred stock, exit waterfall, preferred stock seniority, pari passu liquidation preference
@@ -26,6 +26,7 @@ tags: ["liquidation preference", "preferred stock", "venture capital", "fundrais
 readingTime: 17
 lastUpdated: "2026-07-20"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/fundraising/liquidation-preferences"
 ---
 
 ## Snapshot (TL;DR)
@@ -270,87 +271,6 @@ At a $30 million outcome:
 
 The $3 million row demonstrates an important limit: a $4 million preference claim does not guarantee a $4 million payout when only $3 million is available.
 
-## How founders, investors, and operators use liquidation preferences
-
-### Founders: compare term sheets on exit outcomes
-
-For every serious financing proposal, create a scenario table with:
-
-- distributable proceeds from zero through a credible upside case;
-- payout by preferred series;
-- payout to common;
-- founder proceeds;
-- employee option proceeds after exercise cost, where relevant;
-- investor multiple on invested capital; and
-- the exit value at which each series converts.
-
-At minimum, compare:
-
-- the proposed terms;
-- 1x nonparticipating pari passu;
-- any senior preference;
-- any participating term;
-- included cumulative dividends; and
-- the fully diluted cap table after the round.
-
-This converts a legal phrase into an economic curve. A higher pre-money valuation can be offset by a more aggressive preference, especially in modest outcomes.
-
-### Investors: protect downside and underwrite return paths
-
-Investors use the preference to define priority when the company's value is insufficient to give every class its as-converted share. They also model:
-
-- recovery of invested capital;
-- conversion thresholds;
-- return multiples across exit values;
-- dilution from future rounds;
-- seniority of later capital; and
-- how much new money can be raised without making common equity economically remote.
-
-A clean 1x nonparticipating structure aligns investor and common-holder upside above the conversion threshold more closely than participating preferred.
-
-### Finance and legal operators: maintain the waterfall
-
-The waterfall should be updated when the company:
-
-- closes a priced round;
-- issues SAFEs or convertible notes;
-- amends a charter;
-- grants unusual dividend or redemption rights;
-- completes a tender or secondary transaction;
-- receives an acquisition indication; or
-- negotiates escrow, earn-out, or management incentive arrangements.
-
-The cap table, charter, stock purchase documents, SAFE and note schedules, debt payoff amounts, and transaction model must reconcile. A cap-table platform is useful, but it cannot repair incorrect legal inputs.
-
-### Boards: evaluate process as well as payout
-
-For an acquisition, the board should see at least:
-
-- enterprise-to-equity value bridge;
-- proceeds by class and material holder;
-- preference and conversion assumptions;
-- management and retention payments;
-- conflicts and investor affiliations;
-- credible standalone alternatives; and
-- sensitivity to escrow and contingent proceeds.
-
-Bring counsel into the process early when preferred and common incentives diverge.
-
-### Fundraising teams: keep the pitch and data room consistent
-
-A pitch deck normally focuses on the operating plan, round size, use of funds, milestones, and valuation narrative—not a full exit waterfall. But the founder's internal fundraising model should show how the proposed round affects both dilution and distribution rights.
-
-In the data room, keep a current:
-
-- fully diluted cap table;
-- charter and amendments;
-- security-by-security preference summary;
-- SAFE and convertible-note schedule;
-- pro forma round model; and
-- exit waterfall.
-
-If the company cannot explain its preference stack, an investor or acquirer will rebuild it during diligence, usually under more time pressure.
-
 ## Founder term-sheet checklist
 
 For each preferred series, answer these questions in writing:
@@ -385,26 +305,6 @@ Gross purchase price can differ from distributable equity proceeds because of de
 ### "Liquidation means bankruptcy"
 
 The charter may treat a merger, change of control, or asset sale as a deemed liquidation event. A legal dissolution, bankruptcy distribution, asset sale, stock sale, and IPO can follow different rules.
-
-### "The latest round price determines the preference"
-
-The preference usually references each series' original issue price, adjusted as the documents specify. It is not automatically reset to the latest valuation or common-stock fair market value.
-
-### "Ownership percentages are enough"
-
-Fully diluted ownership is only one input. Preference, participation, seniority, dividends, conversion, and proceeds definitions determine the waterfall.
-
-### "All preferred converts together"
-
-Different series or holders may have different economic incentives. Multi-series conversion decisions can interact because one series' conversion changes the pool shared by common and converted preferred.
-
-### "Pari passu means equal dollars"
-
-Pari passu means equal priority, not necessarily equal payout. A shortfall is commonly allocated ratably according to the amounts each series would otherwise receive.
-
-### "The signed term sheet controls"
-
-The term sheet is a summary. The final charter and definitive documents control the issued security. Review the final language and rerun the model before closing.
 
 ## When this breaks: limitations of the simple model
 
@@ -457,13 +357,13 @@ The objective is not to eliminate investor protection. It is to understand the e
 
 ## Related concepts
 
-- [Term Sheets](/wiki/fundraising/term-sheets) — where the preference multiple, participation, seniority, and deemed-liquidation treatment are first negotiated.
-- [Dilution and Cap Tables](/wiki/fundraising/dilution-cap-tables) — the as-converted ownership denominator used in conversion analysis.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods) — why headline valuation and exit distribution are different questions.
-- [How Startup Funding Works](/wiki/fundraising) — the role of preferred stock in the financing lifecycle.
-- [Pre-Seed, Seed, Series A](/wiki/fundraising/pre-seed-seed-series-a) — when priced preferred rounds typically enter the capital structure.
-- [SAFE Notes](/wiki/fundraising/safe-notes) — how pre-equity instruments may convert or receive contractual payouts in liquidity events.
-- [Convertible Notes](/wiki/fundraising/convertible-notes) — how debt conversion and repayment interact with the equity stack.
+- [Term Sheets](/fundraising/term-sheets) — where the preference multiple, participation, seniority, and deemed-liquidation treatment are first negotiated.
+- [Dilution and Cap Tables](/fundraising/dilution-cap-tables) — the as-converted ownership denominator used in conversion analysis.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods) — why headline valuation and exit distribution are different questions.
+- [How Startup Funding Works](/fundraising) — the role of preferred stock in the financing lifecycle.
+- [Pre-Seed, Seed, Series A](/fundraising/pre-seed-seed-series-a) — when priced preferred rounds typically enter the capital structure.
+- [SAFE Notes](/fundraising/safe-notes) — how pre-equity instruments may convert or receive contractual payouts in liquidity events.
+- [Convertible Notes](/fundraising/convertible-notes) — how debt conversion and repayment interact with the equity stack.
 
 ## Sources
 
@@ -482,18 +382,14 @@ The objective is not to eliminate investor protection. It is to understand the e
 
 ## Ready or represented in current EconNova content
 
-- `/wiki/fundraising/term-sheets` — anchor: `term sheets`
-- `/wiki/fundraising/dilution-cap-tables` — anchor: `dilution and cap tables`
-- `/wiki/fundraising/startup-valuation-methods` — anchor: `startup valuation methods`
-- `/wiki/fundraising` — anchor: `how startup funding works`
-- `/wiki/fundraising/pre-seed-seed-series-a` — anchor: `Pre-Seed, Seed, and Series A`
-- `/wiki/fundraising/safe-notes` — anchor: `SAFE notes`
-- `/wiki/fundraising/convertible-notes` — anchor: `convertible notes`
+- `/fundraising/term-sheets` — anchor: `term sheets`
+- `/fundraising/dilution-cap-tables` — anchor: `dilution and cap tables`
+- `/fundraising/startup-valuation-methods` — anchor: `startup valuation methods`
+- `/fundraising` — anchor: `how startup funding works`
+- `/fundraising/pre-seed-seed-series-a` — anchor: `Pre-Seed, Seed, and Series A`
+- `/fundraising/safe-notes` — anchor: `SAFE notes`
+- `/fundraising/convertible-notes` — anchor: `convertible notes`
 
-## Useful future supporting pages
+## Potential future supporting pages
 
-- `/wiki/fundraising/participating-vs-nonparticipating-preferred` — anchor: `participating vs. nonparticipating preferred`
-- `/wiki/fundraising/preferred-stock-seniority` — anchor: `senior and pari passu preferred`
-- `/wiki/fundraising/exit-waterfall` — anchor: `exit waterfall model`
-- `/wiki/fundraising/down-rounds` — anchor: `down rounds`
-- `/wiki/fundraising/anti-dilution` — anchor: `anti-dilution protection`
+These topics do not yet have canonical EconNova pages, so keep them as plain-text ideas rather than links: participating versus nonparticipating preferred, preferred-stock seniority, exit-waterfall modeling, down rounds, and anti-dilution protection.

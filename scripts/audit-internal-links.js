@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const { buildWikiRegistry } = require('./wiki-content-state');
 
 const root = process.cwd();
 const sourceExtensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.md', '.mdx']);
@@ -175,10 +176,9 @@ function main() {
     ...getDownloadRoutes(),
   ]);
 
-  const { categoryRoutes, conceptRoutes, conceptRoutesMissingContent } =
-    getCategoryAndConceptRoutes();
-  for (const route of categoryRoutes) knownRoutes.add(route);
-  for (const route of conceptRoutes) knownRoutes.add(route);
+  const wikiRegistry = buildWikiRegistry();
+  for (const route of wikiRegistry.publishedUrls) knownRoutes.add(route);
+  for (const route of wikiRegistry.redirects.keys()) knownRoutes.add(route);
 
   const allowPrefixes = ['/images/', '/files/', '/api/'];
   const broken = [];
@@ -196,7 +196,9 @@ function main() {
   }
 
   broken.sort((a, b) => a.url.localeCompare(b.url));
-  const soft404Candidates = [...conceptRoutesMissingContent].sort();
+  const soft404Candidates = wikiRegistry.unresolvedConceptPlaceholders
+    .map((placeholder) => placeholder.url)
+    .sort();
 
   console.log(
     JSON.stringify(

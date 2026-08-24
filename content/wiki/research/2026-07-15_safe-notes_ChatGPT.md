@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-15  
 **Priority / phase:** 4 / P1  
 **Proposed page title:** SAFE Notes: How Startup SAFEs Work and Dilute Founders  
-**Recommended URL:** `/wiki/fundraising/safe-notes`  
+**Recommended URL:** `/fundraising/safe-notes`  
 **Primary keyword:** SAFE notes  
 **Search intent:** Practical informational. The reader wants to understand what a SAFE is, how valuation caps and discounts affect conversion, how much ownership a founder is selling, how a SAFE differs from a convertible note, and what to model before signing or presenting a SAFE round to investors.  
 **Secondary keywords:** what is a SAFE note, simple agreement for future equity, post-money SAFE, SAFE valuation cap, SAFE conversion, SAFE dilution, SAFE vs convertible note
@@ -26,6 +26,7 @@ tags: ["SAFE", "SAFE notes", "fundraising", "valuation cap", "dilution", "cap ta
 readingTime: 17
 lastUpdated: "2026-07-15"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/fundraising/safe-notes"
 ---
 
 ## Snapshot (TL;DR)
@@ -222,55 +223,6 @@ The SAFE investor had 6.25% immediately before the new money but 5.208% after th
 
 If this investor had a pro rata side letter and exercised it fully in this simplified round, it could buy 6.25% of the new round—$250,000 of the $4 million—to offset dilution from the new-money issuance. A pool increase or other securities could still change the final percentage.
 
-## How founders, operators, and investors use SAFEs in practice
-
-### Founders: price runway in ownership, not just dollars
-
-Before opening the round, build scenarios for:
-
-- minimum cash needed to reach the next financeable milestone;
-- base and downside burn;
-- post-money caps under discussion;
-- discount, MFN, and pro rata rights;
-- aggregate ownership sold across all planned closes;
-- option grants promised but not issued;
-- the next round's raise, pre-money valuation, and target option pool; and
-- a low-valuation or no-next-round case.
-
-The cap should be a product of the cash-versus-ownership negotiation, not a decorative number copied from another startup. YC's explanation of the post-money SAFE makes the same point: investors can negotiate “X% for $Y,” with the cap reflecting that ownership bargain. ([Y Combinator, Post-Money Safe User Guide](https://www.ycombinator.com/assets/ycdc/Primer%20for%20post-money%20safe%20v1.1-2af8129e12effd9638eeab383b7309142c8f415e5cdb0bc210d573f779177a1c.pdf))
-
-### Operators: connect the financing to milestones
-
-The operating plan should show what the SAFE capital buys: months of runway, hires, product releases, regulatory work, customer evidence, revenue, or gross-margin improvement. A financing instrument is useful only if the milestone it funds improves the company's options.
-
-For example, a founder choosing between $750,000 and $1.25 million at the same cap should compare:
-
-`incremental dilution` against `incremental probability and quality of the next financing or path to cash flow`
-
-This is not a precise expected-value calculation, but it forces a better question than “How much will investors give us?”
-
-### Investors: estimate ownership and downside treatment
-
-Investors model the cap-implied ownership, likely conversion round, option-pool treatment, other convertibles, and the right to maintain ownership. They also examine the liquidity and dissolution provisions because a SAFE is illiquid and can remain outstanding indefinitely.
-
-The SEC notes that early-stage and VC investments often have long holding periods and depend on a later liquidity event. It also emphasizes clear risk disclosure, especially when founders raise from friends and family. ([SEC, Early-Stage Investors](https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/early-stage-investors))
-
-### In the pitch deck and data room
-
-In a pitch deck, state the amount being raised, the milestone it funds, and the intended instrument. Avoid presenting the SAFE cap as if it were a priced-round post-money valuation.
-
-In the data room, maintain:
-
-- every executed SAFE and amendment;
-- side letters and pro rata agreements;
-- board consents;
-- a security ledger or cap-table export;
-- the capitalization model before and after conversion;
-- investor wiring and signature records; and
-- securities-law filings and state notices advised by counsel.
-
-YC's guide states that the board should formally approve SAFE issuances before the company issues them. It also warns that undisclosed edits to a standard template force parties to compare documents line by line, which is why the standard form includes a representation about modifications. ([Y Combinator, Post-Money Safe User Guide](https://www.ycombinator.com/assets/ycdc/Primer%20for%20post-money%20safe%20v1.1-2af8129e12effd9638eeab383b7309142c8f415e5cdb0bc210d573f779177a1c.pdf))
-
 ## SAFE vs. convertible note vs. priced round
 
 | Feature | Standard post-money SAFE | Convertible note | Priced equity round |
@@ -302,34 +254,6 @@ For the ownership shortcut, a $750,000 investment at a $12 million **post-money*
 ### Treating cap-implied ownership as the final post-round ownership
 
 The SAFE is diluted by the priced round's new money and normally by its option-pool increase. Pro rata rights can offset some dilution only if they exist and the investor contributes more cash.
-
-### Modeling only the latest SAFE
-
-Ten small closings can sell more of the company than one large closing. Keep a cumulative dilution meter:
-
-`sum(purchase amount_i / post-money cap_i)`
-
-for comparable cap-only post-money SAFEs, then run the full conversion model.
-
-### Mixing pre-money SAFEs, post-money SAFEs, and notes in a shortcut
-
-The simple percentages no longer stack cleanly when capitalization definitions differ, notes accrue interest, discounts vary, or some instruments convert at the round price. YC warns that mixing pre- and post-money SAFEs creates cap-table uncertainty and requires careful conversion calculations. It also generally discourages mixing notes and post-money SAFEs because they are treated differently in liquidity, dissolution, and option-pool calculations. ([Y Combinator, Post-Money Safe User Guide](https://www.ycombinator.com/assets/ycdc/Primer%20for%20post-money%20safe%20v1.1-2af8129e12effd9638eeab383b7309142c8f415e5cdb0bc210d573f779177a1c.pdf))
-
-### Ignoring promised options and the unissued pool
-
-The share-count denominator is not always just issued common stock. Under the standard form, outstanding options, promised options, the existing unissued pool, and other converting securities can enter the calculation. A cap-table model that omits them can materially misstate the conversion.
-
-### Treating every MFN as a free option on individual terms
-
-Under YC's uncapped MFN form, the investor generally adopts the later SAFE as a package rather than cherry-picking only its best clause, and exercising the MFN typically consumes the provision. Read the actual amendment language.
-
-### Assuming a SAFE issuance is legally “just paperwork”
-
-A SAFE is a security. U.S. federal law requires every offer and sale of securities—even one sale by a private company—to be registered or qualify for an exemption, with possible federal and state filings and restrictions. The correct pathway depends on who is solicited, how the offering is marketed, investor status, amount, and jurisdiction. ([SEC, Private Companies and the SEC](https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/private-companies-sec); [SEC, Exempt Offerings](https://www.sec.gov/resources-small-businesses/exempt-offerings))
-
-### Using the U.S. template for the wrong entity or jurisdiction
-
-YC publishes separate forms for Canada, the Cayman Islands, and Singapore and tells users to consult counsel licensed where the company was formed. Local corporate, securities, tax, and accounting rules can change the analysis. ([Y Combinator, Safe Financing Documents](https://www.ycombinator.com/documents))
 
 ## When this breaks
 
@@ -393,13 +317,13 @@ Before signing as an investor:
 
 ## Related concepts and internal-link suggestions
 
-- [How Startup Funding Works](/wiki/fundraising) — place SAFEs within the broader funding-stage and instrument map.
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a) — explain when SAFEs are commonly used and what milestone the next round expects.
-- [Convertible Notes](/wiki/fundraising/convertible-notes) — compare debt, interest, maturity, priority, discount, and cap mechanics.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods) — distinguish a negotiated SAFE cap from a priced-round valuation.
-- [Dilution and Cap Tables](/wiki/fundraising/dilution-cap-tables) — expand the ownership math across SAFEs, pools, and priced rounds.
-- [Term Sheets](/wiki/fundraising/term-sheets) — show how a priced-round term sheet supplies the inputs that convert outstanding SAFEs.
-- [Liquidation Preferences](/wiki/fundraising/liquidation-preferences) — explain the payout stack and why SAFE cash-out treatment is not the same as common-stock ownership.
+- [How Startup Funding Works](/fundraising) — place SAFEs within the broader funding-stage and instrument map.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a) — explain when SAFEs are commonly used and what milestone the next round expects.
+- [Convertible Notes](/fundraising/convertible-notes) — compare debt, interest, maturity, priority, discount, and cap mechanics.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods) — distinguish a negotiated SAFE cap from a priced-round valuation.
+- [Dilution and Cap Tables](/fundraising/dilution-cap-tables) — expand the ownership math across SAFEs, pools, and priced rounds.
+- [Term Sheets](/fundraising/term-sheets) — show how a priced-round term sheet supplies the inputs that convert outstanding SAFEs.
+- [Liquidation Preferences](/fundraising/liquidation-preferences) — explain the payout stack and why SAFE cash-out treatment is not the same as common-stock ownership.
 
 ## Sources
 
@@ -414,10 +338,10 @@ Before signing as an investor:
 
 # Recommended internal links for implementation
 
-1. `/wiki/fundraising` — anchor: **how startup funding works**
-2. `/wiki/fundraising/pre-seed-seed-series-a` — anchor: **pre-seed and seed rounds**
-3. `/wiki/fundraising/convertible-notes` — anchor: **SAFE vs. convertible note**
-4. `/wiki/fundraising/startup-valuation-methods` — anchor: **valuation cap vs. company valuation**
-5. `/wiki/fundraising/dilution-cap-tables` — anchor: **model SAFE dilution on a cap table**
-6. `/wiki/fundraising/term-sheets` — anchor: **priced-round term sheet**
-7. `/wiki/fundraising/liquidation-preferences` — anchor: **liquidation priority and payout waterfall**
+1. `/fundraising` — anchor: **how startup funding works**
+2. `/fundraising/pre-seed-seed-series-a` — anchor: **pre-seed and seed rounds**
+3. `/fundraising/convertible-notes` — anchor: **SAFE vs. convertible note**
+4. `/fundraising/startup-valuation-methods` — anchor: **valuation cap vs. company valuation**
+5. `/fundraising/dilution-cap-tables` — anchor: **model SAFE dilution on a cap table**
+6. `/fundraising/term-sheets` — anchor: **priced-round term sheet**
+7. `/fundraising/liquidation-preferences` — anchor: **liquidation priority and payout waterfall**

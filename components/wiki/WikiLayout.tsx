@@ -59,22 +59,24 @@ export default function WikiLayout({
   }
 
   const gridClasses = getGridClasses()
+  const hasSidebar = Boolean(rightSidebarContent) || showAuthorCard || showAreasFooter
 
   const content = (
     <>
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
 
-      <div className={gridClasses.container}>
-        {/* Main content */}
-        <div className={gridClasses.main}>{children}</div>
-
-        {/* Sidebar */}
-        <div className={`${gridClasses.sidebar} space-y-6`}>
-          {rightSidebarContent}
-          {showAuthorCard && <AuthorCard />}
-          {showAreasFooter && <AreasFooter />}
+      {hasSidebar ? (
+        <div className={gridClasses.container}>
+          <div className={gridClasses.main}>{children}</div>
+          <div className={`${gridClasses.sidebar} space-y-6`}>
+            {rightSidebarContent}
+            {showAuthorCard && <AuthorCard />}
+            {showAreasFooter && <AreasFooter />}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div>{children}</div>
+      )}
     </>
   )
 

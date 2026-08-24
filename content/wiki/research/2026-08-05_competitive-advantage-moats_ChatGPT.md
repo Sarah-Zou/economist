@@ -31,7 +31,7 @@ canonical: "https://sarahzou.com/wiki/strategy/moats"
 ---
 
 <!--
-Forward-links to pages that may not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/economics-for-founders/network-effects (Network Effects)
 - /wiki/economics-for-founders/switching-costs (Switching Costs and Lock-In)
 - /wiki/economics-for-founders/economies-of-scale (Economies of Scale)
@@ -434,71 +434,6 @@ The honest conclusion is:
 
 That is a credible moat narrative because it distinguishes fact, inference, scenario, and uncertainty.
 
-## How founders, operators, and investors use moat analysis in practice
-
-### Founders: choose a compounding asset
-
-Ask what the company can accumulate with each well-served customer:
-
-- trusted outcome evidence;
-- reusable workflow content;
-- distribution relationships;
-- proprietary data with clear rights;
-- integrations and complementors;
-- density or liquidity;
-- lower cost from utilization and learning;
-- brand credibility in a narrow buying situation; or
-- an activity system a generic rival is unwilling or unable to copy.
-
-The answer should affect the roadmap. If data feedback is the mechanism, instrument outcomes and obtain appropriate rights. If workflow embedding matters, improve time to value and export quality rather than manufacturing obstruction. If distribution is the mechanism, protect partner economics and customer insight. If process learning matters, capture exceptions and update standard work.
-
-### Operators: maintain a moat evidence register
-
-Review each material claim quarterly:
-
-| Claim | Leading indicator | Economic outcome | Attack signal | Owner |
-| --- | --- | --- | --- | --- |
-| Integrations improve retention | Activation and workflow depth | Gross and net retention by matched cohort | Competitor reaches comparable coverage | Product |
-| Partner channel lowers acquisition cost | Qualified partner pipeline and conversion | Contribution-aware CAC payback | Partner concentration or fee increase | GTM |
-| Data improves decisions | Coverage, freshness, label accuracy | Outcome lift and lower failure cost | Public or synthetic substitute reaches parity | Data/ML |
-| Scale lowers delivery cost | Utilization and cost per outcome | Contribution margin | Complexity cost offsets scale | Operations |
-| Brand reduces perceived risk | Referral share and sales-cycle time | Price realization and win rate | Incident or declining consideration | Marketing/Customer Success |
-
-Do not let a marketing metric stand in for an economic outcome. A growing integration count matters only if integrations are active, useful, maintained, and connected to value.
-
-### Investors: triangulate the story
-
-An investor can test a moat claim across five evidence sets:
-
-1. **Customers:** reference calls, value realization, switching behavior, price sensitivity, renewal reasons, and named alternatives.
-2. **Cohorts:** activation, retention, expansion, contraction, gross margin, support burden, and acquisition source.
-3. **Competition:** win/loss records, replacement cycles, bundling, response time, substitute quality, and hiring or channel moves.
-4. **Assets and rights:** contracts, IP schedule, data provenance, exclusivity, partner dependencies, security, and regulatory permissions.
-5. **Economics:** contribution, payback, working capital, reinvestment, concentration, and the downside case.
-
-Management claims in a filing or deck are inputs, not conclusions. The most useful public-company examples pair the claimed mechanism with risk disclosures. NVIDIA describes ecosystem strength and, in the same filing, customer concentration and the possibility that customers or partners build alternatives. Founders should use the same discipline in board and fundraising materials.
-
-### Pitch decks: replace the moat slide with a proof slide
-
-A useful defensibility slide contains:
-
-- one sentence defining the arena and relative advantage;
-- one causal diagram from asset or activity to customer and company outcomes;
-- two or three evidence charts, such as matched-cohort retention, time to value, unit cost, liquidity, or price realization;
-- the compounding loop, including what improves with each customer or transaction;
-- the strongest credible attack and why the advantage persists; and
-- one explicit limitation.
-
-Avoid a row of icons labeled "AI, data, network effects, patents, brand." That format invites the question the slide should answer: what exactly is hard to reproduce, and where is the evidence?
-
-For [TAM, SAM, and SOM](/wiki/go-to-market/tam-sam-som), keep market size separate from obtainable advantage. For [Positioning](/wiki/go-to-market/positioning), show why the target buyer chooses the product now. For [Product-Market Fit](/wiki/go-to-market/product-market-fit), show repeated value and retention. The moat section explains why that performance should resist competitive response.
-
-### Pricing: protect the customer's share of value
-
-Pricing power is evidence only when it survives a clean test. Track price realization, conversion, churn, contraction, usage, and customer outcomes together. A price increase that raises short-term revenue while weakening adoption or inviting a substitute may consume the moat.
-
-Use [Strategic Pricing](/wiki/pricing/foundations/strategic-pricing) to choose how much value to capture and [Competition-Based Pricing](/wiki/pricing/foundations/competition-based-pricing) to avoid letting a weak competitor define the reference point.
-
 ## Common mistakes and misinterpretations
 
 ### "Our product is better"
@@ -516,38 +451,6 @@ Growth can come from paid acquisition, subsidies, or novelty. Show that relevant
 ### Calling all data proprietary
 
 Customer data may be licensed for a narrow purpose, portable, revocable, or legally restricted. Public data plus a common model rarely creates a moat. Analyze rights, uniqueness, quality, workflow, feedback, and substitutability.
-
-### Counting patents instead of mapping claims
-
-A patent is a legal right with defined claims, jurisdictions, duration, and enforcement cost. It is not customer demand, freedom to operate, or proof that a substitute is unavailable.
-
-### Using gross margin as proof
-
-High gross margin may reflect cost classification, temporary underinvestment in support, or a low-cost product that remains easy to copy. Reconcile contribution economics and show why the margin persists under price and service pressure.
-
-### Using retention without a measurement contract
-
-Retention depends on cohort start, eligibility, denominator, contract term, segment, acquisition source, and observation window. Costco's filing specifies that its renewal rate is trailing and excludes certain recent expirations; startup reporting deserves equal clarity.
-
-### Confusing customer harm with customer value
-
-Making export difficult can reduce churn temporarily while increasing buyer distrust, procurement friction, support cost, legal exposure, and substitute demand. Build workflow value and continuity, not hostage-taking.
-
-### Ignoring the strongest substitute
-
-The real competitor may be a spreadsheet, internal staff, an agency, an open-source project, a platform bundle, or doing nothing. A moat against startups in the same category is irrelevant if the buyer chooses another form.
-
-### Assuming a famous brand or founder is transferable
-
-Personal reach can accelerate early distribution. Test whether conversion, trust, and referrals persist across channels, team members, geographies, and customer segments.
-
-### Presenting correlation as mechanism proof
-
-Heavy users often retain more because they already had greater need. Partner-sourced customers may retain better because partners select larger accounts. Use matched cohorts, timing, experiments where feasible, and qualitative evidence to separate cause from selection.
-
-### Describing only upside
-
-A serious moat analysis includes erosion. If the model has no response case, it is a narrative, not a decision tool.
 
 ## When this breaks: limitations of moat analysis
 
@@ -637,7 +540,7 @@ If the team cannot answer 3, it has not shown an advantage. If it cannot answer 
 - [Competition-Based Pricing](/wiki/pricing/foundations/competition-based-pricing): use competitors as evidence without letting them define value.
 - [Pricing Metric and Value Metric](/wiki/pricing/models-and-metering/pricing-metric-value-metric): align monetization with customer value and the proposed mechanism.
 
-### Suggested forward links when those pages publish
+### Additional related links
 
 - Network Effects
 - Switching Costs and Lock-In

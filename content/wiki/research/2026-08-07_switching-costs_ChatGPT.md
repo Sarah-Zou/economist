@@ -31,7 +31,7 @@ canonical: "https://sarahzou.com/wiki/economics-for-founders/switching-costs"
 ---
 
 <!--
-Forward-links to pages that may not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/economics-for-founders/economies-of-scale (Economies of Scale)
 - /wiki/strategy/platform-strategy (Platform Strategy and Ecosystems)
 - /wiki/strategy/build-buy-partner (Build vs. Buy vs. Partner)
@@ -385,116 +385,6 @@ A switching-cost hypothesis becomes useful when it can fail. Examples:
 - retention disappears when contract terms expire;
 - an open standard makes integrations portable with no measurable loss.
 
-## How founders, operators, and investors use switching costs in practice
-
-### Product teams: create portable value
-
-The best attachment is a product that becomes more useful as the customer configures it, integrates it, and trusts it while remaining intelligible and exportable.
-
-Useful design choices include:
-
-- documented APIs and commonly used export formats;
-- complete exports that include relationships, identifiers, permissions, metadata, and audit history where appropriate;
-- configuration-as-code or other reproducible setup;
-- clear integration ownership and versioning;
-- reversible pilots and staged rollouts;
-- reliable import tools for competitive migrations;
-- workflow history that creates continuing value without hiding customer data;
-- permissioned collaboration and reputation that can be explained separately from migration friction.
-
-JFrog's fiscal 2026 annual report offers a current example of a vendor positioning portability as product value: it describes deployment across public cloud, on-premises, multi-cloud, and hybrid environments as helping customers avoid infrastructure vendor lock-in. This is an issuer claim, not proof of customer outcomes, but it shows the strategic alternative to captivity: sell flexibility as part of the value proposition. ([JFrog, 2026 annual report](https://www.sec.gov/Archives/edgar/data/1800667/000119312526145590/frog_2026_ars.pdf))
-
-### Go-to-market teams: sell the migration, not just the destination
-
-For competitive replacements, the buyer is purchasing two products:
-
-1. the future operating state; and
-2. the transition from the incumbent.
-
-Build a migration offer with named scope, data completeness, responsibilities, timeline, validation, rollback, risk allocation, and success criteria. Price it explicitly. Free services with no capacity model can destroy gross margin and customer trust.
-
-Segment pipeline by motion:
-
-| Motion | Main obstacle | Evidence to collect |
-| --- | --- | --- |
-| Greenfield | Category priority and budget | Time to value, activation, use-case proof |
-| Competitive displacement | Switching cost and incumbent response | Migration scope, credits, parallel run, price threshold |
-| Partial replacement | Boundary and interoperability | Workload share, data flows, duplicate cost, expansion path |
-| Multi-provider entry | Coordination and governance | Incremental use case, integration cost, future portability |
-
-If displacement win rate is low but post-pilot preference is high, the constraint may be transition economics rather than positioning.
-
-### Pricing teams: separate value capture from captivity
-
-Use switching-cost analysis to understand renewal sensitivity, not to justify opportunistic price increases.
-
-- Measure price realization by segment, tenure, adoption depth, and alternative maturity.
-- Track contraction, delayed renewal, support escalation, and advocacy after price changes.
-- Offer longer terms in exchange for real consideration such as price certainty, implementation funding, reserved capacity, or service levels.
-- Avoid automatic renewal, cancellation, or export practices that customers cannot explain to procurement.
-- Make migration and interoperability part of competitive strategy, especially when selling against an incumbent with a large installed base.
-
-The EU Data Act now makes the direction of travel explicit for cloud and edge services. It has applied since September 12, 2025; it sets contractual, interoperability, and switching requirements, and the European Commission says switching charges including data egress are to be eliminated from January 12, 2027, after a transitional cost-based period. Founders serving EU customers should treat the exact legal scope as a counsel question, but should not build a forecast that assumes egress fees remain a durable retention mechanism. ([European Commission, "Data Act explained"](https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained); [Regulation (EU) 2023/2854](https://eur-lex.europa.eu/eli/reg/2023/2854))
-
-### Customer success teams: distinguish risk from resentment
-
-Create an account-level retention evidence record:
-
-- outcome achieved and still valued;
-- workflows and integrations actively used;
-- customer-specific knowledge that improves service;
-- unresolved export, cancellation, billing, or contract concern;
-- renewal intent separate from current obligation;
-- credible alternatives and migration readiness;
-- executive sponsor and operational champion;
-- usage contraction or shadow-system adoption.
-
-A customer saying "we cannot leave this year" is not a success signal. The relevant question is whether the constraint comes from high continuing value, a planned transition, an unresolved risk, or a punitive barrier.
-
-### Finance teams: model retention states, not one churn rate
-
-Split customers into cohorts such as:
-
-- preferred and expanding;
-- preferred but budget-constrained;
-- contractually retained;
-- operationally trapped but preparing to migrate;
-- multi-homing or moving new workloads elsewhere;
-- at risk because an alternative reduced migration cost.
-
-Apply different renewal, expansion, support-cost, and collection assumptions. This avoids valuing a temporarily trapped customer like a committed advocate.
-
-### Investors: audit the causal chain
-
-A credible pitch-deck claim should connect mechanism to evidence:
-
-| Claim | Better evidence | Weak proxy |
-| --- | --- | --- |
-| Workflow embedding raises retention | Matched cohorts by active workflow depth, with size and tenure controls | Number of integrations available |
-| Data creates switching cost | Restore-tested export gap, rebuild time, and customer decision evidence | Total records stored |
-| Learning cost protects the account | Time-to-proficiency and switching postmortems | User tenure |
-| Contracts improve predictability | Renewal after initial term and usage through the term | Remaining contracted ARR alone |
-| Relationships create value | Measured resolution quality and retained outcomes after staff changes | Length of account-manager relationship |
-| Network access raises switching cost | Loss of relevant counterparties and low multi-homing | Registered user count |
-
-Investors should also ask who owns the cost. A workflow may be difficult for the customer to move but equally difficult for the vendor to support, producing services-heavy revenue and poor contribution margin.
-
-### Buyers and operators: preserve the option to exit
-
-Before adopting a critical vendor:
-
-- price the future exit, not only implementation;
-- require export specifications and test a sample;
-- document data ownership, deletion, retention, and transition assistance;
-- identify proprietary dependencies and acceptable substitutes;
-- cap or clarify egress, termination, and support charges;
-- maintain internal documentation and transferable skills;
-- define a rollback or business-continuity plan;
-- retain control of key identities, domains, keys, source files, and observability;
-- decide which workloads justify provider-specific optimization and which require portability.
-
-The UK's Competition and Markets Authority found in its 2025 cloud-services investigation that fewer than 1% of customers switched provider each year. It identified egress fees, differentiated interfaces, latency, non-transferable skills, and limited transparency as commercial and technical barriers; it concluded that these barriers could lock customers into choices that no longer matched their needs and weaken competition. The finding is specific to the investigated UK cloud markets, but the decomposition is a useful diligence checklist for any infrastructure dependency. ([UK CMA, *Cloud Services Market Investigation: Summary of Final Decision*, 2025](https://assets.publishing.service.gov.uk/media/688b20e6ff8c05468cb7b120/summary_of_final_decision.pdf))
-
 ## Common mistakes and misinterpretations
 
 ### Treating retention as proof of lock-in
@@ -514,38 +404,6 @@ Missing fields, proprietary formats, artificial egress fees, and obscure cancell
 Vendors may discount aggressively before attachment because the installed base has future value. Buyers may demand a lower entry price because they anticipate later lock-in. The net effect depends on market growth, pricing rules, customer expectations, and firms' ability to distinguish attached from unattached customers.
 
 An empirical study of toll-free-number portability found that reducing the cost of changing carriers lowered prices, consistent with non-portability having reduced competition in that setting. It is evidence from a specific market, not a universal elasticity to copy into a SaaS model. ([V. Brian Viard, "Do Switching Costs Make Markets More or Less Competitive? The Case of 800-Number Portability," 2007](https://doi.org/10.1111/j.1756-2171.2007.tb00049.x))
-
-### Equating a long contract with a durable customer
-
-A three-year term can shift the timing of reported churn while usage and preference move to an alternative. Review adoption, consumption, expansion, support, and renewal intent throughout the term.
-
-### Assuming every integration is valuable attachment
-
-Some integrations automate meaningful work. Others are unused, redundant, or easy to reproduce. Measure active data flows, outcomes, and replacement effort.
-
-### Confusing switching costs with network effects
-
-Losing access to collaborators or counterparties can be a switching cost caused by a network effect. Rebuilding data, training users, and paying a termination fee do not become network effects because many users experience them.
-
-### Treating the cost as one number for the whole customer base
-
-Switching cost varies by segment, use case, tenure, data volume, configuration, regulation, technical team, alternative, and timing. A sophisticated enterprise can sometimes move more easily than an SMB because it has internal migration capability; in other cases its complexity dominates.
-
-### Ignoring the entrant's subsidy economics
-
-A migration credit can create positive switching value but still produce unattractive CAC payback. Include services labor, rework, support, discounts, dual-running obligations, and implementation capacity.
-
-### Double-counting uncertainty
-
-Do not include a probability-weighted outage loss and then add another undifferentiated risk premium for the same outage. Make each scenario explicit.
-
-### Pricing to the customer's pain threshold
-
-The calculated indifference price is fragile and customer-specific. Repeatedly harvesting switching friction can accelerate multi-homing, competitive tooling, procurement resistance, and eventual churn.
-
-### Ignoring the startup's own lock-in
-
-A founder who celebrates proprietary customer dependencies while relying on one supplier, model, channel, or cloud may be exposed to a larger switching problem than the customer base.
 
 ## When this breaks: limitations of switching-cost advantages
 
@@ -653,7 +511,7 @@ If the last question has no answer, the company is defending an installed base, 
 - **[Customer Segments](/wiki/pricing/value-and-customers/customer-segments):** Estimate switching costs by workflow, complexity, technical capacity, and alternative set.
 - **[Customer Use Cases](/wiki/pricing/value-and-customers/customer-use-cases):** Scope the specific job and workflow being migrated.
 
-### Suggested forward links when those pages publish
+### Additional related links
 
 - **Economies of Scale:** Separate customer-side switching friction from provider-side cost advantage.
 - **Platform Strategy and Ecosystems:** Extend the analysis to complements, standards, governance, and multi-provider tooling.
@@ -711,7 +569,7 @@ Company filings are primary issuer disclosures, not independent proof of switchi
 - `/wiki/pricing/value-and-customers/customer-segments`
 - `/wiki/pricing/value-and-customers/customer-use-cases`
 
-## Forward links to add after publication
+## Additional related links
 
 - `/wiki/economics-for-founders/economies-of-scale`
 - `/wiki/strategy/platform-strategy`

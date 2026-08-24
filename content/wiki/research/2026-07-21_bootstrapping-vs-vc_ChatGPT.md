@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-21  
 **Priority / phase:** 10 / P1  
 **Proposed page title:** Bootstrapping vs. Venture Capital: A Founder's Decision Framework  
-**Recommended URL:** `/wiki/fundraising/bootstrapping-vs-vc`  
+**Recommended URL:** `/fundraising/bootstrapping-vs-vc`  
 **Primary keyword:** bootstrapping vs venture capital  
 **Search intent:** Practical comparison and decision support. The reader wants to decide whether to fund a startup through founder resources and operating cash flow or raise institutional equity, understand the tradeoffs in speed, dilution, control, risk, and exit expectations, and model the choice with realistic numbers.  
 **Secondary keywords:** bootstrapped startup vs venture-backed startup, should I raise venture capital, startup bootstrapping, venture capital dilution, founder ownership, startup funding strategy, bootstrapping advantages and disadvantages
@@ -27,7 +27,7 @@ tags: ["bootstrapping", "venture capital", "startup funding", "dilution", "found
 readingTime: 15
 lastUpdated: "2026-07-21"
 owner: "Dr. Sarah Zou"
-canonical: "https://sarahzou.com/wiki/fundraising/bootstrapping-vs-vc"
+canonical: "https://sarahzou.com/fundraising/bootstrapping-vs-vc"
 ---
 
 ## Snapshot (TL;DR)
@@ -272,31 +272,6 @@ The founders may prefer the modeled $40 million exit while the fund may view it 
 
 Finally, add real deal terms. A 1x nonparticipating liquidation preference can change low-exit payouts, later rounds can dilute every holder again, an option-pool refresh can reduce founder ownership, and debt or transaction costs come out before equity. The simple comparison is the beginning of the model, not the investment decision.
 
-## How founders, investors, and operators use the framework
-
-### Founders
-
-Founders use it to connect the fundraising ask to the operating model. In a pitch deck, the amount, use of funds, milestones, runway, and next-round proof points should reconcile. "We are raising $3 million" is not an argument. "This capital funds 20 months and converts two validated bottlenecks into $4 million of retained ARR with a measured payback period" is testable.
-
-The same model helps a founder decide whether to delay a round. If six months of customer-funded progress can materially improve retention evidence, valuation, or bargaining leverage without losing the market, waiting may be valuable. If a certification slot or distribution land grab is time-sensitive, delay may destroy value.
-
-### Investors
-
-Investors use the framework to test whether capital can produce a fund-relevant outcome. They examine market size, ownership available, follow-on capital needs, burn, milestone credibility, unit economics, governance, and plausible exit paths. A strong small business may still be a poor venture investment if its likely cash flows and exit scale do not fit the fund.
-
-### Operators and boards
-
-Operators translate the financing choice into guardrails:
-
-- maximum burn and minimum cash thresholds;
-- hiring gates tied to demand or delivery capacity;
-- CAC payback and gross-margin thresholds;
-- dates for fundraising readiness;
-- triggers for scope reduction; and
-- a path to breakeven if the next round does not arrive.
-
-Boards should compare the approved operating plan with downside cases. The relevant question is not only whether cash lasts 18 months under the budget, but which costs can actually be removed and how quickly if revenue or financing slips.
-
 ## Common mistakes and misinterpretations
 
 ### Treating the choice as a moral identity
@@ -314,22 +289,6 @@ A high pre-money valuation reduces immediate dilution, all else equal. It can al
 ### Calling debt "non-dilutive" and stopping the analysis
 
 Debt may preserve equity, but interest, amortization, covenants, collateral, warrants, and personal guarantees can make it more dangerous than equity for an unpredictable business. Match fixed obligations to durable cash flow or financeable assets.
-
-### Raising to scale before proving what scales
-
-Capital magnifies a system. If retention, contribution margin, onboarding capacity, or acquisition efficiency is unknown, faster spending can magnify the uncertainty rather than resolve it. Fund experiments before funding a full rollout.
-
-### Ignoring the time cost of fundraising
-
-Institutional fundraising consumes founder attention, introduces disclosure and diligence work, and may fail after months of effort. Include that cost and a failed-raise scenario in runway planning.
-
-### Treating venture-market averages as entitlements
-
-Valuations and round sizes differ by stage, geography, sector, founder history, evidence, and market conditions. Current aggregate data is heavily influenced by AI and large rounds. Use comparable evidence as a negotiation input, not as the operating plan.
-
-### Confusing investor capital with customer validation
-
-Investors buy a claim on future value; customers pay for a current or expected solution. A successful round proves financing demand, not product-market fit.
 
 ## When this breaks: limitations of the framework
 
@@ -363,13 +322,13 @@ Grants, customer financing, supplier credit, equipment loans, venture debt, stra
 
 ## Related concepts and internal-link suggestions
 
-- [How Startup Funding Works](/wiki/fundraising/how-startup-funding-works) - size the funding need and compare capital sources.
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a) - connect milestones to financing stages.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods) - understand pre-money and post-money valuation.
-- [Dilution and Cap Tables](/wiki/fundraising/dilution-cap-tables) - model ownership across rounds, pools, and convertibles.
-- [Term Sheets](/wiki/fundraising/term-sheets) - compare valuation with governance and economic terms.
-- [Liquidation Preferences](/wiki/fundraising/liquidation-preferences) - replace the simplified exit formula with a payout waterfall.
-- [SAFE Notes](/wiki/fundraising/safe-notes) and [Convertible Notes](/wiki/fundraising/convertible-notes) - understand how early instruments create future dilution.
+- [How Startup Funding Works](/fundraising/how-startup-funding-works) - size the funding need and compare capital sources.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a) - connect milestones to financing stages.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods) - understand pre-money and post-money valuation.
+- [Dilution and Cap Tables](/fundraising/dilution-cap-tables) - model ownership across rounds, pools, and convertibles.
+- [Term Sheets](/fundraising/term-sheets) - compare valuation with governance and economic terms.
+- [Liquidation Preferences](/fundraising/liquidation-preferences) - replace the simplified exit formula with a payout waterfall.
+- [SAFE Notes](/fundraising/safe-notes) and [Convertible Notes](/fundraising/convertible-notes) - understand how early instruments create future dilution.
 - [TAM, SAM, and SOM](/wiki/go-to-market/tam-sam-som) - test whether the reachable market can support a venture-scale outcome.
 - [Unit Economics](/wiki/unit-economics) - determine whether added capital scales value or losses.
 
@@ -390,13 +349,13 @@ Grants, customer financing, supplier credit, equipment loans, venture debt, stra
 
 # Recommended internal links
 
-1. `/wiki/fundraising/how-startup-funding-works` - parent funding framework and round-sizing formula.
-2. `/wiki/fundraising/pre-seed-seed-series-a` - milestone and stage context.
-3. `/wiki/fundraising/startup-valuation-methods` - pre-money/post-money mechanics used in the example.
-4. `/wiki/fundraising/dilution-cap-tables` - compounding ownership math.
-5. `/wiki/fundraising/term-sheets` - governance and economic deal terms.
-6. `/wiki/fundraising/liquidation-preferences` - complete exit waterfall mechanics.
-7. `/wiki/fundraising/safe-notes` and `/wiki/fundraising/convertible-notes` - early-stage equity-linked alternatives.
+1. `/fundraising/how-startup-funding-works` - parent funding framework and round-sizing formula.
+2. `/fundraising/pre-seed-seed-series-a` - milestone and stage context.
+3. `/fundraising/startup-valuation-methods` - pre-money/post-money mechanics used in the example.
+4. `/fundraising/dilution-cap-tables` - compounding ownership math.
+5. `/fundraising/term-sheets` - governance and economic deal terms.
+6. `/fundraising/liquidation-preferences` - complete exit waterfall mechanics.
+7. `/fundraising/safe-notes` and `/fundraising/convertible-notes` - early-stage equity-linked alternatives.
 8. `/wiki/go-to-market/tam-sam-som` - venture-scale market test.
 9. `/wiki/unit-economics` - capital productivity and scalable growth.
 

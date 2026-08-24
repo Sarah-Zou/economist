@@ -13,7 +13,10 @@ const navLinks = [
 const wikiLinks = [
   { href: '/wiki/pricing', label: 'Pricing & Monetization' },
   { href: '/wiki/business-models', label: 'Business Models' },
+  { href: '/wiki/strategy', label: 'Strategy' },
   { href: '/wiki/go-to-market', label: 'Go-to-Market' },
+  { href: '/wiki/economics-for-founders', label: 'Economics for Founders' },
+  { href: '/wiki/ai-economics', label: 'AI Economics' },
   { href: '/wiki/unit-economics', label: 'Unit Economics' },
   { href: '/fundraising', label: 'Startup Fundraising' },
 ]

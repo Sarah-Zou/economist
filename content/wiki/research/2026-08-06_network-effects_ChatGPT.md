@@ -31,9 +31,9 @@ canonical: "https://sarahzou.com/wiki/economics-for-founders/network-effects"
 ---
 
 <!--
-Forward-links to pages that may not yet exist (verify before publishing or convert to plain text):
+Internal-link routes verified against current canonical pages:
 - /wiki/economics-for-founders/switching-costs (Switching Costs and Lock-In)
-- /wiki/economics-for-founders/marketplace-liquidity (Marketplace Liquidity)
+- /wiki/business-models/marketplace-model (Marketplace Liquidity)
 - /wiki/economics-for-founders/economies-of-scale (Economies of Scale)
 - /wiki/strategy/moats (Competitive Advantage and Moats)
 - /wiki/strategy/platform-strategy (Platform Strategy and Ecosystems)
@@ -391,107 +391,6 @@ The evidence supports targeted supply seeding in under-filled neighborhood-hour 
 
 The founder can now describe a measured mechanism: additional verified local supply caused more completed jobs and higher platform contribution, while also exposing a provider-utilization constraint that must be repaired for the loop to compound.
 
-## How founders, operators, and investors use network effects in practice
-
-### Founders: choose a narrow network wedge
-
-Start where the participants' needs overlap tightly enough to create repeated value. Useful wedges include one geography, job type, workflow, language, technical standard, or interest community. A narrow network with high interaction probability is often more valuable than a broad network with sparse connections.
-
-Sequence expansion only after the current cell has a repeatable playbook for:
-
-- acquiring the constrained side;
-- verifying or curating quality;
-- generating the value event;
-- retaining both sides;
-- reducing incentives as organic value rises; and
-- producing positive contribution after variable network costs.
-
-Expansion can follow shared supply, shared demand, shared identity, shared reputation, or shared infrastructure. State which asset transfers. A density advantage in one city may not transfer to the next.
-
-### Product teams: design for useful interaction, not activity
-
-Product decisions should reduce the distance between participation and the value event. Examples include:
-
-- onboarding that captures the attributes needed for a good match;
-- defaults that make availability or compatibility legible;
-- ranking that balances relevance, quality, and opportunity;
-- reputation that is difficult to game and useful to the decision;
-- invitations tied to a real collaborative need;
-- supply tools that improve fulfillment rather than merely listing volume;
-- governance that discourages spam, fraud, harassment, and low-quality contribution; and
-- recovery flows for cancellations, disputes, or failed connections.
-
-More engagement is not always better. The goal is more successful, trusted, economically sustainable interaction.
-
-### Growth teams: separate acquisition loops from value loops
-
-Track two distinct mechanisms:
-
-1. **Acquisition loop:** participation generates invitations, sharing, referrals, search visibility, or word of mouth.
-2. **Value loop:** additional relevant participation improves another participant's outcome, which increases activation, retention, or monetization.
-
-A product can be viral without network effects, or have network effects without viral acquisition. Combining the loops can be powerful, but diagnosing them separately prevents false attribution.
-
-### Marketplace operators: manage each cell as a market
-
-Build a cell-level operating dashboard with:
-
-- qualified demand;
-- quality-adjusted available supply;
-- balance ratio;
-- match, booking, completion, and repeat rates;
-- time-to-match and tail latency;
-- provider earnings or utilization;
-- incentives by side;
-- contribution after variable trust, support, and refund costs;
-- multi-homing or churn signals; and
-- health metrics such as fraud, disputes, safety incidents, and moderation backlog.
-
-Uber's 2025 Form 10-K offers a unusually direct caution against headline-scale analysis. The company says success depends on geographic-market liquidity and states that supply-demand balance in a given area and time, plus operational execution, may matter more to service quality than absolute network size. It also notes that smaller competitors may overcome network effects and that low switching costs can affect driver and merchant participation. ([Uber, 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm))
-
-### Pricing teams: price the system
-
-For each side, estimate:
-
-- price sensitivity;
-- participation response;
-- value created for the other side;
-- incremental service and governance cost;
-- risk of off-platform substitution or bypass; and
-- effect on total contribution.
-
-Test price structure, not only total price or take rate. A fee increase that looks profitable per transaction may reduce supply, lower buyer conversion, and shrink the whole network. Conversely, subsidizing a high-externality side may increase total contribution if the effect is measured and the subsidy has a financing path.
-
-### Investors: triangulate the evidence
-
-Investors can test a network-effects claim through five lenses:
-
-1. **Mechanism:** Who creates what value for whom?
-2. **Measurement:** Does controlled variation in relevant participation change a participant outcome?
-3. **Economics:** Does the outcome improve contribution after the cost of creating and governing the network?
-4. **Durability:** Can participants multi-home, port data, interoperate, bypass the platform, or coordinate on a rival?
-5. **Failure modes:** What happens under congestion, low trust, adverse selection, regulation, or a technological transition?
-
-Look for cell-level cohort evidence, not a single company-wide correlation between user count and revenue.
-
-### Pitch decks: show proof, not a circular arrow
-
-A credible network-effects slide can show:
-
-- the atomic network and participant sides;
-- the value event;
-- the positive and negative arrows;
-- the quality-adjusted density metric;
-- the causal elasticity or a clearly labeled early proxy;
-- retention or repeat behavior by starting network quality;
-- seeding cost, incentive decay, and contribution payback;
-- evidence of saturation, multi-homing, or local fragmentation; and
-- the next falsifiable test.
-
-Reddit's 2025 Form 10-K gives an example of a multi-link network dependency: user-contributed content supports user engagement; audience and community context support advertiser value; loss of influential contributors or communities can reduce user activity and advertiser demand. The filing also warns that a daily active user metric may not correlate with revenue and that usage peaks may not be retained. ([Reddit, 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1713445/000171344526000022/rddt-20251231.htm))
-
-That is the level of specificity a founder should aim for: contribution, engagement, and monetization are linked, but not interchangeable.
-
 ## Common mistakes and misinterpretations
 
 ### "Our user base is growing, so we have network effects"
@@ -509,46 +408,6 @@ The number of possible pairwise connections grows rapidly with network size, but
 ### Confusing network effects with virality
 
 A referral loop changes acquisition. A network effect changes product value. Report both separately: referral coefficient or organic acquisition for virality; participant-outcome elasticity for network effects.
-
-### Calling every data advantage a network effect
-
-More users may create data, but the company still has to obtain lawful access, convert observations into reliable learning, deploy an improvement, and deliver measurable customer value. Link the claim to the data-to-outcome chain.
-
-### Ignoring the sign and direction of each arrow
-
-More buyers can help sellers; more sellers can hurt other sellers. More viewers can attract creators; more low-quality content can hurt viewers. A loop diagram with only positive arrows is usually incomplete.
-
-### Measuring the company instead of the network cell
-
-Global supply does not satisfy local, time-sensitive, language-specific, or compatibility-constrained demand. Average metrics can hide both strong cores and unusable edges.
-
-### Treating subsidized activity as organic liquidity
-
-Incentives can be a rational way to seed a market. They are not proof of a self-sustaining effect. Track behavior and contribution after the incentive declines or ends.
-
-### Running individual A/B tests despite interference
-
-If participants interact, one user's treatment can change another user's outcome. Randomize at a defensible cluster, market, or time unit and document spillover assumptions.
-
-### Optimizing one side in isolation
-
-Higher take rate, more ads, tighter ranking, or more supply can improve one metric while reducing another side's participation. Model total network contribution and participant outcomes together.
-
-### Assuming network effects mean winner-take-all
-
-Winner-take-most outcomes depend on effect strength, differentiation, capacity, switching costs, multi-homing, interoperability, and whether networks are local or global. Several networks can coexist when participants value variety or serve distinct segments.
-
-### Treating governance as overhead
-
-Trust, moderation, identity, ranking, dispute resolution, and safety determine which participation counts as useful. Poor governance can turn a positive effect negative.
-
-### Calling a directory or lead list a network
-
-A static inventory of contacts or content may have standalone value, but it is not evidence of a reinforcing participant loop. Identify how current participation changes outcomes and causes future participation.
-
-### Reporting GMV instead of contribution
-
-Gross transaction value can rise while incentives, refunds, support, fraud, payment costs, and trust operations consume the economics. Reconcile the full variable cost of producing network value.
 
 ## When this breaks: limitations of network effects
 
@@ -662,7 +521,7 @@ If the team cannot specify the participant outcome and a causal test, describe t
 - **[Willingness to Pay](/wiki/pricing/value-and-customers/willingness-to-pay):** Test whether stronger network outcomes change price acceptance or only engagement.
 - **[Penetration Strategy](/wiki/pricing/foundations/penetration-strategy):** Use low initial prices only when they seed a measured network mechanism with a credible recovery path.
 
-### Suggested forward links when those pages publish
+### Additional related links
 
 - **Competitive Advantage and Moats:** Explain when a network effect becomes defensible rather than merely beneficial.
 - **Switching Costs and Lock-In:** Separate value created by the network from friction that makes leaving difficult.
@@ -723,11 +582,11 @@ Company filings are primary issuer disclosures, not independent proof that a cla
 - `/wiki/pricing/value-and-customers/willingness-to-pay`
 - `/wiki/pricing/foundations/penetration-strategy`
 
-## Forward links to add after publication
+## Additional related links
 
 - `/wiki/strategy/moats`
 - `/wiki/economics-for-founders/switching-costs`
-- `/wiki/economics-for-founders/marketplace-liquidity`
+- `/wiki/business-models/marketplace-model`
 - `/wiki/economics-for-founders/economies-of-scale`
 - `/wiki/strategy/platform-strategy`
 - `/wiki/unit-economics/contribution-margin`

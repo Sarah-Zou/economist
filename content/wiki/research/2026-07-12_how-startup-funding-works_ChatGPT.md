@@ -4,7 +4,7 @@
 **Calendar date:** 2026-07-12  
 **Priority / phase:** 1 / P1  
 **Proposed page title:** How Startup Funding Works: A Founder's Guide  
-**Recommended URL:** `/wiki/fundraising`  
+**Recommended URL:** `/fundraising/how-startup-funding-works`  
 **Primary keyword:** how startup funding works  
 **Search intent:** Informational and practical. The reader wants to understand startup funding sources, stages, instruments, dilution, and how much to raise before choosing or pitching a financing path.  
 **Secondary keywords:** startup funding stages, types of startup funding, how much funding should a startup raise, startup equity financing, startup dilution
@@ -26,6 +26,7 @@ tags: ["startup funding", "fundraising", "venture capital", "bootstrapping", "de
 readingTime: 12
 lastUpdated: "2026-07-12"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/fundraising/how-startup-funding-works"
 ---
 
 ## Snapshot (TL;DR)
@@ -179,30 +180,6 @@ Before the round, founders own 90% and the employee option pool represents 10%. 
 
 This is only the clean headline calculation. If existing SAFEs convert or investors require a larger option pool to be created pre-money, founders can own materially less than 72%. That is why the negotiation should use a pro forma, fully diluted cap table rather than a valuation slide alone.
 
-## How founders, operators and investors use the framework
-
-### Founders
-
-- **Fundraising ask:** Tie the amount to a milestone and downside plan, not a round-size benchmark.
-- **Pitch deck:** Show how capital turns into evidence: product risk removed, revenue achieved, retention demonstrated, margin improved or regulatory milestone cleared.
-- **Instrument choice:** Compare expected dilution, repayment risk, control rights, legal cost and closing time.
-- **Investor selection:** Treat investor fit as a financing term. Board behavior, reserves for follow-ons, reputation and decision speed affect the company's future.
-
-### Operators
-
-- Convert the use-of-funds slide into a monthly hiring and cash plan.
-- Set leading indicators for the milestone: pipeline, activation, deployment time, retention, gross margin, burn multiple or regulatory progress.
-- Reforecast cash monthly. Start contingency action while choices remain, not when runway is nearly gone.
-- Separate growth spending that is producing evidence from spending that merely increases activity.
-
-### Investors and lenders
-
-- Test whether the amount is sufficient to reach a financeable milestone.
-- Assess whether the plan's cash needs and uncertainty fit debt, equity or a hybrid.
-- Rebuild the fully diluted cap table and exit waterfall.
-- Evaluate downside protection, governance and whether management can allocate capital under uncertainty.
-- Check that financing assumptions match the company's market, pricing, unit economics and go-to-market motion.
-
 ## Common mistakes and misinterpretations
 
 ### Treating stage labels as precise rules
@@ -220,26 +197,6 @@ Headline venture statistics can be badly skewed by sector and mega-rounds. NVCA'
 ### Calling debt "non-dilutive" as if it were costless
 
 Debt avoids immediate ownership dilution but creates senior cash claims. It can be more damaging than dilution if the business has uncertain cash flow, a personal guarantee or restrictive covenants.
-
-### Assuming a SAFE has no price or dilution
-
-A SAFE defers or conditions the equity calculation; it does not eliminate it. Multiple SAFEs at different caps, discounts and pro rata terms can produce a surprising cap table.
-
-### Optimizing only for valuation
-
-A higher valuation can reduce immediate dilution but make the next round harder if the company does not grow into it. Terms, option-pool treatment, liquidation preference, governance and investor quality can dominate a modest valuation difference.
-
-### Mixing rewards and securities crowdfunding
-
-Pre-selling a product and selling an investment are legally and economically different. Do not assume a customer crowdfunding playbook satisfies securities rules.
-
-### Waiting too long to prepare
-
-Fundraising consumes founder time and has uncertain timing. A data room, clean corporate records, IP assignments, financial statements and a current cap table should exist before cash urgency weakens negotiating leverage.
-
-### Believing venture capital is the default
-
-Federal Reserve survey data on employer firms shows businesses commonly respond to financial pressure with personal funds, cash reserves and repayable financing; equity is a much narrower channel. Venture capital is a specific fit for high-risk, high-growth companies, not a universal graduation step. ([Federal Reserve Banks, 2025](https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2025/2025-report-on-employer-firms.pdf))
 
 ## When this breaks
 
@@ -263,14 +220,14 @@ This framework is useful, but it can fail or mislead in several conditions.
 
 ## Related concepts and internal links
 
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a) - use when explaining stage labels and milestone progression.
-- [SAFE Notes](/wiki/fundraising/safe-notes) - use in the instruments section and dilution discussion.
-- [Convertible Notes](/wiki/fundraising/convertible-notes) - use when comparing maturity, interest, caps and discounts.
-- [Startup Valuation Methods](/wiki/fundraising/startup-valuation-methods) - use beside pre-money and post-money valuation.
-- [Dilution and Cap Tables](/wiki/fundraising/dilution-cap-tables) - use beside the worked ownership example.
-- [Term Sheets](/wiki/fundraising/term-sheets) - use in the priced-equity and negotiation sections.
-- [Liquidation Preferences](/wiki/fundraising/liquidation-preferences) - use where headline valuation is contrasted with deal economics.
-- [Bootstrapping vs. Venture Capital](/wiki/fundraising/bootstrapping-vs-vc) - use in the capital-source decision.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a) - use when explaining stage labels and milestone progression.
+- [SAFE Notes](/fundraising/safe-notes) - use in the instruments section and dilution discussion.
+- [Convertible Notes](/fundraising/convertible-notes) - use when comparing maturity, interest, caps and discounts.
+- [Startup Valuation Methods](/fundraising/startup-valuation-methods) - use beside pre-money and post-money valuation.
+- [Dilution and Cap Tables](/fundraising/dilution-cap-tables) - use beside the worked ownership example.
+- [Term Sheets](/fundraising/term-sheets) - use in the priced-equity and negotiation sections.
+- [Liquidation Preferences](/fundraising/liquidation-preferences) - use where headline valuation is contrasted with deal economics.
+- [Bootstrapping vs. Venture Capital](/fundraising/bootstrapping-vs-vc) - use in the capital-source decision.
 - [Burn Rate and Runway](/wiki/unit-economics/burn-rate-runway) - use next to the round-sizing formula.
 - [Unit Economics](/wiki/unit-economics) - use where investors test whether growth creates or destroys value.
 - [Business Model](/wiki/business-models) - use when matching capital type to cash-flow structure.
@@ -293,8 +250,8 @@ This framework is useful, but it can fail or mislead in several conditions.
 
 # Recommended internal links for implementation
 
-1. Link the first mention of "pre-seed, seed, and Series A" to `/wiki/fundraising/pre-seed-seed-series-a`.
+1. Link the first mention of "pre-seed, seed, and Series A" to `/fundraising/pre-seed-seed-series-a`.
 2. Link each instrument at first substantive mention: SAFE, convertible note, priced equity/term sheets, and liquidation preference.
 3. Link the round-sizing formula to `/wiki/unit-economics/burn-rate-runway` and the investor evaluation section to `/wiki/unit-economics`.
-4. Link "venture capital is not the default" to `/wiki/fundraising/bootstrapping-vs-vc`.
-5. Use this page as the category pillar at `/wiki/fundraising`; child pages should link back with anchor text such as "startup funding overview" or "how startup funding works."
+4. Link "venture capital is not the default" to `/fundraising/bootstrapping-vs-vc`.
+5. Use this page as the category pillar at `/fundraising`; child pages should link back with anchor text such as "startup funding overview" or "how startup funding works."

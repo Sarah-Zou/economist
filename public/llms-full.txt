@@ -44,45 +44,221 @@ Research-backed essays on SaaS pricing, monetization, benchmarks, and commercial
 
 ## Wiki concepts
 
+### Bootstrapping vs. Venture Capital: A Founder's Decision Framework
+URL: https://sarahzou.com/fundraising/bootstrapping-vs-vc
+Bootstrapping and venture capital are different systems for financing risk: one protects ownership by constraining spend, the other trades ownership and governance rights for speed, capacity, and a larger required outcome.
+
+### Convertible Notes: Conversion, Interest, and Founder Dilution
+URL: https://sarahzou.com/fundraising/convertible-notes
+A convertible note is startup debt that usually converts into equity at a later financing; principal, accrued interest, the cap or discount, and the capitalization definition determine the shares issued.
+
+### Dilution and Cap Tables: Model Startup Ownership Correctly
+URL: https://sarahzou.com/fundraising/dilution-cap-tables
+A cap table records who owns which securities; a dilution model shows how financing, options, convertibles, and other issuances change each holder's percentage and economic outcome.
+
 ### How Startup Funding Works: A Founder's Guide
 URL: https://sarahzou.com/fundraising/how-startup-funding-works
 Startup funding converts a milestone-sized cash gap into a financing choice with specific repayment, dilution, control, and legal consequences.
 
+### Liquidation Preferences: How Startup Exit Waterfalls Work
+URL: https://sarahzou.com/fundraising/liquidation-preferences
+A liquidation preference determines who gets paid first in a startup exit; its multiple, participation, seniority, dividends, and conversion terms can matter more than ownership percentages at modest outcomes.
+
+### Oversubscribed Funding Rounds: Meaning, Math, and Allocation
+URL: https://sarahzou.com/fundraising/oversubscribed
+A funding round is oversubscribed when qualified investor demand exceeds a defined amount the company is prepared and authorized to accept; the useful work is proving the demand, naming the denominator, and allocating scarce capacity deliberately.
+
+### Pre-Seed, Seed, and Series A: What Changes at Each Funding Stage
+URL: https://sarahzou.com/fundraising/pre-seed-seed-series-a
+Pre-seed, seed, and Series A are market labels for different risk-reduction jobs—not fixed revenue, valuation, or check-size thresholds.
+
+### SAFE Notes: How Startup SAFEs Work and Dilute Founders
+URL: https://sarahzou.com/fundraising/safe-notes
+A SAFE gives an investor a contractual right to future equity when a defined event occurs; the cap, discount, capitalization definition, and later financing terms decide the shares issued.
+
+### Startup Valuation Methods: A Practical Founder Framework
+URL: https://sarahzou.com/fundraising/startup-valuation-methods
+A startup valuation is a purpose-specific estimate or negotiated price; founders should triangulate market evidence, operating scenarios, financing ownership, and security rights instead of treating one formula as truth.
+
+### Startup Term Sheets: Economics, Control, and Negotiation
+URL: https://sarahzou.com/fundraising/term-sheets
+A venture term sheet summarizes the proposed financing's economics, governance, and process; the headline valuation matters only in combination with dilution, preference, control, and closing conditions.
+
+### AI-as-a-Service: Business Models, Pricing, and Unit Economics
+URL: https://sarahzou.com/wiki/ai-economics/ai-as-a-service
+AI-as-a-Service gives customers managed access to AI capability without making them own the model and serving stack.
+
+### AI Unit Economics and Gross Margins: Measure Cost per Successful Outcome
+URL: https://sarahzou.com/wiki/ai-economics/ai-unit-economics
+AI unit economics measures the revenue and directly attributable cost of delivering one successful customer outcome.
+
+### Copilots vs. Agents: Choosing the Right AI Product Boundary
+URL: https://sarahzou.com/wiki/ai-economics/copilots-vs-agents
+A copilot advises a responsible human; an agent pursues a goal through actions inside a defined authority boundary.
+
 ### Data Moats: How Proprietary Data Becomes Defensible
-URL: https://sarahzou.com/wiki/pricing/ai-economics/data-moats
+URL: https://sarahzou.com/wiki/ai-economics/data-moats
 A data moat exists when a company has durable, lawful access to hard-to-replicate data and a repeatable system that turns it into measurably better customer outcomes, which in turn helps the company obtain more or better data.
 
+### GPU and Compute Economics: Capacity, Utilisation, and Cost per Outcome
+URL: https://sarahzou.com/wiki/ai-economics/gpu-compute-economics
+Compute economics turns accelerator capacity, throughput, and reliability into cost per successful customer outcome.
+
+### Inference vs. Training Costs: How AI Founders Model Compute Economics
+URL: https://sarahzou.com/wiki/ai-economics/inference-vs-training-costs
+Training creates or adapts model capability as a periodic investment; inference spends compute every single time that capability is used.
+
+### Token Economics and Metering: How AI Products Turn Usage Into Revenue
+URL: https://sarahzou.com/wiki/ai-economics/token-economics
+Token economics connects provider usage, successful customer work, price, and margin through an auditable metering system.
+
+### Advertising Business Model: Monetizing Attention Without Losing the Product
+URL: https://sarahzou.com/wiki/business-models/advertising-model
+An advertising model subsidizes a user product by selling advertisers access to eligible attention, outcomes, or audience segments.
+
+### AI-Native Business Models: Pricing and Operating Probabilistic Work
+URL: https://sarahzou.com/wiki/business-models/ai-native-business-models
+An AI-native business redesigns a workflow around machine-generated work, continuous evaluation, and managed exceptions — and prices the outcome, not the seat.
+
 ### API-as-a-Product: Design, Pricing, and Unit Economics
-URL: https://sarahzou.com/wiki/pricing/business-models/api-as-a-product
+URL: https://sarahzou.com/wiki/business-models/api-as-a-product
 An API-as-a-Product is a commercial capability customers embed in their own software, sold with a stable contract, reliable operations, a usable developer experience, measurable consumption, and a viable margin.
 
+### Direct-to-Consumer: The Economics Behind Owning the Customer Channel
+URL: https://sarahzou.com/wiki/business-models/direct-to-consumer
+A D2C company sells to the end customer through channels it controls, trading away intermediary margin in exchange for acquisition, fulfilment, service, and inventory responsibility.
+
 ### Everything-as-a-Service (XaaS): Pricing, Metrics, and Unit Economics
-URL: https://sarahzou.com/wiki/pricing/business-models/everything-as-a-service
+URL: https://sarahzou.com/wiki/business-models/everything-as-a-service
 Everything-as-a-Service is an operating and commercial model that gives customers continuing access to a capability, asset, workflow, capacity, or outcome while the provider stays responsible for delivering it over time.
 
 ### Hardware-as-a-Service: Servitization, Pricing, and Unit Economics
-URL: https://sarahzou.com/wiki/pricing/business-models/hardware-as-a-service
+URL: https://sarahzou.com/wiki/business-models/hardware-as-a-service
 Hardware-as-a-Service gives customers continuing access to a device and its supporting software and service for a recurring or usage-linked fee, while the provider keeps lifecycle responsibility and usually finances part of the deployment.
 
 ### Managed Services: Scope, Unit Economics, and Scaling
-URL: https://sarahzou.com/wiki/pricing/business-models/managed-services
+URL: https://sarahzou.com/wiki/business-models/managed-services
 A managed service is an ongoing contractual commitment to operate a defined customer function or outcome, using repeatable processes, people, software, and service levels for a recurring or usage-linked fee.
 
 ### Marketplace Business Model: Liquidity, Take Rate, and Unit Economics
-URL: https://sarahzou.com/wiki/pricing/business-models/marketplace-model
+URL: https://sarahzou.com/wiki/business-models/marketplace-model
 A marketplace is a multi-sided business that lets independent participants find, evaluate, and transact with one another while the operator supplies the rules, trust, and transaction infrastructure.
 
+### Open-Source Business Models: From Adoption to Durable Revenue
+URL: https://sarahzou.com/wiki/business-models/open-source-business-models
+An open-source business model gives away rights under an OSI-approved licence to create adoption, then charges for operation, assurance, or enterprise capability.
+
+### Platform vs. Pipeline: Choosing the Right Business Architecture
+URL: https://sarahzou.com/wiki/business-models/platform-business-model
+A pipeline creates and delivers value through a chain it controls; a platform supplies the rules, infrastructure, and trust that let third parties transact with each other.
+
+### Razor-and-Blades Business Model: Pricing the Installed Base
+URL: https://sarahzou.com/wiki/business-models/razor-and-blades
+Sell or subsidize a durable access product, then earn recurring margin from the complements required to keep using it.
+
+### SaaS: Recurring Software Economics From Contract to Retention
+URL: https://sarahzou.com/wiki/business-models/saas
+SaaS provides ongoing access to centrally operated software and earns recurring or usage-based revenue while the provider remains responsible for delivery.
+
+### Vertical SaaS: Building the Operating System for One Industry
+URL: https://sarahzou.com/wiki/business-models/vertical-saas
+Vertical SaaS sells industry-specific workflow software and then monetizes adjacent transactions, but each adjacent stream carries its own margin and risk profile.
+
+### Behavioral Economics for Founders: Design Better Choices Without Dark Patterns
+URL: https://sarahzou.com/wiki/economics-for-founders/behavioral-economics
+Behavioral economics helps founders design choices for real human attention and judgment — but only a subset of its famous findings survived replication, so treat each one as a hypothesis to test.
+
+### Economies of Scale: How Founders Measure Cost Advantage Without Fooling Themselves
+URL: https://sarahzou.com/wiki/economics-for-founders/economies-of-scale
+Economies of scale exist over an output range when producing more of the same quality-adjusted output lowers long-run average cost — a property of a cost curve, not a synonym for growth.
+
+### Fixed vs. Variable Costs: Build a Cost Model That Matches Reality
+URL: https://sarahzou.com/wiki/economics-for-founders/fixed-vs-variable-costs
+Fixed and variable costs describe how spending responds to an activity driver over a defined range and horizon — a decision label, not a permanent property of a ledger account.
+
+### Game Theory and Price Wars: Compete Without Destroying Contribution
+URL: https://sarahzou.com/wiki/economics-for-founders/game-theory-price-wars
+A price war is analysed by contribution after the likely competitor response — not by conversion after an isolated discount.
+
+### Information Asymmetry: Designing Trust When One Side Knows More
+URL: https://sarahzou.com/wiki/economics-for-founders/information-asymmetry
+Information asymmetry exists when one party holds decision-relevant information the other cannot cheaply verify, and the fix is never 'more information' but a mechanism that makes the hidden type or action cheaper to infer.
+
+### Marginal Cost and Marginal Revenue: Make the Next-Unit Decision
+URL: https://sarahzou.com/wiki/economics-for-founders/marginal-cost-marginal-revenue
+Marginal analysis compares the incremental revenue and incremental cost caused by one specific change in output — the next customer, workload, market, or capacity block.
+
 ### Network Effects: How Founders Build, Measure, and Defend Them
-URL: https://sarahzou.com/wiki/pricing/economics-for-founders/network-effects
+URL: https://sarahzou.com/wiki/economics-for-founders/network-effects
 A network effect exists when another relevant participant changes the value a user receives — a feedback loop that can strengthen, saturate, or turn negative as the network grows.
 
+### Opportunity Cost: The Real Cost of a Founder's Next-Best Alternative
+URL: https://sarahzou.com/wiki/economics-for-founders/opportunity-cost
+Opportunity cost is the value of the single best alternative forgone when a scarce resource is committed — which makes it the most decision-relevant cost a founder faces and the only one that never appears in the accounts.
+
+### Price Elasticity of Demand: Test How Volume Responds to Price
+URL: https://sarahzou.com/wiki/economics-for-founders/price-elasticity
+Price elasticity is the percentage change in quantity demanded divided by the percentage change in price — a negative number for ordinary goods, measured over an interval, not a permanent property of a product.
+
+### Sunk Cost Fallacy: How Founders Decide Whether to Continue
+URL: https://sarahzou.com/wiki/economics-for-founders/sunk-cost-fallacy
+The sunk cost fallacy is letting an unrecoverable past cost change a decision that should depend only on future costs and benefits — which is not the same as saying persistence is always irrational.
+
 ### Switching Costs and Lock-In: How Founders Measure Retention Without Trapping Customers
-URL: https://sarahzou.com/wiki/pricing/economics-for-founders/switching-costs
+URL: https://sarahzou.com/wiki/economics-for-founders/switching-costs
 A switching cost is the incremental loss, effort, delay, or risk a customer expects to bear when replacing one solution with another — and lock-in exists only when those costs actually change the customer's decision.
 
+### Transaction Costs: The Hidden Economics of Every Exchange
+URL: https://sarahzou.com/wiki/economics-for-founders/transaction-costs
+Transaction costs are the resources required to find, evaluate, negotiate, coordinate, monitor, enforce, and exit an exchange beyond the item's stated price — and they, not the sticker price, usually decide whether to make, buy, or partner.
+
 ### Two-Sided Markets: Network Effects, Liquidity, and Pricing
-URL: https://sarahzou.com/wiki/pricing/economics-for-founders/two-sided-markets
+URL: https://sarahzou.com/wiki/economics-for-founders/two-sided-markets
 A two-sided market connects interdependent participant groups whose participation changes the value available to the other side, making liquidity, price allocation, and governance joint operating decisions.
+
+### Winner-Take-All Dynamics: When Markets Tip, and When They Do Not
+URL: https://sarahzou.com/wiki/economics-for-founders/winner-take-all-dynamics
+A market tips toward one provider only when a feedback loop is strong, global in scope, and protected from multi-homing — three conditions that hold together far less often than the popular story implies.
+
+### Cloud Marketplaces: A Founder's Guide to Procurement-Led Distribution
+URL: https://sarahzou.com/wiki/go-to-market/cloud-marketplaces
+A cloud marketplace is a procurement, contracting, billing, and distribution channel operated by a cloud provider — not a substitute for creating customer demand.
+
+### Customer Success: Turn Adoption Into Measured Customer Outcomes
+URL: https://sarahzou.com/wiki/go-to-market/customer-success
+Customer success is the operating system that helps customers realise the value they were promised, so renewal and expansion become consequences of that value rather than substitutes for it.
+
+### Distribution Channels: Choosing, Testing, and Scaling Routes to Market
+URL: https://sarahzou.com/wiki/go-to-market/distribution-channels
+A distribution channel is the repeatable route through which a startup reaches a defined customer, enables a purchase, delivers the offer, and supports value realization.
+
+### Land-and-Expand: Grow Accounts From a Credible Initial Wedge
+URL: https://sarahzou.com/wiki/go-to-market/land-and-expand
+Land-and-expand wins a bounded initial use case, proves value, and then grows revenue through additional usage, users, products, or business units.
+
+### Positioning: Customer, Category, and Competitive Proof
+URL: https://sarahzou.com/wiki/go-to-market/positioning
+Positioning is the deliberate choice of which customers, alternatives, differentiated capabilities, provable value, and market category will frame why a product is the best choice for a specific buying situation.
+
+### Product-Led Growth: Build a Measurable Path From First Value to Expansion
+URL: https://sarahzou.com/wiki/go-to-market/product-led-growth
+Product-led growth uses product value and product behaviour as the primary engines of acquisition, activation, conversion, retention, and expansion.
+
+### Product-Market Fit: Retention, Demand, and Proof
+URL: https://sarahzou.com/wiki/go-to-market/product-market-fit
+Product-market fit is the condition in which a defined customer segment repeatedly chooses, uses, pays for, and retains a product because it solves an important problem better than the available alternatives.
+
+### Sales Funnel and Pipeline Metrics: Conversion, Coverage, and Forecasting
+URL: https://sarahzou.com/wiki/go-to-market/sales-funnel-metrics
+Sales funnel and pipeline metrics turn customer progression into a defined system of conversion, value, time, and forecast measures that founders can use to diagnose and finance growth.
+
+### Sales-Led vs. Product-Led Growth: Choose the Motion by Buying Friction
+URL: https://sarahzou.com/wiki/go-to-market/sales-led-vs-product-led
+The right growth motion is the least expensive path that resolves the buyer's real adoption and purchase risks.
+
+### TAM, SAM, and SOM: How to Size a Startup Market
+URL: https://sarahzou.com/wiki/go-to-market/tam-sam-som
+TAM is the full revenue pool, SAM is the portion your current offer can serve, and SOM is the time-bound share your company can realistically capture.
 
 ### Competition-Based Pricing
 URL: https://sarahzou.com/wiki/pricing/foundations/competition-based-pricing
@@ -123,62 +299,6 @@ Strategic pricing is a systematic, value-based framework that aligns marketing, 
 ### Value-Based Pricing
 URL: https://sarahzou.com/wiki/pricing/foundations/value-based-pricing
 Value-Based Pricing (VBP) is a pricing approach where the price is determined by the value customers perceive and their willingness to pay for that product.
-
-### Bootstrapping vs. Venture Capital: A Founder's Decision Framework
-URL: https://sarahzou.com/wiki/pricing/fundraising/bootstrapping-vs-vc
-Bootstrapping and venture capital are different systems for financing risk: one protects ownership by constraining spend, the other trades ownership and governance rights for speed, capacity, and a larger required outcome.
-
-### Convertible Notes: Conversion, Interest, and Founder Dilution
-URL: https://sarahzou.com/wiki/pricing/fundraising/convertible-notes
-A convertible note is startup debt that usually converts into equity at a later financing; principal, accrued interest, the cap or discount, and the capitalization definition determine the shares issued.
-
-### Dilution and Cap Tables: Model Startup Ownership Correctly
-URL: https://sarahzou.com/wiki/pricing/fundraising/dilution-cap-tables
-A cap table records who owns which securities; a dilution model shows how financing, options, convertibles, and other issuances change each holder's percentage and economic outcome.
-
-### Liquidation Preferences: How Startup Exit Waterfalls Work
-URL: https://sarahzou.com/wiki/pricing/fundraising/liquidation-preferences
-A liquidation preference determines who gets paid first in a startup exit; its multiple, participation, seniority, dividends, and conversion terms can matter more than ownership percentages at modest outcomes.
-
-### Oversubscribed Funding Rounds: Meaning, Math, and Allocation
-URL: https://sarahzou.com/wiki/pricing/fundraising/oversubscribed
-A funding round is oversubscribed when qualified investor demand exceeds a defined amount the company is prepared and authorized to accept; the useful work is proving the demand, naming the denominator, and allocating scarce capacity deliberately.
-
-### Pre-Seed, Seed, and Series A: What Changes at Each Funding Stage
-URL: https://sarahzou.com/wiki/pricing/fundraising/pre-seed-seed-series-a
-Pre-seed, seed, and Series A are market labels for different risk-reduction jobs—not fixed revenue, valuation, or check-size thresholds.
-
-### SAFE Notes: How Startup SAFEs Work and Dilute Founders
-URL: https://sarahzou.com/wiki/pricing/fundraising/safe-notes
-A SAFE gives an investor a contractual right to future equity when a defined event occurs; the cap, discount, capitalization definition, and later financing terms decide the shares issued.
-
-### Startup Valuation Methods: A Practical Founder Framework
-URL: https://sarahzou.com/wiki/pricing/fundraising/startup-valuation-methods
-A startup valuation is a purpose-specific estimate or negotiated price; founders should triangulate market evidence, operating scenarios, financing ownership, and security rights instead of treating one formula as truth.
-
-### Startup Term Sheets: Economics, Control, and Negotiation
-URL: https://sarahzou.com/wiki/pricing/fundraising/term-sheets
-A venture term sheet summarizes the proposed financing's economics, governance, and process; the headline valuation matters only in combination with dilution, preference, control, and closing conditions.
-
-### Distribution Channels: Choosing, Testing, and Scaling Routes to Market
-URL: https://sarahzou.com/wiki/pricing/go-to-market/distribution-channels
-A distribution channel is the repeatable route through which a startup reaches a defined customer, enables a purchase, delivers the offer, and supports value realization.
-
-### Positioning: Customer, Category, and Competitive Proof
-URL: https://sarahzou.com/wiki/pricing/go-to-market/positioning
-Positioning is the deliberate choice of which customers, alternatives, differentiated capabilities, provable value, and market category will frame why a product is the best choice for a specific buying situation.
-
-### Product-Market Fit: Retention, Demand, and Proof
-URL: https://sarahzou.com/wiki/pricing/go-to-market/product-market-fit
-Product-market fit is the condition in which a defined customer segment repeatedly chooses, uses, pays for, and retains a product because it solves an important problem better than the available alternatives.
-
-### Sales Funnel and Pipeline Metrics: Conversion, Coverage, and Forecasting
-URL: https://sarahzou.com/wiki/pricing/go-to-market/sales-funnel-metrics
-Sales funnel and pipeline metrics turn customer progression into a defined system of conversion, value, time, and forecast measures that founders can use to diagnose and finance growth.
-
-### TAM, SAM, and SOM: How to Size a Startup Market
-URL: https://sarahzou.com/wiki/pricing/go-to-market/tam-sam-som
-TAM is the full revenue pool, SAM is the portion your current offer can serve, and SOM is the time-bound share your company can realistically capture.
 
 ### Credits / drawdown model
 URL: https://sarahzou.com/wiki/pricing/models-and-metering/credits-drawdown-model
@@ -240,10 +360,6 @@ A packaging lens that classifies features so you can design high-converting tier
 URL: https://sarahzou.com/wiki/pricing/packaging-and-bundling/packaging
 The blueprint for how to group features into distinct tiers to maximize willingness-to-pay and simplify the buying process.
 
-### Competitive Advantage and Moats: How Founders Test Defensibility
-URL: https://sarahzou.com/wiki/pricing/strategy/moats
-A competitive advantage creates superior customer or company economics; a moat is the mechanism that keeps rivals from quickly eroding it.
-
 ### Segmentation by Willingness to Pay (WTP) / Use Case
 URL: https://sarahzou.com/wiki/pricing/value-and-customers/customer-segments
 Partition customers by jobs-to-be-done and willingness to pay, then package and price to capture maximum value.
@@ -280,6 +396,94 @@ The specific product benefits that create utility and drive a customer's Willing
 URL: https://sarahzou.com/wiki/pricing/value-and-customers/willingness-to-pay
 WTP is the maximum price a buyer accepts; use it to set a defensible price range, design tiers, and validate pricing against unit economics.
 
+### Blue Ocean Strategy: Testing New Market Space Without the Hype
+URL: https://sarahzou.com/wiki/strategy/blue-ocean-strategy
+Blue Ocean Strategy seeks new demand through value innovation: a coordinated change in buyer utility, price, and cost rather than head-to-head feature competition.
+
+### Build vs. Buy vs. Partner: A Founder's Decision Framework
+URL: https://sarahzou.com/wiki/strategy/build-buy-partner
+Choose the governance mode that minimises risk-adjusted lifecycle cost while preserving control over the one or two capabilities that actually make the company distinctive.
+
+### Crossing the Chasm: Turn Early Enthusiasm Into a Mainstream Beachhead
+URL: https://sarahzou.com/wiki/strategy/crossing-the-chasm
+Crossing the chasm means moving from visionary early adopters to a pragmatic segment that demands a complete, referenced solution.
+
+### First-Mover Advantage: When Speed Becomes Defensibility
+URL: https://sarahzou.com/wiki/strategy/first-mover-advantage
+Moving first matters only when early action creates an asset, position, or learning loop that later entrants cannot cheaply reproduce — and the evidence says that is the exception, not the rule.
+
+### Flywheel Effects: Design and Measure Reinforcing Growth Loops
+URL: https://sarahzou.com/wiki/strategy/flywheel-effects
+A business flywheel is a measured reinforcing loop in which an output of one cycle improves an input to the next.
+
+### Competitive Advantage and Moats: How Founders Test Defensibility
+URL: https://sarahzou.com/wiki/strategy/moats
+A competitive advantage creates superior customer or company economics; a moat is the mechanism that keeps rivals from quickly eroding it.
+
+### Platform Strategy and Ecosystems: How Founders Design Participation
+URL: https://sarahzou.com/wiki/strategy/platform-strategy
+Platform strategy is the set of openness, governance, and pricing decisions that determine whether third parties invest in your ecosystem — and whether that investment is worth more to you than the control you gave up.
+
+### Vertical Integration: When Founders Should Own More of the Value Chain
+URL: https://sarahzou.com/wiki/strategy/vertical-integration
+Vertical integration brings an adjacent stage of production or distribution under common ownership when coordination and control are worth more than market flexibility — which is rarer than gross-margin arithmetic suggests.
+
+### ARR and MRR: Building a Defensible Recurring-Revenue Metric
+URL: https://sarahzou.com/wiki/unit-economics/arr-mrr
+MRR normalises the value of eligible active recurring contracts to a month, and ARR annualises that run rate under a documented eligibility policy — neither is GAAP revenue.
+
+### Burn Multiple: Measuring the Cash Cost of ARR Growth
+URL: https://sarahzou.com/wiki/unit-economics/burn-multiple
+The burn multiple divides net burn by net new ARR to show how much cash a company consumes to add one dollar of recurring revenue.
+
+### Burn Rate and Runway: A Cash Survival System for Startups
+URL: https://sarahzou.com/wiki/unit-economics/burn-rate-runway
+Burn measures the rate at which cash is consumed; runway estimates how long deployable cash can fund the plan before a financing or cost decision becomes mandatory.
+
+### CAC Payback Period: Measuring the Cash Cost of Growth
+URL: https://sarahzou.com/wiki/unit-economics/cac-payback-period
+CAC payback is the number of months an acquired customer's cumulative gross profit takes to recover the acquisition investment — the metric that decides how much capital growth needs.
+
+### Churn Rate: Measuring Customer and Revenue Loss Correctly
+URL: https://sarahzou.com/wiki/unit-economics/churn-rate
+Churn rate measures the share of a frozen starting base — customers or recurring dollars — lost during a defined period, before any new sales are counted.
+
+### Cohort Analysis for Founders: Retention, Revenue, and Payback by Start Date
+URL: https://sarahzou.com/wiki/unit-economics/cohort-analysis
+Cohort analysis follows customers who share a start event and measures them at the same age, so growth is never confused with retention.
+
+### Contribution Margin: The Economics of the Next Unit of Growth
+URL: https://sarahzou.com/wiki/unit-economics/contribution-margin
+Contribution margin is the revenue left after the costs that actually change with the decision, unit, customer, or cohort you are analyzing.
+
+### Customer Acquisition Cost: A Cohort-Based Guide for Founders
+URL: https://sarahzou.com/wiki/unit-economics/customer-acquisition-cost
+Customer acquisition cost is the attributable cost of adding one new customer, and it means nothing until you state the cost boundary, the customer unit, and the cohort.
+
+### Customer Lifetime Value: From Retention Assumptions to Cash Economics
+URL: https://sarahzou.com/wiki/unit-economics/customer-lifetime-value
+Customer lifetime value is the present value of a customer's expected future gross profit — a forecast built on retention, margin, and discounting assumptions, not an observed fact.
+
+### Gross Margin: Measuring the Economics of Delivering Revenue
+URL: https://sarahzou.com/wiki/unit-economics/gross-margin
+Gross margin is the share of revenue left after the costs required to deliver that revenue — and the hard part is deciding which costs those are.
+
+### LTV:CAC Ratio: A Consistent Test of Growth Economics
+URL: https://sarahzou.com/wiki/unit-economics/ltv-cac-ratio
+LTV:CAC compares a customer's expected discounted gross profit with the cost of acquiring that same type of customer — and is uninterpretable unless both sides are defined.
+
+### SaaS Magic Number: A Practical Sales-Efficiency Metric
+URL: https://sarahzou.com/wiki/unit-economics/magic-number
+The Magic Number annualises one quarter's sequential revenue growth and divides it by the previous quarter's sales-and-marketing expense.
+
+### NRR and GRR: Reading Retention Without Hiding Churn
+URL: https://sarahzou.com/wiki/unit-economics/net-revenue-retention
+GRR measures the recurring revenue kept from a fixed starting cohort before expansion; NRR adds expansion from that same cohort — and both are only honest if churned customers stay in the denominator.
+
+### Rule of 40: Balancing SaaS Growth and Profitability
+URL: https://sarahzou.com/wiki/unit-economics/rule-of-40
+The Rule of 40 adds a software company's annual growth rate to a defined profitability margin as a compact check on whether growth is being bought at a reasonable price.
+
 ## Newsletter
 
 ### Why AI Infrastructure Is Not an AI Application Business
@@ -303,5 +507,5 @@ URL: https://sarahzou.com/newsletter/why-fractional-economist
 Why SaaS startups are hiring fractional chief economists and how they drive growth, pricing, and investor narrative.
 
 ---
-Generated: 2026-08-11
-Total wiki concepts: 59
+Generated: 2026-08-24
+Total wiki concepts: 110

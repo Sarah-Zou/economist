@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
-import { getConceptBySlug } from '@/lib/mdx'
+import { getCategoryBySlug, getConceptBySlug, getPublishedConceptFileSlugs } from '@/lib/mdx'
 import {
   generateCollectionPageJsonLd,
   generateItemListJsonLd,
@@ -19,19 +19,61 @@ function topicHref(config: WikiHubConfig, topic: WikiHubTopic) {
 }
 
 export default function WikiAreaHub({ config }: WikiAreaHubProps) {
+  const category = getCategoryBySlug(config.categorySlug, { includeNonPublished: true })
+  if (!category) {
+    throw new Error(`Wiki hub "${config.slug}" has no category registry.`)
+  }
+
+  const categoryTopicSlugs = category.concepts
+    .map((concept) => concept.id)
+    .filter((slug): slug is string => Boolean(slug))
+  const configuredTopicSlugs = new Set(config.topics.map((topic) => topic.slug))
+  const publishedFileSlugs = getPublishedConceptFileSlugs(config.categorySlug)
+  const groupedTopicSlugs = config.groups.flatMap((group) => group.topicSlugs)
+  const omittedTopics = categoryTopicSlugs.filter((slug) => !configuredTopicSlugs.has(slug))
+  const unregisteredPublishedTopics = publishedFileSlugs.filter(
+    (slug) => !categoryTopicSlugs.includes(slug)
+  )
+  const unregisteredTopics = config.topics
+    .map((topic) => topic.slug)
+    .filter((slug) => !categoryTopicSlugs.includes(slug))
+  const ungroupedTopics = config.topics
+    .map((topic) => topic.slug)
+    .filter((slug) => !groupedTopicSlugs.includes(slug))
+  const invalidStartTopics = config.startHere.filter((slug) => !configuredTopicSlugs.has(slug))
+  const duplicateGroupedTopics = groupedTopicSlugs.filter(
+    (slug, index) => groupedTopicSlugs.indexOf(slug) !== index
+  )
+  const hubConfigIssues = [
+    unregisteredPublishedTopics.length > 0 &&
+      `has published files missing from the category registry: ${unregisteredPublishedTopics.join(', ')}`,
+    omittedTopics.length > 0 && `omits category topics: ${omittedTopics.join(', ')}`,
+    unregisteredTopics.length > 0 &&
+      `contains topics missing from the category registry: ${unregisteredTopics.join(', ')}`,
+    ungroupedTopics.length > 0 &&
+      `leaves topics outside a decision track: ${ungroupedTopics.join(', ')}`,
+    invalidStartTopics.length > 0 &&
+      `references unknown Start here topics: ${invalidStartTopics.join(', ')}`,
+    duplicateGroupedTopics.length > 0 &&
+      `places topics in multiple tracks: ${Array.from(new Set(duplicateGroupedTopics)).join(', ')}`,
+  ].filter(Boolean)
+
+  if (hubConfigIssues.length > 0) {
+    throw new Error(`Wiki hub "${config.slug}" ${hubConfigIssues.join('; ')}.`)
+  }
+
   const topics = config.topics.map((topic) => ({
     ...topic,
     available:
-      config.liveTopicSlugs.includes(topic.slug) &&
       getConceptBySlug(config.categorySlug, topic.slug, { includeNonPublished: true })?.status ===
-        'published',
+      'published',
   }))
   const topicsBySlug = new Map(topics.map((topic) => [topic.slug, topic]))
   const availableTopics = topics.filter((topic) => topic.available)
   const availableCount = availableTopics.length
   const progress = Math.round((availableCount / topics.length) * 100)
   const canonicalUrl = `https://sarahzou.com${config.basePath}`
-  const jsonLdDescription = `${config.description} ${config.calendarTopicCount} topics organized into ${config.groups.length} decision tracks.`
+  const jsonLdDescription = `${config.description} ${topics.length} concepts organized into ${config.groups.length} decision tracks.`
   const itemListJsonLd = generateItemListJsonLd(
     availableTopics.map((topic) => ({
       name: topic.title,
@@ -119,8 +161,8 @@ export default function WikiAreaHub({ config }: WikiAreaHubProps) {
             </p>
             <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-border-soft pt-5">
               <div>
-                <dt className="kicker-muted">Topics</dt>
-                <dd className="mt-2 text-[20px] text-ink">{config.calendarTopicCount}</dd>
+                <dt className="kicker-muted">Concepts</dt>
+                <dd className="mt-2 text-[20px] text-ink">{topics.length}</dd>
               </div>
               <div>
                 <dt className="kicker-muted">Tracks</dt>
@@ -323,11 +365,11 @@ export default function WikiAreaHub({ config }: WikiAreaHubProps) {
               Built as a living reference
             </p>
             <h2 className="mt-4 max-w-[42rem] font-serif-playfair !text-white">
-              New guides open in editorial-calendar order.
+              Every guide sits inside a decision path.
             </h2>
             <p className="mt-4 max-w-[42rem] text-[15px] leading-[1.8] text-white/65">
-              The full map remains visible so each concept has context, even before every article is
-              published.
+              Published concepts stay linked from their track, while future additions enter the map
+              with the context needed to use them well.
             </p>
           </div>
           <div className="lg:text-right">

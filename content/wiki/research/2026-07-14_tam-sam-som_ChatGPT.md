@@ -26,6 +26,7 @@ tags: ["TAM", "SAM", "SOM", "market sizing", "go-to-market", "pitch deck", "fund
 readingTime: 18
 lastUpdated: "2026-07-14"
 owner: "Dr. Sarah Zou"
+canonical: "https://sarahzou.com/wiki/go-to-market/tam-sam-som"
 ---
 
 ## Snapshot (TL;DR)
@@ -324,30 +325,6 @@ The market slide can state:
 
 The financial model must use the same seller count, productivity, churn, and ACV assumptions. If the fundraising deck shows a different revenue outcome, reconcile it before sending the deck.
 
-## How founders, operators, and investors use TAM, SAM, and SOM
-
-### Founders
-
-- **Choose a beachhead:** Select a SAM where the problem is urgent, the product works, the buyer is reachable, and willingness to pay supports the cost to acquire and serve.
-- **Decide what to build:** Identify which product, integration, certification, or localization constraint keeps attractive accounts outside SAM.
-- **Design pricing:** Test whether price, package, and value metric produce enough revenue per account for the market and sales motion.
-- **Choose a capital path:** A small but profitable market may fit bootstrapping better than venture financing. A large TAM does not require venture capital, and a small TAM does not become larger because a founder wants to raise.
-- **Build the pitch deck:** Put the formula, buyer definition, source year, and critical assumptions on the slide or in an appendix.
-
-### Operators
-
-- Turn SOM into territories, account lists, pipeline targets, seller capacity, onboarding load, and customer-success staffing.
-- Track conversion and retention by segment so the estimate improves with evidence.
-- Maintain one market-sizing model that reconciles with CRM, pricing, and the financial forecast.
-- Separate expansion that grows SAM from execution that captures the existing SAM.
-
-### Investors
-
-- Rebuild the estimate from its units and test whether customers, price, and filters match the product.
-- Compare SOM with the revenue plan and the company's actual acquisition and retention evidence.
-- Test whether the fund's ownership and return case works under a plausible market share, not only the founder's upside case.
-- Examine whether adjacent markets require the same product and go-to-market system or a new company in practice.
-
 ## Common mistakes and misinterpretations
 
 ### Starting with a large report and taking a small percentage
@@ -365,34 +342,6 @@ A marketplace's addressable transaction volume is not its revenue. Industry gros
 ### Counting establishments when the contract is sold to firms
 
 A multi-location company can appear as many establishments. If the company buys one enterprise license, multiplying establishments by enterprise ACV double counts the opportunity. The reverse can happen when pricing is per location.
-
-### Applying overlapping filters multiplicatively
-
-Suppose 60% of accounts are in the target geography and 50% use the required system. It does not follow that 30% meet both conditions. Query the intersection or state the dependence assumption.
-
-### Using list price instead of realized revenue
-
-Discounts, free tiers, utilization, channel fees, failed payments, and tier mix can make realized annual revenue materially lower than the price page suggests.
-
-### Calling the next forecast “SOM” without a capture mechanism
-
-A forecast is not a defensible SOM merely because it is time-bound. It needs reachable demand, conversion, capacity, and retention assumptions.
-
-### Treating SAM as a fixed property of the market
-
-SAM changes when the product, certification, integration set, geography, channel, or pricing changes. Track the reason an account is excluded so product and go-to-market work can expand serviceability deliberately.
-
-### Adding every roadmap adjacency to TAM
-
-If an adjacency requires a different buyer, product, regulatory pathway, delivery model, or sales motion, show it separately. A “future platform” does not make unrelated budgets addressable today.
-
-### Mixing time bases and currencies
-
-Do not compare annual TAM with five-year cumulative SOM, current TAM with future forecast revenue, or nominal dollars from different years without adjustment. State the base year, horizon, currency, and whether values are nominal or real.
-
-### Presenting false precision
-
-A result such as $487,326,911 signals spreadsheet precision, not market knowledge. Use ranges and rounded figures that reflect source quality.
 
 ## When this breaks
 
@@ -458,8 +407,8 @@ A new business model can change how much of a customer's economics becomes vendo
 - [Willingness to Pay](/wiki/pricing/value-and-customers/willingness-to-pay): Link from price validation and the warning against using list price.
 - [Customer Use Cases](/wiki/pricing/value-and-customers/customer-use-cases): Link from the market-boundary framework.
 - [Product-Market Fit](/wiki/go-to-market/product-market-fit): Link from the discussion of direct customer evidence, retention, and repeatability.
-- [How Startup Funding Works](/wiki/fundraising): Link from the fundraising and capital-path sections.
-- [Pre-Seed, Seed, and Series A](/wiki/fundraising/pre-seed-seed-series-a): Link from the investor expectations and milestone discussion.
+- [How Startup Funding Works](/fundraising): Link from the fundraising and capital-path sections.
+- [Pre-Seed, Seed, and Series A](/fundraising/pre-seed-seed-series-a): Link from the investor expectations and milestone discussion.
 - [ARR & MRR](/wiki/unit-economics/arr-mrr): Link from the SOM exit-ARR example.
 - [Customer Acquisition Cost (CAC)](/wiki/unit-economics/customer-acquisition-cost): Link from the channel-economics and beachhead discussion.
 - [Unit Economics](/wiki/unit-economics): Link from the business-model viability discussion.
@@ -484,5 +433,5 @@ A new business model can change how much of a customer's economics becomes vendo
 2. Link realized ACV and price validation to `/wiki/pricing/value-and-customers/willingness-to-pay`.
 3. Link retention and direct customer evidence to `/wiki/go-to-market/product-market-fit`.
 4. Link the exit-ARR worked example to `/wiki/unit-economics/arr-mrr` and acquisition capacity to `/wiki/unit-economics/customer-acquisition-cost`.
-5. Link the fundraising use case to `/wiki/fundraising` and `/wiki/fundraising/pre-seed-seed-series-a`.
+5. Link the fundraising use case to `/fundraising` and `/fundraising/pre-seed-seed-series-a`.
 6. Add a reciprocal link from the existing ICP page's TAM/SAM/SOM reference to `/wiki/go-to-market/tam-sam-som`.

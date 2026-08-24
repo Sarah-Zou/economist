@@ -40,7 +40,7 @@ const FUNDRAISING_TRACKS = [
   {
     title: 'Choose the funding path',
     description: 'Understand the financing landscape and what changes from one round to the next.',
-    slugs: ['how-startup-funding-works', 'pre-seed-seed-series-a'],
+    slugs: ['how-startup-funding-works', 'bootstrapping-vs-vc', 'pre-seed-seed-series-a'],
   },
   {
     title: 'Price the round and choose the instrument',
@@ -51,7 +51,13 @@ const FUNDRAISING_TRACKS = [
     title: 'Model ownership, control, and exit outcomes',
     description:
       'See how dilution, negotiated rights, and payout priority change founder outcomes.',
-    slugs: ['dilution-cap-tables', 'term-sheets', 'liquidation-preferences'],
+    slugs: ['dilution-cap-tables', 'liquidation-preferences'],
+  },
+  {
+    title: 'Close and allocate the round',
+    description:
+      'Turn investor demand into negotiated terms and an allocation that serves the company after closing.',
+    slugs: ['term-sheets', 'oversubscribed'],
   },
 ]
 
@@ -79,6 +85,16 @@ export default function FundraisingHubPage() {
     .filter((concept): concept is NonNullable<typeof concept> => concept !== null)
 
   const conceptsBySlug = new Map(concepts.map((concept) => [concept.id, concept]))
+  const trackedConceptSlugs = FUNDRAISING_TRACKS.flatMap((track) => track.slugs)
+  const untrackedConceptSlugs = concepts
+    .map((concept) => concept.id)
+    .filter((slug) => !trackedConceptSlugs.includes(slug))
+
+  if (untrackedConceptSlugs.length > 0) {
+    throw new Error(
+      `Fundraising hub leaves concepts outside a decision track: ${untrackedConceptSlugs.join(', ')}.`
+    )
+  }
   const dateModified =
     concepts
       .map((concept) => concept.lastUpdated)

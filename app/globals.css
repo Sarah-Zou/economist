@@ -617,6 +617,57 @@
     font-weight: 600;
   }
 
+  @media (max-width: 639px) {
+    .wiki-concept-editorial .wiki-data-table__table,
+    .wiki-concept-editorial .wiki-data-table__table tbody,
+    .wiki-concept-editorial .wiki-data-table__table tr {
+      display: block;
+      width: 100%;
+    }
+
+    .wiki-concept-editorial .wiki-data-table__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wiki-concept-editorial .wiki-data-table__table tr {
+      border-bottom: 1px solid var(--color-border-soft);
+      padding: 0.65rem 0;
+    }
+
+    .wiki-concept-editorial .wiki-data-table__table tr:last-child {
+      border-bottom: 0;
+    }
+
+    .wiki-concept-editorial .wiki-data-table__table td {
+      display: grid;
+      width: 100%;
+      grid-template-columns: minmax(6.75rem, 36%) minmax(0, 1fr);
+      gap: 0.9rem;
+      border: 0;
+      padding: 0.55rem 0 !important;
+    }
+
+    .wiki-concept-editorial .wiki-data-table__table td::before {
+      content: attr(data-label);
+      color: var(--color-text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      text-align: left;
+      text-transform: uppercase;
+    }
+  }
+
   .wiki-concept-editorial .bg-yellow-50,
   .wiki-concept-editorial .bg-blue-50,
   .wiki-concept-editorial .bg-green-50 {
@@ -770,13 +821,18 @@
   }
 }
 
-/* Concept copy only: match the screenshot's direct, high-contrast sans-serif
-   reading style without changing wiki navigation, summaries, cards, or CTAs. */
+/* Concept copy: keep long-form readability inside the site's established type system. */
 .wiki-concept-editorial .wiki-concept-main-copy {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    var(--font-inter),
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
   color: var(--color-ink);
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.7;
   text-rendering: optimizeLegibility;
 }
 
@@ -796,13 +852,26 @@
   font-family: inherit;
   color: var(--color-ink);
   font-size: inherit;
-  line-height: 1.55;
+  line-height: 1.7;
+}
+
+.wiki-concept-editorial .wiki-concept-main-copy :where(h2):not(:where(.not-prose, .not-prose *)) {
+  font-family: var(--font-playfair), 'EB Garamond', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .wiki-concept-editorial
   .wiki-concept-main-copy
-  :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
-  font-family: Arial, Helvetica, sans-serif;
+  :where(h3, h4):not(:where(.not-prose, .not-prose *)) {
+  font-family:
+    var(--font-inter),
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
