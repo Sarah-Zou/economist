@@ -41,9 +41,7 @@ Three things move with the stage label, and it is worth being precise about whic
 - **The financing structure.** Early rounds use convertible instruments because the company is hard to [value](/fundraising/startup-valuation-methods) and needs to close quickly. The SEC defines a [convertible note](/fundraising/convertible-notes) as a loan that can convert into another security, and a [SAFE](/fundraising/safe-notes) as a promise of a future ownership interest upon specified triggers. A note is debt with interest and a maturity date; a SAFE is neither. Both create [dilution](/fundraising/dilution-cap-tables) when they convert. Institutional Series A financings are priced preferred-stock rounds that make valuation explicit and add a fuller package of economic, governance, and protective rights.
 - **Dilution and control.** Instruments and deal terms determine dilution; labels do not. A Series A adds a board seat, protective provisions, pro rata rights, a [liquidation preference](/fundraising/liquidation-preferences), and an option-pool increase. Compare fully diluted post-closing ownership, not the headline valuation.
 
-## Key Facts
-
-### What these rounds look like in 2026
+## What these rounds look like in 2026
 
 | | Pre-seed | Seed | Series A |
 | --- | --- | --- | --- |
