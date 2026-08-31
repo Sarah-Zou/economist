@@ -13,11 +13,11 @@ canonical: "https://sarahzou.com/fundraising/convertible-notes"
 
 ## Snapshot (TL;DR)
 
-**What it is:** A convertible note is a loan from an investor to a company that can convert into another security, usually preferred stock in the company's next priced equity financing. The SEC classifies a convertible note as both a security and a loan: it starts as debt and converts when the next round or another agreed condition occurs.
+**What it is:** A convertible note is a loan from an investor to a company that can convert into another security, usually preferred stock in the company's next priced equity financing. The SEC classifies a convertible note as both a security and a loan.
 
-**Why founders use it:** A note can close faster than a priced round because the company does not have to negotiate a full preferred-stock financing immediately. But the speed comes from deferring the share price, not from eliminating financing cost. Convertible notes are one instrument in the broader map of [how startup funding works](/fundraising/how-startup-funding-works), and they still appear in some [pre-seed and seed](/fundraising/pre-seed-seed-series-a) financings even as SAFEs dominate.
+**Why founders use it:** A note can close faster than a priced round because the company does not have to negotiate a full preferred-stock financing immediately. Convertible notes are one instrument in the broader map of [how startup funding works](/fundraising/how-startup-funding-works), and they still appear in some [pre-seed and seed](/fundraising/pre-seed-seed-series-a) financings even as SAFEs dominate.
 
-**The essential difference from a [SAFE](/fundraising/safe-notes):** A classic convertible note is debt. It has principal, accrues interest, has a maturity date, and may become repayable. A standard SAFE has none of those features. Y Combinator introduced the SAFE specifically to keep future-equity conversion while removing them.
+**The essential difference from a [SAFE](/fundraising/safe-notes):** A classic convertible note is debt. It has principal, accrues interest, has a maturity date, and may become repayable. A standard SAFE has none of those features.
 
 **Core conversion logic:**
 
@@ -37,9 +37,11 @@ The note also defines events that replace the debt claim with stock. The most co
 
 **A note is still a security.** Calling the instrument a loan does not remove securities-law obligations. Every offer and sale must be registered or qualify for an exemption. Many U.S. startups rely on Regulation D, where Form D is generally due within 15 days after the first sale and becomes public on EDGAR.
 
-## Why does this instrument still exist?
+## Why does this instrument exist?
 
-Convertible notes were not designed for seed rounds. Investors built them for **bridge financings** — short loans to companies already inside a portfolio, carrying them to a priced round that was already in view. Startups later borrowed the structure for first money because the paperwork was lighter than a priced round. The SAFE then took that borrowed use away, which is why notes fell to 7% of U.S. pre-seed rounds by Q1 2026.
+Convertible notes seem to be unfriendly to startup founders. Why Why does it exist, and why would a founder accept it?
+
+It was not designed for seed rounds. Investors built them for **bridge financings** — short loans to companies already inside a portfolio, carrying them to a priced round that was already in view. Startups later borrowed the structure for first money because the paperwork was *lighter* than a priced round. The SAFE then took that borrowed use away, which is why notes fell to 7% of U.S. pre-seed rounds by Q1 2026.
 
 What collapsed is the borrowed use, not the instrument. The original use is intact, and it explains every place notes still appear:
 
@@ -49,13 +51,11 @@ What collapsed is the borrowed use, not the instrument. The original use is inta
 | **A European or cross-border investor** | Their legal frameworks have direct analogs for convertible loans and none for SAFEs, so a note is the instrument their counsel already knows how to paper. | Lose the investor. |
 | **An investor who has taken losses** | A note ranks ahead of equity in a liquidation. They are buying seniority, not documentation style. | Lose the investor, or concede the term. |
 
-Notice what is missing from the right-hand column: *"use a SAFE instead."* Where a note is genuinely on offer, the realistic counterfactual is usually no money, or a worse round — which is why founders accept terms that look one-sided when read cold.
-
 **Accelerators are the exception that proves the point.** It would be convenient to list them as a fourth row, but the leading published terms don't support it. Techstars offers its $100,000 note — $3,000,000 cap (adjustable to $5,000,000), 2-year term, 5% simple interest, 20% discount — as an *optional* add-on to a separate $20,000-for-6%-common arrangement, and states plainly that "companies may choose not to take the convertible note." A founder who doesn't want the debt can decline it and stay in the program. Where a note is a take-it-or-leave-it condition, that is a fact about your specific counterparty, not about accelerators as a class — so read the term sheet rather than assuming.
 
 If you also take grant or other public money, check the interaction early; convertible loans can complicate some public funding programs in ways equity does not.
 
-**The deeper reason is that the note's cost is back-loaded and state-contingent.** A SAFE's cost is dilution, which arrives at the priced round in the good state of the world. A note's distinctive costs — maturity pressure, a repricing negotiation, creditor priority — arrive only in the *bad* state, eighteen to twenty-four months out, when the round is late and cash is short. Founders are systematically bad at pricing costs shaped like that. Much of the rest of this page is about that bad state, because it is the part nobody models at signing.
+**The deeper reason is that the note's cost is back-loaded and state-contingent.** A SAFE's cost is dilution, which arrives at the priced round in the good state of the world. A note's distinctive costs — maturity pressure, a repricing negotiation, creditor priority — arrive only in the *bad* state, eighteen to twenty-four months out, when the round is late and cash is short. Founders are systematically bad at pricing costs shaped like that. 
 
 ## How does a note compare to a SAFE and a priced round?
 
@@ -144,7 +144,7 @@ The $45,000 of interest alone buys 33,750 shares — **8.3% of the note's conver
 
 The priced round dilutes the noteholder too: immediately before the new money the note owns 6.38%, and after it owns 5.17%.
 
-### The trap the ownership table hides: liquidation preference
+## The trap the ownership table hides: liquidation preference
 
 The table above tracks *ownership*. It says nothing about *priority*, and priority is where the note gets expensive.
 
@@ -168,37 +168,6 @@ $317,500 of that preference stack is money nobody put into the company. It sits 
 
 **The usual fix is a shadow series:** a parallel class, identical in rights, whose liquidation preference and dividend rate are set to the price the converting holder *actually* paid. It is well established and common in Series A charters, but not universal, and it is not free — it reduces the converting holder's preference, so expect some investors to push back rather than treat it as boilerplate. Raise it while the financing documents are being drafted. Retrofitting is possible with the consent of the affected holders and a charter amendment; it is simply a harder conversation once the preference already exists.
 
-## Worked example: three notes converting at one round
-
-Single-note examples understate the problem, because each note converts on **its own** terms and date. Same $12,000,000 pre-money round, same 6,000,000-share denominator, same 20% discount on each note:
-
-| Note | Cap | Rate | Months out | Interest | Converting amount | Conversion price | Shares |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| $250,000 | $6,000,000 | 6% | 30 | $37,500 | $287,500 | $1.0000 *(cap)* | 287,500 |
-| $400,000 | $9,000,000 | 6% | 20 | $40,000 | $440,000 | $1.5000 *(cap)* | 293,333 |
-| $750,000 | $14,000,000 | 8% | 10 | $50,000 | $800,000 | $1.6000 *(discount)* | 500,000 |
-| **$1,400,000** | | | | **$127,500** | **$1,527,500** | | **1,080,833** |
-
-Four things worth stopping on.
-
-**The third note's cap never binds.** At a $14,000,000 cap the cap price is $2.3333 — above the round price. The 20% discount controls instead, at $1.60. A cap set above your round valuation does nothing; the discount is the whole benefit.
-
-**The oldest, smallest note is the most dilutive per dollar.** $250,000 buys 287,500 shares; $400,000 buys 293,333. A low early cap plus 30 months of accrual beats a check 60% larger.
-
-**Blending the caps gives the wrong answer.** Averaging to a "$9.67M blended cap" predicts 948,103 shares. The real number is 1,080,833 — **132,730 shares understated, a 12% error.** Don't read a direction into that. Averaging understates whenever the tranches are similar in size, but with lopsided tranches — a small note at a low cap beside a large one at a high cap — the unweighted average is dragged down and can *overstate* the shares instead. And here the third note converts on its discount, not its cap, so averaging caps is not merely imprecise for that tranche; it is answering the wrong question. The lesson is not "averaging is conservative." It is that averaging is invalid, and you cannot predict which way it will fail.
-
-**Accrued interest bought $127,500 of stock** at prices between $1.00 and $1.60 — 95,417 shares nobody paid cash for, about 8.8% of the notes' total.
-
-Applying the preference rule from the previous section, these three notes carry **$2,161,667** of liquidation preference on $1,400,000 wired — **1.54x** — before the new round's own preference.
-
-| Holder group | Shares | Ownership |
-| --- | ---: | ---: |
-| Existing holders | 6,000,000 | 69.92% |
-| Converting notes | 1,080,833 | 12.60% |
-| New investors | 1,500,000 | 17.48% |
-| **Total** | **8,580,833** | **100.00%** |
-
-Real closings add further complications these tables omit: interest accrued to the exact closing date, an option-pool increase in the round denominator, warrants, promised grants, and legal definitions that use different capitalization numbers for different instruments. Build the closing model from the signed documents.
 
 ## When does the cap control, and when does the discount?
 
@@ -254,8 +223,6 @@ A note has one intended ending and six other ones. The document decides which, s
 ## Key Facts
 
 - **Convertible notes fell to a record-low 7% of pre-seed rounds** (and 8% of pre-seed dollars) on Carta in Q1 2026; SAFEs accounted for 93% of rounds. [Carta, State of Pre-Seed: Q1 2026](https://carta.com/data/state-of-pre-seed-q1-2026/)
-- **Your effective liquidation preference multiple equals the round price divided by your conversion price.** Converting at $1.3333 into a $2.00 round is a 1.50x preference on the converting amount, whatever the term sheet calls it.
-- **Cap and discount usually operate "in the alternative,"** not cumulatively: the conversion price is whichever mechanism produces the lower price. [Cooley GO, Primer on Convertible Debt](https://www.cooleygo.com/convertible-debt/)
 - **A 20% discount yields 25% more shares, not 20%**, at the same dollars invested: `1 / 0.80 = 1.25`.
 - **Form D is generally due within 15 days after the first sale** in a Regulation D offering, and the filing is public on EDGAR. [SEC, What Is Form D?](https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d)
 
