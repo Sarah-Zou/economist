@@ -27,7 +27,8 @@
     "optimize:wiki-images": "node scripts/optimize-wiki-mental-images.js",
     "optimize:newsletter-images": "node scripts/optimize-newsletter-images.js",
     "optimize:page-images": "node scripts/optimize-page-images.js",
-    "performance:budget": "node scripts/check-performance-budgets.js"
+    "performance:budget": "node scripts/check-performance-budgets.js",
+    "test:diagnostic": "node --test scripts/test-diagnostic-form.cjs scripts/test-diagnostic-backend.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.1.1",

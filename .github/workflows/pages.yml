@@ -53,7 +53,12 @@ jobs:
       - name: Check brand color drift
         run: npm run check:color-drift
 
+      - name: Check diagnostic submissions
+        run: npm run test:diagnostic
+
       - name: Build with Next.js
+        env:
+          NEXT_PUBLIC_PRICING_SESSION_FORM_URL: https://script.google.com/macros/s/AKfycbxP8yIR5ayqlbKAJW0uuH0YV6oMoulZkBCxd5T8aoa9AF3XlEP5sfUjefJRKnCxIWBL/exec
         run: npm run build
 
       - name: Verify build output

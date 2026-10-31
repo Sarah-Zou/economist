@@ -28,11 +28,14 @@ const CONFIG = {
 // ─────────────────────────────────────────────────────────────
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(30000);
+  let locked = false;
 
   try {
     const p = normalizeParams_(e);
     validateRequired_(p);
+
+    lock.waitLock(30000);
+    locked = true;
 
     const sheet = getSheet_();
     ensureHeaderRow_(sheet);
@@ -51,8 +54,24 @@ function doPost(e) {
       '',                   // K: Notes
     ]);
 
-    sendInternalNotification_(p);
-    sendConfirmation_(p);
+    // Only sheet writes need serialization; slow email delivery must not block
+    // other visitors from saving their requests.
+    lock.releaseLock();
+    locked = false;
+
+    // The request is accepted once it is saved. Email delivery is best effort:
+    // returning an error after saving would invite a duplicate submission.
+    // Check execution logs for notification failures and follow up from the sheet.
+    try {
+      sendInternalNotification_(p);
+    } catch (err) {
+      console.error('Saved request; internal notification failed: ' + err);
+    }
+    try {
+      sendConfirmation_(p);
+    } catch (err) {
+      console.error('Saved request; confirmation email failed: ' + err);
+    }
 
     return ContentService
       .createTextOutput(JSON.stringify({ result: "success" }))
@@ -65,7 +84,7 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
 
   } finally {
-    lock.releaseLock();
+    if (locked) lock.releaseLock();
   }
 }
 
@@ -79,7 +98,11 @@ function doGet() {
 // SHEET HELPERS
 // ─────────────────────────────────────────────────────────────
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+  if (!spreadsheetId || !spreadsheetId.trim()) {
+    throw new Error('Set SPREADSHEET_ID in Apps Script Project Settings > Script properties.');
+  }
+  const ss = SpreadsheetApp.openById(spreadsheetId.trim());
   let sheet = ss.getSheetByName(CONFIG.SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(CONFIG.SHEET_NAME);
@@ -101,11 +124,14 @@ function ensureHeaderRow_(sheet) {
 // PARAM PARSING
 // ─────────────────────────────────────────────────────────────
 function normalizeParams_(e) {
-  // Merge query-string and POST body so HTML form posts work correctly.
+  // Apps Script already parses form fields into e.parameter, including multipart.
+  // Only decode a raw body when it is explicitly URL-encoded; multipart text may
+  // contain literal percent signs, plus signs, and ampersands that must survive.
   const fromQuery = (e && e.parameter) ? e.parameter : {};
   let fromBody = {};
 
-  if (e && e.postData && e.postData.contents) {
+  const contentType = e && e.postData ? (e.postData.type || '').split(';')[0].trim().toLowerCase() : '';
+  if (contentType === 'application/x-www-form-urlencoded' && e.postData.contents) {
     const raw = e.postData.contents.toString();
     raw.split('&').forEach(function (pair) {
       const i = pair.indexOf('=');
@@ -137,7 +163,7 @@ function validateRequired_(p) {
   if (!p.company) missing.push('company');
   if (!p.message) missing.push('message');
   if (missing.length) throw new Error('Missing required fields: ' + missing.join(', '));
-  if (!/@/.test(p.email)) throw new Error('Invalid email address.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) throw new Error('Invalid email address.');
 }
 
 function clean_(value) {

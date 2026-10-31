@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { primaryButton } from '@/lib/brandStyles'
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/analytics'
+import { DIAGNOSTIC_NOTE_ENDPOINT, submitContactForm } from '@/lib/contactForms'
 
 const STAGE_OPTIONS = [
   { value: '', label: 'Select stage…' },
@@ -27,39 +28,33 @@ export default function DiagnosticNoteForm() {
   const [succeeded, setSucceeded] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [emailFallback, setEmailFallback] = useState('mailto:hello@sarahzou.com?subject=Diagnostic%20note%20request')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (isSubmitting) return
     setIsSubmitting(true)
     setError('')
 
     const form = e.currentTarget
-    // Set NEXT_PUBLIC_PRICING_SESSION_FORM_URL to the deployed diagnostic-note form endpoint.
-    const scriptURL =
-      process.env.NEXT_PUBLIC_PRICING_SESSION_FORM_URL ||
-      process.env.NEXT_PUBLIC_GOOGLE_WEB_APP_URL ||
-      ''
-
-    if (!scriptURL) {
-      setError('Form endpoint not configured. Please email hello@sarahzou.com directly.')
-      setIsSubmitting(false)
-      return
-    }
+    const formData = new FormData(form)
+    const emailBody = Array.from(formData.entries())
+      .map(([key, value]) => `${key.replace(/_/g, ' ')}: ${value}`)
+      .join('\n\n')
+    setEmailFallback(`mailto:hello@sarahzou.com?subject=Diagnostic%20note%20request&body=${encodeURIComponent(emailBody)}`)
 
     try {
-      const formData = new FormData(form)
-      await fetch(scriptURL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: formData,
-      })
+      await submitContactForm(DIAGNOSTIC_NOTE_ENDPOINT, formData)
       trackEvent('generate_lead', {
         method: 'diagnostic_note',
         form_name: 'diagnostic_note_request',
       })
       setSucceeded(true)
     } catch (err) {
-      setError('Something went wrong. Please try again or email hello@sarahzou.com directly.')
+      setError('We could not confirm receipt. Your entries are still here. Please try again or email your request below.')
+      trackEvent('form_submission_error', {
+        form_name: 'diagnostic_note_request',
+      })
       console.error(err)
     } finally {
       setIsSubmitting(false)
@@ -208,11 +203,20 @@ export default function DiagnosticNoteForm() {
         <p className="mt-3 text-[13px] leading-[1.65] text-text-subtle">
           No pitch, no spam — I&apos;ll reply with a one-page note within 1–2 business days.
         </p>
+        <p className="mt-3 text-[13px] text-text-muted">
+          Prefer email? <a className="underline underline-offset-4" href="mailto:hello@sarahzou.com">hello@sarahzou.com</a>
+        </p>
       </div>
 
       {error && (
-        <div className="rounded-control bg-surface px-4 py-3 text-[14px] leading-[1.7] text-text-muted">
+        <div
+          role="alert"
+          className="rounded-control bg-surface px-4 py-3 text-[14px] leading-[1.7] text-text-muted"
+        >
           {error}
+          <a href={emailFallback} className="mt-2 block underline underline-offset-4">
+            Email this request with your details
+          </a>
         </div>
       )}
     </form>

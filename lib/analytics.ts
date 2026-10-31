@@ -9,11 +9,15 @@ declare global {
 export function trackEvent(eventName: string, params: AnalyticsParams = {}) {
   if (typeof window === 'undefined') return
 
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, params)
-    return
-  }
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params)
+      return
+    }
 
-  window.dataLayer = window.dataLayer || []
-  window.dataLayer.push({ event: eventName, ...params })
+    window.dataLayer = window.dataLayer || []
+    window.dataLayer.push({ event: eventName, ...params })
+  } catch {
+    // Tracking must never turn a saved request into an apparent submission failure.
+  }
 }
