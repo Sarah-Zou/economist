@@ -7,7 +7,7 @@ import WikiConceptArticlePage, {
 } from '@/components/wiki/WikiConceptArticlePage'
 
 interface DynamicWikiConceptPageProps {
-  params: { area: string; concept: string }
+  params: Promise<{ area: string; concept: string }>
 }
 
 const DYNAMIC_HUB_SLUGS = new Set(['strategy', 'ai-economics', 'unit-economics'])
@@ -40,7 +40,8 @@ export async function generateStaticParams() {
   )
 }
 
-export async function generateMetadata({ params }: DynamicWikiConceptPageProps): Promise<Metadata> {
+export async function generateMetadata({ params: routeParams }: DynamicWikiConceptPageProps): Promise<Metadata> {
+  const params = await routeParams
   const wikiArea = getDynamicWikiArea(params.area)
   if (!wikiArea || !getPublishedConcept(params.area, params.concept)) {
     return { title: 'Wiki Concept Not Found', robots: { index: false, follow: false } }
@@ -53,7 +54,8 @@ export async function generateMetadata({ params }: DynamicWikiConceptPageProps):
   })
 }
 
-export default function DynamicWikiConceptPage({ params }: DynamicWikiConceptPageProps) {
+export default async function DynamicWikiConceptPage({ params: routeParams }: DynamicWikiConceptPageProps) {
+  const params = await routeParams
   const wikiArea = getDynamicWikiArea(params.area)
   if (!wikiArea || !getPublishedConcept(params.area, params.concept)) {
     notFound()

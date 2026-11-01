@@ -117,7 +117,7 @@ Early-stage startups often underprice because they fear rejection. GBB reduces t
 
    * **Best (The Margin Builder):** Bundle in valuation-insensitive features like "dedicated support," "audit logs," or "unlimited history".
 
-5. **Engineer the upgrade path:** Identify the "limit hits" that signal success and map each to the next tier's unlocked value. (See [Laddering](/wiki/pricing/packaging-and-bundling/packaging#fencing-vs-laddering) for more on designing upgrade paths)
+5. **Engineer the upgrade path:** Identify the "limit hits" that signal success and map each to the next tier's unlocked value. (See [Laddering](/wiki/pricing/packaging-and-bundling/packaging#key-definitions) for more on designing upgrade paths)
 
 6. **Set pricing:** Apply the 1x-2x-4x rule and adjust based on your WTP data. Keep iterating.
 
@@ -125,7 +125,7 @@ Early-stage startups often underprice because they fear rejection. GBB reduces t
 
 * **Tier Distribution:** What % of new signups land in each [tier](/wiki/pricing/packaging-and-bundling/packaging)? If the "Good" tier spikes above 50%, initiate a review of feature [fencing](/wiki/pricing/value-and-customers/price-fences-price-discrimination) immediately.
 
-* **Upgrade Rate:** How quickly do users move from Good to Better? Measure how many customers move from Good → Better over a 12-month period ([Laddering](/wiki/pricing/packaging-and-bundling/packaging#fencing-vs-laddering) velocity)
+* **Upgrade Rate:** How quickly do users move from Good to Better? Measure how many customers move from Good → Better over a 12-month period ([Laddering](/wiki/pricing/packaging-and-bundling/packaging#key-definitions) velocity)
 
 * **Downsell Rate:** Are users moving from Better to Good? (A sign that "Better" is overpriced or under-featured).
 

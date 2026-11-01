@@ -53,8 +53,8 @@ jobs:
       - name: Check brand color drift
         run: npm run check:color-drift
 
-      - name: Check diagnostic submissions
-        run: npm run test:diagnostic
+      - name: Check form and consent regressions
+        run: npm run test:site
 
       - name: Build with Next.js
         env:
@@ -71,6 +71,9 @@ jobs:
           test -f out/CNAME && echo "✓ CNAME exists" || (echo "✗ CNAME missing" && exit 1)
           grep -qx "sarahzou.com" out/CNAME || (echo "✗ CNAME does not contain sarahzou.com" && exit 1)
           test -f out/.nojekyll && echo "✓ .nojekyll exists" || (echo "✗ .nojekyll missing" && exit 1)
+
+      - name: Check exported links and accessibility structure
+        run: python3 scripts/validate-site-export.py
 
       - name: Check performance budgets
         run: npm run performance:budget

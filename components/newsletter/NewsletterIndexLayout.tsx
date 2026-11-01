@@ -7,7 +7,7 @@ type NewsletterIndexLayoutProps = {
 
 export default function NewsletterIndexLayout({ children }: NewsletterIndexLayoutProps) {
   return (
-    <main className="resource-editorial min-h-screen bg-page text-text">
+    <div className="resource-editorial min-h-screen bg-page text-text">
       {/* Hero */}
       <section
         className="relative isolate border-b border-border-soft bg-surface sm:min-h-[560px]"
@@ -92,6 +92,6 @@ export default function NewsletterIndexLayout({ children }: NewsletterIndexLayou
           </aside>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -58,7 +58,7 @@ export default function ConsultingPage() {
     offers: [{ name: 'Commercial Architecture Diagnostic', price: 9500, description: 'Defensible value metric, pricing and packaging recommendation, unit-economics view, and prioritized commercial decisions.' }],
   })
   return <>
-    <div className="consulting-editorial bg-page text-text"><main>
+    <div className="consulting-editorial bg-page text-text"><div>
       <section className="relative isolate min-h-[600px] border-b border-border-soft bg-surface lg:min-h-[700px]" aria-labelledby="consulting-hero-title">
         <ResponsiveHeroImage baseName="consulting-hero" alt="Rigorous commercial modeling and strategic structure" className="object-cover object-[70%_center] lg:object-[80%_center]" priority />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,243,237,0.98)_0%,rgba(246,243,237,0.85)_45%,rgba(246,243,237,0.3)_75%,rgba(246,243,237,0)_100%)]" aria-hidden />
@@ -79,7 +79,7 @@ export default function ConsultingPage() {
       {/* Testimonials removed pending named, attributable references. */}
       <section id="faq" className="section section-alt"><div className="section-shell max-w-3xl"><div className="section-header-left"><span className="kicker">FAQ</span><h2 className="section-title">Frequently asked questions</h2></div><FAQList className="mt-10" items={faqItems} /></div></section>
       <section className="section-sm"><div className="section-shell max-w-4xl"><div className="cta-panel"><h2 className="font-serif-playfair text-ink">Bring me the commercial decision you cannot yet defend.</h2><div className="mt-8"><Link href={PRIMARY_CTA_HREF} className={primaryButtonLg}>Request a free diagnostic note <ArrowRight className="h-4 w-4" /></Link></div><p className="mt-6 text-[13px] text-text-muted"><Link href={SECONDARY_CTA_HREF} className="underline underline-offset-4 hover:text-ink">Or book a free 15-min consult</Link></p></div></div></section>
-    </main></div>
+    </div></div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbJsonLd([{ name: 'Home', url: '/' }, { name: 'Consulting', url: '/consulting' }])) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', url: 'https://sarahzou.com/consulting', mainEntity: faqItems.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) }) }} />

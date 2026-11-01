@@ -95,7 +95,7 @@ export default function WikiAreaHub({ config }: WikiAreaHubProps) {
   })
 
   return (
-    <main className="resource-editorial min-h-screen bg-page">
+    <div className="resource-editorial min-h-screen bg-page">
       {availableTopics.length > 0 && (
         <script
           type="application/ld+json"
@@ -390,6 +390,6 @@ export default function WikiAreaHub({ config }: WikiAreaHubProps) {
       <div className="section-shell pb-20 pt-4 sm:pb-24">
         <WikiLicenseFooter />
       </div>
-    </main>
+    </div>
   )
 }

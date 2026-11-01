@@ -1,3 +1,5 @@
+export const dynamic = 'force-static'
+
 import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
@@ -8,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/'],
+        disallow: ['/api/'],
       },
     ],
     // Primary sitemap is Next.js app/sitemap.ts → out/sitemap.xml.

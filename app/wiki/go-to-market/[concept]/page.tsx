@@ -7,7 +7,7 @@ import WikiConceptArticlePage, {
 } from '@/components/wiki/WikiConceptArticlePage'
 
 interface GoToMarketConceptPageProps {
-  params: { concept: string }
+  params: Promise<{ concept: string }>
 }
 
 function getPublishedConcept(conceptSlug: string) {
@@ -29,8 +29,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params,
+  params: routeParams,
 }: GoToMarketConceptPageProps): Promise<Metadata> {
+  const params = await routeParams
   return generateWikiConceptMetadata({
     categorySlug: GO_TO_MARKET_WIKI_AREA.categorySlug,
     conceptSlug: params.concept,
@@ -38,7 +39,8 @@ export async function generateMetadata({
   })
 }
 
-export default function GoToMarketConceptPage({ params }: GoToMarketConceptPageProps) {
+export default async function GoToMarketConceptPage({ params: routeParams }: GoToMarketConceptPageProps) {
+  const params = await routeParams
   if (!getPublishedConcept(params.concept)) {
     notFound()
   }

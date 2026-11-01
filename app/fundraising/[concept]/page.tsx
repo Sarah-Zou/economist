@@ -7,7 +7,7 @@ import WikiConceptArticlePage, {
 } from '@/components/wiki/WikiConceptArticlePage'
 
 interface FundraisingConceptPageProps {
-  params: { concept: string }
+  params: Promise<{ concept: string }>
 }
 
 export async function generateStaticParams() {
@@ -26,8 +26,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params,
+  params: routeParams,
 }: FundraisingConceptPageProps): Promise<Metadata> {
+  const params = await routeParams
   return generateWikiConceptMetadata({
     categorySlug: FUNDRAISING_WIKI_AREA.categorySlug,
     conceptSlug: params.concept,
@@ -35,7 +36,8 @@ export async function generateMetadata({
   })
 }
 
-export default function FundraisingConceptPage({ params }: FundraisingConceptPageProps) {
+export default async function FundraisingConceptPage({ params: routeParams }: FundraisingConceptPageProps) {
+  const params = await routeParams
   if (
     !getConceptBySlug(FUNDRAISING_WIKI_AREA.categorySlug, params.concept, {
       includeNonPublished: true,

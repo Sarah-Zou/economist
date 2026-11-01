@@ -20,9 +20,9 @@ import {
 } from '@/components/wiki/WikiHubPrimitives'
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     category: string
-  }
+  }>
 }
 
 interface CategorySection {
@@ -50,7 +50,8 @@ export async function generateStaticParams() {
     .map((category) => ({ category }))
 }
 
-export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+export async function generateMetadata({ params: routeParams }: CategoryPageProps): Promise<Metadata> {
+  const params = await routeParams
   const category = getCategoryBySlug(params.category)
 
   if (!category) {
@@ -152,7 +153,8 @@ const markdownComponents = {
   ),
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
+export default async function CategoryPage({ params: routeParams }: CategoryPageProps) {
+  const params = await routeParams
   if (process.env.NODE_ENV === 'development') {
     unstable_noStore()
   }

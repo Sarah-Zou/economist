@@ -28,10 +28,11 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params,
+  params: routeParams,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
+  const params = await routeParams
   const post = getPostBySlug(params.slug)
 
   if (!post) return { title: 'Post Not Found' }
@@ -266,7 +267,8 @@ function splitBodyAroundTable(body: string): {
 // Page component
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function NewsletterPost({ params }: { params: { slug: string } }) {
+export default async function NewsletterPost({ params: routeParams }: { params: Promise<{ slug: string }> }) {
+  const params = await routeParams
   const post = getPostBySlug(params.slug)
   if (!post) notFound()
 
@@ -464,29 +466,6 @@ export default function NewsletterPost({ params }: { params: { slug: string } })
             </div>
           </div>
         </header>
-        {/* ── Article header (above hero) ──────────────────────── */}
-        <header className="hidden">
-          <p className="kicker-accent mb-4">Newsletter</p>
-          <h1 className="font-serif-playfair mb-4 text-[length:clamp(2rem,1.6vw+1.3rem,3rem)]">
-            {post.title}
-          </h1>
-          {post.dek && (
-            <p className="text-[18px] sm:text-[19px] text-text-muted leading-[1.7] mb-5 max-w-[38rem]">
-              {post.dek}
-            </p>
-          )}
-          <div className="flex items-center text-text-muted text-[15px] gap-1.5">
-            <time dateTime={String(post.date).split('T')[0]}>{formatPostDate(post.date)}</time>
-            <span aria-hidden="true" className="opacity-40 text-[18px] leading-none">
-              ·
-            </span>
-            <span>{post.author}</span>
-          </div>
-        </header>
-
-        {/* ── Hero image (shorter on mobile) ───────────────────── */}
-        <div className="hidden" aria-hidden="true" />
-
         {/* ── Mobile collapsible TOC (xl:hidden) ───────────────── */}
         <section className="section-shell py-10 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-[720px]">

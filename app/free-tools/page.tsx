@@ -53,7 +53,7 @@ export default function ResourcesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <main className="resource-editorial min-h-screen bg-page text-text">
+      <div className="resource-editorial min-h-screen bg-page text-text">
         {/* Hero */}
         <section
           className="relative isolate border-b border-border-soft bg-surface min-h-[500px] lg:min-h-[600px]"
@@ -164,7 +164,7 @@ export default function ResourcesPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   )
 }

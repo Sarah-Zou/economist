@@ -12,7 +12,7 @@ import {
 } from '@/lib/newsletter-pagination'
 
 type PageProps = {
-  params: { page: string }
+  params: Promise<{ page: string }>
 }
 
 export async function generateStaticParams() {
@@ -30,7 +30,8 @@ export async function generateStaticParams() {
   }))
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params: routeParams }: PageProps): Promise<Metadata> {
+  const params = await routeParams
   const page = Number(params.page)
   const posts = getAllPosts()
   const totalPages = getNewsletterTotalPages(posts.length)
@@ -59,7 +60,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-export default function NewsletterPaginatedPage({ params }: PageProps) {
+export default async function NewsletterPaginatedPage({ params: routeParams }: PageProps) {
+  const params = await routeParams
   const page = Number(params.page)
   const posts = getAllPosts()
   const totalPages = getNewsletterTotalPages(posts.length)

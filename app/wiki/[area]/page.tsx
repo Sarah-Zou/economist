@@ -4,7 +4,7 @@ import WikiAreaHub from '@/components/wiki/WikiAreaHub'
 import { getWikiHubConfig } from '@/lib/wiki-hub-data'
 
 interface DynamicWikiHubPageProps {
-  params: { area: string }
+  params: Promise<{ area: string }>
 }
 
 const DYNAMIC_HUB_SLUGS = ['strategy', 'ai-economics'] as const
@@ -22,7 +22,8 @@ export function generateStaticParams() {
   return DYNAMIC_HUB_SLUGS.map((area) => ({ area }))
 }
 
-export async function generateMetadata({ params }: DynamicWikiHubPageProps): Promise<Metadata> {
+export async function generateMetadata({ params: routeParams }: DynamicWikiHubPageProps): Promise<Metadata> {
+  const params = await routeParams
   const config = getDynamicHubConfig(params.area)
   if (!config) {
     return { title: 'Wiki Area Not Found', robots: { index: false, follow: false } }
@@ -43,7 +44,8 @@ export async function generateMetadata({ params }: DynamicWikiHubPageProps): Pro
   }
 }
 
-export default function DynamicWikiHubPage({ params }: DynamicWikiHubPageProps) {
+export default async function DynamicWikiHubPage({ params: routeParams }: DynamicWikiHubPageProps) {
+  const params = await routeParams
   const config = getDynamicHubConfig(params.area)
   if (!config) notFound()
 

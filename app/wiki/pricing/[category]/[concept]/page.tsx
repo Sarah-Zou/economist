@@ -6,10 +6,10 @@ import WikiConceptArticlePage, {
 } from '@/components/wiki/WikiConceptArticlePage'
 
 interface ConceptPageProps {
-  params: {
+  params: Promise<{
     category: string
     concept: string
-  }
+  }>
 }
 
 export async function generateStaticParams() {
@@ -59,7 +59,8 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params }: ConceptPageProps): Promise<Metadata> {
+export async function generateMetadata({ params: routeParams }: ConceptPageProps): Promise<Metadata> {
+  const params = await routeParams
   return generateWikiConceptMetadata({
     categorySlug: params.category,
     conceptSlug: params.concept,
@@ -67,7 +68,8 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
   })
 }
 
-export default function ConceptPage({ params }: ConceptPageProps) {
+export default async function ConceptPage({ params: routeParams }: ConceptPageProps) {
+  const params = await routeParams
   return (
     <WikiConceptArticlePage
       categorySlug={params.category}

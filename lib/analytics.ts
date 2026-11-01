@@ -16,7 +16,7 @@ export function trackEvent(eventName: string, params: AnalyticsParams = {}) {
     }
 
     window.dataLayer = window.dataLayer || []
-    window.dataLayer.push({ event: eventName, ...params })
+    window.dataLayer.push(['event', eventName, params])
   } catch {
     // Tracking must never turn a saved request into an apparent submission failure.
   }

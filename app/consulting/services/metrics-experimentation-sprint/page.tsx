@@ -186,7 +186,7 @@ export default function GrowthEconomicsBuild() {
       />
 
       <div className="consulting-editorial bg-page text-text">
-        <main>
+        <div>
           {/* Hero */}
           <section
             className="relative isolate min-h-[760px] overflow-hidden border-b border-border-soft bg-surface lg:min-h-[820px]"
@@ -555,7 +555,7 @@ export default function GrowthEconomicsBuild() {
               </div>
             </div>
           </section>
-        </main>
+        </div>
       </div>
 
       <script

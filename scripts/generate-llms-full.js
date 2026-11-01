@@ -190,7 +190,8 @@ function buildFile() {
   lines.push(`Generated: ${new Date().toISOString().slice(0, 10)}`);
   lines.push(`Total wiki concepts: ${wikiConcepts.length}`);
 
-  fs.writeFileSync(OUTPUT, `${lines.join('\n')}\n`, 'utf8');
+  fs.writeFileSync(`${OUTPUT}.tmp`, `${lines.join('\n')}\n`, 'utf8');
+  fs.renameSync(`${OUTPUT}.tmp`, OUTPUT);
   console.log(`✓ Generated ${path.relative(ROOT, OUTPUT)} (${wikiConcepts.length} wiki concepts, ${posts.length} posts)`);
 }
 

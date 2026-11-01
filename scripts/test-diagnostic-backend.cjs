@@ -6,6 +6,7 @@ const vm = require('node:vm')
 
 // Run deployable source with in-memory services; no real network, sheets, or mail.
 function loadScript(filename, options = {}) {
+  const properties = {};
   const state = {
     rows: [],
     headers: [],
@@ -19,7 +20,7 @@ function loadScript(filename, options = {}) {
   }
   const sheet = {
     getLastRow: () => state.rows.length + state.headers.length,
-    getRange: () => ({ setValues: (rows) => state.headers.push(...rows) }),
+    getRange: () => ({ setValues: (rows) => state.headers.push(...rows), setValue: value => { state.notes = value } }),
     setFrozenRows: () => {},
     appendRow: (row) => {
       if (options.appendError) throw new Error('Sheet write failed')
@@ -39,14 +40,17 @@ function loadScript(filename, options = {}) {
         },
       }),
     },
+    Utilities: {
+      DigestAlgorithm: { SHA_256: 'sha256' },
+      computeDigest: (_algorithm, value) => require('crypto').createHash('sha256').update(value).digest(),
+      base64EncodeWebSafe: bytes => Buffer.from(bytes).toString('base64url'),
+    },
     PropertiesService: {
       getScriptProperties: () => ({
-        getProperty: (key) =>
-          ({
-            SPREADSHEET_ID: 'test-spreadsheet',
-            CONTACT_SHEET_NAME: 'Contact',
-            ...options.properties,
-          })[key] ?? null,
+        getProperty: key => properties[key] ?? null,
+        getProperties: () => ({ ...properties }),
+        setProperty: (key, value) => { properties[key] = value },
+        deleteProperty: key => { delete properties[key] },
       }),
     },
     SpreadsheetApp: {
@@ -89,22 +93,50 @@ function loadScript(filename, options = {}) {
 
 const diagnosticScript = 'google-apps-script-entry-offer.gs'
 
-for (const filename of [diagnosticScript]) {
-  test(`${filename} requires an explicit spreadsheet ID before writing`, () => {
-    const { context, state } = loadScript(filename, { properties: { SPREADSHEET_ID: '' } })
-    assert.equal(result(context.doPost({ parameter: fields })).result, 'error')
-    assert.equal(state.sheetReads, 0)
+test('diagnostic rejects the honeypot and oversized messages before saving', () => {
+  for (const invalid of [{ ...fields, website_confirmation: 'bot' }, { ...fields, message: 'x'.repeat(8001) }]) {
+    const { context, state } = loadScript(diagnosticScript)
+    assert.equal(result(context.doPost({ parameter: invalid })).result, 'error')
     assert.equal(state.rows.length, 0)
     assert.equal(state.emails.length, 0)
-  })
-  test(`${filename} opens the configured spreadsheet without an active editor`, () => {
-    const { context, state } = loadScript(filename, {
-      properties: { SPREADSHEET_ID: ' configured-id ' },
-    })
-    assert.equal(result(context.doPost({ parameter: fields })).result, 'success')
-    assert.deepEqual(state.spreadsheetIds, ['configured-id'])
-  })
-}
+  }
+})
+
+test('diagnostic limits repeated submissions from one email address', () => {
+  const { context, state } = loadScript(diagnosticScript)
+  for (let i = 0; i < 3; i++) assert.equal(result(context.doPost({ parameter: fields })).result, 'success')
+  assert.equal(result(context.doPost({ parameter: fields })).result, 'error')
+  assert.equal(state.rows.length, 3)
+})
+
+test('diagnostic saves a lead but records a manual follow-up when the mail budget is exhausted', () => {
+  const { context, state } = loadScript(diagnosticScript)
+  for (let i = 0; i < 21; i++) {
+    assert.equal(result(context.doPost({ parameter: { ...fields, email: `test${i}@example.com` } })).result, 'success')
+  }
+  assert.equal(state.rows.length, 21)
+  assert.equal(state.emails.length, 40)
+  assert.match(state.notes, /daily mail limit/)
+})
+
+test('diagnostic records email failures in the saved row for manual recovery', () => {
+  const { context, state } = loadScript(diagnosticScript, { emailError: true })
+  assert.equal(result(context.doPost({ parameter: fields })).result, 'success')
+  assert.match(state.notes, /Internal notification failed/)
+  assert.match(state.notes, /Confirmation failed/)
+})
+
+test('diagnostic stores formula-like visitor text as text', () => {
+  const { context, state } = loadScript(diagnosticScript)
+  assert.equal(result(context.doPost({ parameter: { ...fields, message: '=1+1' } })).result, 'success')
+  assert.equal(state.rows[0][5], "'=1+1")
+})
+
+test('diagnostic uses the verified Sheet ID without project properties', () => {
+  const { context, state } = loadScript(diagnosticScript)
+  assert.equal(result(context.doPost({ parameter: fields })).result, 'success')
+  assert.deepEqual(state.spreadsheetIds, ['1vgwKtZGsyHH81lHGQXoZ018vSoxWJ9cq2n0WMi9KXuo'])
+})
 
 const fields = {
   name: 'Alex García',

@@ -3,47 +3,26 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
-type ConsentStatus = 'allow' | 'deny'
-
-const CONSENT_KEY = 'econova-cookie-consent'
-
-function updateConsent(status: ConsentStatus) {
-  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag
-  if (typeof gtag !== 'function') return
-
-  if (status === 'allow') {
-    gtag('consent', 'update', {
-      ad_storage: 'granted',
-      analytics_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted',
-    })
-    return
-  }
-
-  gtag('consent', 'update', {
-    ad_storage: 'denied',
-    analytics_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-  })
-}
+import { CONSENT_KEY, CONSENT_SETTINGS_EVENT, saveConsent, type ConsentStatus } from '@/lib/consent'
 
 export default function CookieConsentBanner() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const stored = localStorage.getItem(CONSENT_KEY)
-    if (stored === 'allow' || stored === 'deny') {
-      updateConsent(stored)
-      return
-    }
-    setVisible(true)
+    let stored: string | null = null
+    try { stored = localStorage.getItem(CONSENT_KEY) } catch { /* Ask without persistent storage. */ }
+    setVisible(stored !== 'allow' && stored !== 'deny')
+    const open = () => setVisible(true)
+    window.addEventListener(CONSENT_SETTINGS_EVENT, open)
+    return () => window.removeEventListener(CONSENT_SETTINGS_EVENT, open)
   }, [])
 
+  useEffect(() => {
+    if (visible) document.getElementById('consent-accept')?.focus({ preventScroll: true })
+  }, [visible])
+
   const handleChoice = (status: ConsentStatus) => {
-    localStorage.setItem(CONSENT_KEY, status)
-    updateConsent(status)
+    saveConsent(status)
     setVisible(false)
   }
 
@@ -71,6 +50,7 @@ export default function CookieConsentBanner() {
       <div className="mt-4 flex flex-wrap items-center gap-4">
         <button
           type="button"
+          id="consent-accept"
           onClick={() => handleChoice('allow')}
           className="border border-ink bg-ink px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-brand-ink"
         >

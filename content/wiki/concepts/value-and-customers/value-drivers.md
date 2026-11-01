@@ -22,7 +22,7 @@ canonical: "https://sarahzou.com/wiki/pricing/value-and-customers/value-drivers"
 
 **Key Takeaways:**
 
-- **Value is Relative:** A value driver only exists relative to a substitute. If a competitor also offers "24/7 support," that feature is table stakes ([Reference Value](/wiki/pricing/value-and-customers/economic-value-estimation#reference-value)), not a value driver.
+- **Value is Relative:** A value driver only exists relative to a substitute. If a competitor also offers "24/7 support," that feature is table stakes ([Reference Value](/wiki/pricing/value-and-customers/economic-value-estimation#key-definitions)), not a value driver.
 - **Quantify or Die:** In B2B, you must translate features into dollars (revenue gained or costs saved). If you cannot quantify the value driver, you cannot easily charge for it.
 - **Segment by Driver:** Different customers have different value drivers for the same product. You must build separate maps per [job](/wiki/pricing/value-and-customers/jobs-to-be-done)/[use case](/wiki/pricing/value-and-customers/customer-use-cases).
 
@@ -97,7 +97,7 @@ The unquantified driver is worth naming anyway. Do not assign it a number you ca
 
 ### Inputs you need
 
-* **Alternatives ([NBCA](/wiki/pricing/value-and-customers/economic-value-estimation#next-best-competitive-alternative-nbca)):** In‑house/competitor options, price levels, performance benchmarks.
+* **Alternatives ([NBCA](/wiki/pricing/value-and-customers/economic-value-estimation#key-definitions)):** In‑house/competitor options, price levels, performance benchmarks.
 * **Customer economics:** Loaded wage rates, gross margin, revenue per unit/time, cost of failure/downtime.
 * **Usage & outcome data:** Feature adoption, time‑on‑task, error/incident rates, conversion deltas.
 * **Voice of customer:** 8–12 in‑depth interviews; value stories and proof points.
@@ -105,9 +105,9 @@ The unquantified driver is worth naming anyway. Do not assign it a number you ca
 
 ### Step-by-step
 
-1. **Identify the Next Best Competitive Alternative (NBCA):** Ask your customer: "If we didn't exist, who would you hire or what product would you buy?" This sets your **[Reference Value](/wiki/pricing/value-and-customers/economic-value-estimation#reference-value)**. 
+1. **Identify the Next Best Competitive Alternative (NBCA):** Ask your customer: "If we didn't exist, who would you hire or what product would you buy?" This sets your **[Reference Value](/wiki/pricing/value-and-customers/economic-value-estimation#key-definitions)**.
 
-2. **List Differentiating Features:** List the features where your product performs *better* than the [NBCA](/wiki/pricing/value-and-customers/economic-value-estimation#next-best-competitive-alternative-nbca). Be honest about where it performs *worse* (negative differentiation).
+2. **List Differentiating Features:** List the features where your product performs *better* than the [NBCA](/wiki/pricing/value-and-customers/economic-value-estimation#key-definitions). Be honest about where it performs *worse* (negative differentiation).
 
 3. **Develop Value Driver Algorithms:** Translate the differentiating features into monetary terms using customer logic.
 
@@ -137,7 +137,7 @@ The unquantified driver is worth naming anyway. Do not assign it a number you ca
 | **Features ≠ outcomes:** Demos list features; buyers can't see ROI. | Rewrite as outcome statements ("from X to Y in Z time") and instrument outcome KPIs. |
 | **No dollarization:** Price debates devolve to cost or competitor quotes. | Build an ROI calculator using [Economic Value Estimation](/wiki/pricing/value-and-customers/economic-value-estimation) principles: (Δ time × loaded rate) + (Δ conversion × GM × volume) − Δ costs; show ranges and assumptions. |
 | **One‑size‑fits‑all drivers:** Generic [tiers](/wiki/pricing/packaging-and-bundling/packaging), heavy discounting across segments. | Create segment‑specific driver maps; [fence](/wiki/pricing/value-and-customers/price-fences-price-discrimination) premium drivers into [add‑ons](/wiki/pricing/packaging-and-bundling/add-ons-modular) or higher [tiers](/wiki/pricing/packaging-and-bundling/packaging). |
-| **Ignoring the [NBCA](/wiki/pricing/value-and-customers/economic-value-estimation#next-best-competitive-alternative-nbca) (incl. do‑nothing):** Inflated claims, low win rate. | Quantify value vs. [NBCA](/wiki/pricing/value-and-customers/economic-value-estimation#next-best-competitive-alternative-nbca) and inertia costs; show payback vs. status quo. |
+| **Ignoring the [NBCA](/wiki/pricing/value-and-customers/economic-value-estimation#key-definitions) (incl. do‑nothing):** Inflated claims, low win rate. | Quantify value vs. [NBCA](/wiki/pricing/value-and-customers/economic-value-estimation#key-definitions) and inertia costs; show payback vs. status quo. |
 | **Over‑quantifying soft drivers:** Forced $ claims for "ease of use" erode trust. | Use conjoint analysis/MaxDiff or [WTP](/wiki/pricing/value-and-customers/willingness-to-pay) surveys; support with qualitative proof and risk‑reduction proxies. |
 
 ## References & Links
@@ -171,7 +171,7 @@ The unquantified driver is worth naming anyway. Do not assign it a number you ca
 
 **Q:** Should I mention value drivers that competitors also have?
 
-**A:** You should acknowledge them as "Table Stakes" or [Reference Value](/wiki/pricing/value-and-customers/economic-value-estimation#reference-value), but do not build your pricing pitch around them. You cannot charge a premium for features that a competitor also offers; you can only charge a premium for **Positive Differentiation**.
+**A:** You should acknowledge them as "Table Stakes" or [Reference Value](/wiki/pricing/value-and-customers/economic-value-estimation#key-definitions), but do not build your pricing pitch around them. You cannot charge a premium for features that a competitor also offers; you can only charge a premium for **Positive Differentiation**.
 
 **Q:** How many value drivers should I focus on?
 

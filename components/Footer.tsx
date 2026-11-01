@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import CookieSettingsButton from '@/components/CookieSettingsButton'
 import { Linkedin, Mail } from 'lucide-react'
 const workLinks = [
   { href: '/consulting', label: 'Work With Me' },
@@ -108,6 +109,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-14 flex flex-col gap-2 border-t border-border-soft pt-6 text-[13px] text-text-subtle sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-4"><Link href="/privacy" className="underline underline-offset-4">Privacy policy</Link><CookieSettingsButton /></div>
           <p>© 2026 EconNova Consulting · All rights reserved</p>
           <p>Princeton, NJ · NYC · Philadelphia · Remote (US/EU)</p>
         </div>

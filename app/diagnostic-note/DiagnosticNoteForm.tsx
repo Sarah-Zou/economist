@@ -79,6 +79,9 @@ export default function DiagnosticNoteForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <div hidden aria-hidden="true">
+        <label>Leave this empty<input name="website_confirmation" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       <div className="field-group">
         <label htmlFor="dn-name" className="label">
           Name
@@ -176,21 +179,9 @@ export default function DiagnosticNoteForm() {
         </div>
       </div>
 
-      <div className="flex items-start gap-3 pt-1">
-        <input
-          id="dn-newsletter"
-          type="checkbox"
-          name="newsletter_opt_in"
-          value="yes"
-          className="mt-0.5 h-4 w-4 flex-shrink-0 rounded border-border accent-brand"
-        />
-        <label
-          htmlFor="dn-newsletter"
-          className="cursor-pointer text-[14px] leading-[1.65] text-text-muted"
-        >
-          Also send me the occasional pricing note
-        </label>
-      </div>
+      <p className="text-[14px] leading-[1.65] text-text-muted">
+        Want occasional pricing notes? <a href="https://sarahzou.substack.com/subscribe" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Subscribe to the newsletter</a>.
+      </p>
 
       <div>
         <button

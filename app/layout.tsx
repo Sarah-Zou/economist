@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import Script from 'next/script'
 import { Inter, EB_Garamond } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import CookieConsentBanner from '@/components/CookieConsentBanner'
+import { CONSENT_BOOTSTRAP } from '@/lib/consent'
 import ConversionTracking from '@/components/ConversionTracking'
 import { generateSiteEntityGraphJsonLd } from '@/lib/generateJsonLd'
 
@@ -21,10 +22,6 @@ const garamond = EB_Garamond({
   variable: '--font-playfair',
   display: 'swap',
   preload: true,
-})
-
-const CookieConsentBanner = dynamic(() => import('@/components/CookieConsentBanner'), {
-  ssr: false,
 })
 
 export const metadata: Metadata = {
@@ -77,29 +74,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src="https://www.googletagmanager.com/gtag/js?id=G-BX0JPBNQ5K"
           strategy="lazyOnload"
         />
-        <Script
-          id="gtag-init"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('consent', 'default', {
-              'ad_storage': 'denied',
-              'analytics_storage': 'denied',
-              'ad_user_data': 'denied',
-              'ad_personalization': 'denied',
-              'wait_for_update': 500
-            });
-            gtag('config', 'G-BX0JPBNQ5K', { 'url_passthrough': true });
-            gtag('config', 'AW-17632716336');
-          `,
-          }}
-        />
+        <Script id="gtag-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: CONSENT_BOOTSTRAP }} />
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4 focus:text-black">Skip to content</a>
         <Navbar />
-        <main className="min-h-screen">{children}</main>
+        <main id="main-content" tabIndex={-1} className="min-h-screen">{children}</main>
         <ConversionTracking />
         <CookieConsentBanner />
         <Footer />

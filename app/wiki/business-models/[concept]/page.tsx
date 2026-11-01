@@ -7,7 +7,7 @@ import WikiConceptArticlePage, {
 } from '@/components/wiki/WikiConceptArticlePage'
 
 interface BusinessModelConceptPageProps {
-  params: { concept: string }
+  params: Promise<{ concept: string }>
 }
 
 function getPublishedConcept(conceptSlug: string) {
@@ -28,8 +28,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params,
+  params: routeParams,
 }: BusinessModelConceptPageProps): Promise<Metadata> {
+  const params = await routeParams
   return generateWikiConceptMetadata({
     categorySlug: BUSINESS_MODELS_WIKI_AREA.categorySlug,
     conceptSlug: params.concept,
@@ -37,7 +38,8 @@ export async function generateMetadata({
   })
 }
 
-export default function BusinessModelConceptPage({ params }: BusinessModelConceptPageProps) {
+export default async function BusinessModelConceptPage({ params: routeParams }: BusinessModelConceptPageProps) {
+  const params = await routeParams
   if (!getPublishedConcept(params.concept)) {
     notFound()
   }

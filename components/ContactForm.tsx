@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { primaryButton } from '@/lib/brandStyles'
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/analytics'
+import { CONTACT_FORM_ENDPOINT, submitContactForm } from '@/lib/contactForms'
 
 interface ContactFormProps {
   messagePlaceholder?: string
@@ -16,24 +17,21 @@ export default function ContactForm({
 }: ContactFormProps) {
   const [status, setStatus] = useState({ message: '', show: false })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [emailFallback, setEmailFallback] = useState('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (isSubmitting) return
     setIsSubmitting(true)
     setStatus({ message: 'Sending...', show: true })
 
     const form = e.currentTarget
-    const scriptURL =
-      process.env.NEXT_PUBLIC_GOOGLE_WEB_APP_URL ||
-      'https://script.google.com/macros/s/AKfycbyM_r8F368DURM5BPZliHGh1cx5NSAijtxWpH98MvVuv9vNBnQpuW9HlygUjz4j2zU7/exec'
+    const formData = new FormData(form)
+    const body = ['name', 'email', 'company', 'message'].map(key => `${key}: ${formData.get(key) || ''}`).join('\n\n')
+    setEmailFallback(`mailto:hello@sarahzou.com?subject=Website%20inquiry&body=${encodeURIComponent(body)}`)
 
     try {
-      const formData = new FormData(form)
-      await fetch(scriptURL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: formData,
-      })
+      await submitContactForm(CONTACT_FORM_ENDPOINT, formData)
       trackEvent('generate_lead', {
         method: 'contact_form',
         form_name: 'contact_message',
@@ -41,9 +39,10 @@ export default function ContactForm({
       window.location.href = '/contact/thanks'
     } catch (error) {
       setStatus({
-        message: 'Error! Please try again or email me directly at hello@sarahzou.com',
+        message: 'We could not confirm receipt. Your entries are still here. Please try again or email your request below.',
         show: true,
       })
+      trackEvent('form_submission_error', { form_name: 'contact_message' })
       console.error('Error!', error)
     } finally {
       setIsSubmitting(false)
@@ -52,6 +51,9 @@ export default function ContactForm({
 
   return (
     <form id="contact-form" onSubmit={handleSubmit} className="space-y-5">
+      <div hidden aria-hidden="true">
+        <label>Leave this empty<input name="website_confirmation" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       <div className="field-group">
         <label htmlFor="name-input" className="label">
           Name
@@ -117,16 +119,19 @@ export default function ContactForm({
           {isSubmitting ? 'Sending…' : buttonText}
         </button>
         <p className="mt-3 text-[13px] leading-[1.65] text-text-subtle">
-          No spam — I&apos;ll only use this to reply.
+          No spam — I&apos;ll only use this to reply. <a href="mailto:hello@sarahzou.com" className="underline underline-offset-4">Prefer email?</a>
         </p>
       </div>
 
       {status.show && (
         <div
           id="form-status"
+          role="status"
+          aria-live="polite"
           className="rounded-control bg-surface px-4 py-3 text-[14px] leading-[1.7] text-text-muted"
         >
           {status.message}
+          {!isSubmitting && emailFallback && <a href={emailFallback} className="mt-2 block underline underline-offset-4">Email this request with your details</a>}
         </div>
       )}
     </form>

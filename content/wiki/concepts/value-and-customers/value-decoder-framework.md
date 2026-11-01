@@ -34,7 +34,7 @@ canonical: "https://sarahzou.com/wiki/pricing/value-and-customers/value-decoder-
 
 ## What is the Value Decoder framework?
 
-**The Value Decoder** is a [value-based pricing](/wiki/pricing/foundations/value-based-pricing) framework that decomposes how customers perceive value and converts that perception into a concrete price band, originally introduced by Rafi Mohammed's [The Art of Pricing](PricingforProfit.com).
+**The Value Decoder** is a [value-based pricing](/wiki/pricing/foundations/value-based-pricing) framework that decomposes how customers perceive value and converts that perception into a concrete price band, originally introduced by Rafi Mohammed's [The Art of Pricing](https://www.pricingforprofit.com/books/art-of-pricing.php).
 
 Instead of starting from your costs, it starts from what buyers see as their next-best choice and then adjusts for how your offer is better or worse and how context changes willingness to pay. At its core, the framework assumes that **value is a subjective tradeoff** between *perceived benefits* and *perceived price*.
 

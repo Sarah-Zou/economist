@@ -163,7 +163,7 @@ The $85,000 is not engineering. It is the standing cost of *offering* a module: 
 
 **Q:** How many add-ons should I launch with?
 
-**A:** Start with 2–5. If you need more, you probably need better [tiering](/wiki/pricing/packaging-and-bundling/good-better-best) or [bundling](/wiki/pricing/packaging-and-bundling#bundling).
+**A:** Start with 2–5. If you need more, you probably need better [tiering](/wiki/pricing/packaging-and-bundling/good-better-best) or [bundling](/wiki/pricing/packaging-and-bundling/bundling).
 
 **Q:** Should add-ons/modules be available on every plan?
 
