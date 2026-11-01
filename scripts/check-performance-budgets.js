@@ -56,6 +56,10 @@ function collectCriticalAssets(html) {
   const urls = new Set()
 
   for (const tag of html.match(/<script\b[^>]*>/gi) || []) {
+    // All supported browsers (see browserslist) implement ES modules and skip
+    // nomodule scripts. Next emits a legacy polyfill bundle for older browsers;
+    // it is not part of the critical transfer for the browsers we support.
+    if (/\bnomodule(?:\s|=|>)/i.test(tag)) continue
     const src = getAttribute(tag, 'src')
     if (src) urls.add(src)
   }

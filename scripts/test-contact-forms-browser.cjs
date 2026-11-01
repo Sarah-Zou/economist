@@ -20,6 +20,7 @@ function deferred() {
 
 async function installMocks(page) {
   const submissions = []
+  const localRequests = []
   const queue = []
   const errors = []
   await page.setRequestInterception(true)
@@ -27,6 +28,7 @@ async function installMocks(page) {
     try {
       const url = new URL(request.url())
       if (url.origin === baseOrigin) {
+        localRequests.push(request.url())
         assert.ok(['GET', 'HEAD'].includes(request.method()), 'Unexpected local write request')
         await request.continue()
       } else if (url.hostname === 'script.google.com' && request.method() === 'POST') {
@@ -61,6 +63,7 @@ async function installMocks(page) {
   })
   return {
     submissions,
+    localRequests,
     next(response) {
       const scenario = { seen: deferred(), release: deferred() }
       queue.push(scenario)
@@ -284,6 +287,9 @@ async function main() {
     await page.focus('a[href="#main-content"]')
     await page.keyboard.press('Enter')
     assert.equal(await page.evaluate(() => document.activeElement.id), 'main-content')
+    const legacyBundles = await page.$$eval('script[nomodule]', scripts => scripts.map(script => script.src))
+    assert.ok(legacyBundles.length > 0, 'Next should expose the legacy fallback separately')
+    assert.ok(legacyBundles.every(src => !mocks.localRequests.includes(src)), 'Supported browsers must skip legacy bundles excluded from the performance budget')
     console.log('PASS consent and keyboard: returning choice before measurement, reopen and revoke, skip-to-content focus')
     mocks.assertClean()
     console.log(
