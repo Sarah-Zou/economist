@@ -2,7 +2,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
+import {
+  advisory,
+  buildCredit,
+  diagnostic,
+  growthBuild,
+  pricingBuild,
+} from '@/lib/consultingOffers'
 import FAQList from '@/components/FAQList'
+import { samplePricingNote } from '@/lib/pricingNote'
 
 const PRIMARY_CTA_HREF = '/diagnostic-note'
 const SECONDARY_CTA_HREF = '/book'
@@ -63,21 +71,9 @@ const engagementOutputs = [
 ]
 
 const otherEngagements = [
-  {
-    label: 'Pricing & Monetization Sprint',
-    sub: 'Full pricing structure, packaging, and rollout plan',
-    href: '/consulting/services/pricing-monetization-sprint',
-  },
-  {
-    label: 'Growth Economics, Forecasting & Unit Economics',
-    sub: 'Revenue-model logic, KPI design, forward models, and investor-ready assumptions',
-    href: '/consulting/services/metrics-experimentation-sprint',
-  },
-  {
-    label: 'Fractional or Embedded Strategy Support',
-    sub: 'Ongoing commercial strategy, monetization, and board-facing economics',
-    href: '/consulting/services/on-call-economist-retainer',
-  },
+  { ...pricingBuild, sub: 'Pricing structure, packaging and rollout plan' },
+  { ...growthBuild, sub: 'Unit economics, forecasts and metrics for investor conversations' },
+  { ...advisory, sub: 'Ongoing support for pricing, forecasting and board decisions' },
 ]
 
 const publishedWork = [
@@ -104,41 +100,15 @@ const publishedWork = [
 const faqItems = [
   {
     q: 'What kinds of commercial questions do you work on?',
-    a: (
-      <>
-        Pricing architecture, value-metric selection, usage, credit and committed-use model design,
-        GTM for technical buyers, paid-pilot structuring, unit economics, cost-floor modeling, and
-        fundraising-ready commercial narratives. Read more{' '}
-        <Link
-          href="/about"
-          className="underline decoration-border-subtle underline-offset-4 transition-colors hover:text-ink"
-        >
-          about the practice
-        </Link>
-        .
-      </>
-    ),
+    a: 'I help founders decide what to charge for, how to package usage or credits, and when a paid pilot makes sense. I also model delivery costs, margins and growth so you can explain those decisions to buyers and investors.',
   },
   {
     q: 'How should I start?',
-    a: (
-      <>
-        Most founders start with a free one-page diagnostic note: the lowest-risk way to see how I
-        think before anything is paid. From there, the two-week Commercial Architecture Diagnostic
-        is the usual next step. If the work is already clearly broader, a deeper sprint may fit.
-      </>
-    ),
+    a: 'Send me one pricing question. I’ll reply with a free one-page pricing note in 1–2 business days. You can act on it yourself or ask about a paid engagement.',
   },
   {
     q: 'What does it cost?',
-    a: (
-      <>
-        The Commercial Architecture Diagnostic is a fixed fee of $9,500 and begins with a free
-        one-page diagnostic note. Deeper engagements are also fixed-fee: the Pricing & Monetization
-        Build is $22,000 and the Growth Economics Build is $18,000. Ongoing advisory is $9,000 per
-        month with a three-month minimum.
-      </>
-    ),
+    a: `The pricing note is free. The ${diagnostic.name} costs ${diagnostic.fee} for ${diagnostic.duration}. ${buildCredit} The ${pricingBuild.name} costs ${pricingBuild.fee} and the ${growthBuild.name} costs ${growthBuild.fee}. ${advisory.name} is ${advisory.fee} per month with a ${advisory.minimum}.`,
   },
 ]
 
@@ -146,7 +116,7 @@ export const metadata: Metadata = {
   title:
     'Pricing & Commercial Strategy for AI-Infrastructure & Data-Platform Companies | Sarah Zou, PhD',
   description:
-    'Pricing, packaging, and unit-economics strategy for AI-infrastructure, API, and data-platform founders (Seed-Series B). Start with a free one-page diagnostic note.',
+    'Pricing, packaging, and unit-economics strategy for AI-infrastructure, API, and data-platform founders (Seed-Series B). Start with a free one-page pricing note.',
   robots: {
     index: true,
     follow: true,
@@ -165,7 +135,7 @@ export const metadata: Metadata = {
     title:
       'Pricing & Commercial Strategy for AI-Infrastructure & Data-Platform Companies | Sarah Zou, PhD',
     description:
-      'Pricing, packaging, and unit-economics strategy for AI-infrastructure, API, and data-platform founders (Seed-Series B). Start with a free one-page diagnostic note.',
+      'Pricing, packaging, and unit-economics strategy for AI-infrastructure, API, and data-platform founders (Seed-Series B). Start with a free one-page pricing note.',
     type: 'website',
     url: 'https://sarahzou.com',
     images: [HOME_SOCIAL_IMAGE],
@@ -175,7 +145,7 @@ export const metadata: Metadata = {
     title:
       'Pricing & Commercial Strategy for AI-Infrastructure & Data-Platform Companies | Sarah Zou, PhD',
     description:
-      'Pricing, packaging, and unit-economics strategy for AI-infrastructure, API, and data-platform founders (Seed-Series B). Start with a free one-page diagnostic note.',
+      'Pricing, packaging, and unit-economics strategy for AI-infrastructure, API, and data-platform founders (Seed-Series B). Start with a free one-page pricing note.',
     images: [HOME_SOCIAL_IMAGE],
   },
 }
@@ -185,80 +155,60 @@ export default function Home() {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     url: 'https://sarahzou.com',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What kinds of commercial questions do you work on?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Pricing architecture, value-metric selection, usage, credit and committed-use model design, GTM for technical buyers, paid-pilot structuring, unit economics and gross-margin logic for API, infrastructure and hardware-software products, cost-floor modeling, and fundraising-ready commercial narratives.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How should I start?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Most founders start with a free one-page diagnostic note, the lowest-risk way to see how I think before anything is paid. From there, the two-week Commercial Architecture Diagnostic is the usual next step.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What does it cost?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The Commercial Architecture Diagnostic is a fixed fee of $9,500 and begins with a free one-page diagnostic note. Deeper engagements are also fixed-fee: the Pricing & Monetization Build is $22,000 and the Growth Economics Build is $18,000. Ongoing advisory is $9,000 per month with a three-month minimum.',
-        },
-      },
-    ],
+    mainEntity: faqItems.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
   }
 
   return (
     <>
       <div id="home-norm" className="overflow-hidden bg-page text-text">
         <section
-          className="relative isolate min-h-[740px] overflow-hidden bg-ink sm:min-h-[780px] lg:min-h-[820px]"
+          className="relative isolate overflow-hidden bg-[#09161e]"
           aria-labelledby="home-hero-title"
         >
-          <Image
-            src="/images/hero-social-card-style-v4.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-[80%_center] md:object-[76%_center] lg:object-center"
-            priority
-          />
+          <div className="absolute inset-x-0 top-[15px] h-[310px] sm:top-0 sm:h-full">
+            <Image
+              src="/images/hero-social-card-style-v4.webp"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-[94%_center] sm:object-[69%_center] md:object-[62%_center] lg:object-[52%_center]"
+              priority
+            />
+            <div
+              className="absolute inset-0 bg-[linear-gradient(0deg,#09161e_0%,rgba(9,22,30,0.94)_21%,transparent_47%,transparent_72%,rgba(9,22,30,1)_100%)] sm:bg-[linear-gradient(90deg,rgba(9,22,30,0.85)_0%,rgba(9,22,30,0.58)_41%,transparent_72%)]"
+              aria-hidden
+            />
+            <div
+              className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(9,22,30,0.7),transparent_25%,transparent_65%,rgba(9,22,30,0.4))] sm:block"
+              aria-hidden
+            />
+          </div>
 
-          <div
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,22,30,0.9)_0%,rgba(9,22,30,0.68)_38%,rgba(9,22,30,0.12)_72%,rgba(9,22,30,0.02)_100%)]"
-            aria-hidden
-          />
-          <div
-            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(9,22,30,0.8)_0%,rgba(9,22,30,0.04)_58%)] sm:bg-[linear-gradient(0deg,rgba(9,22,30,0.55)_0%,rgba(9,22,30,0)_54%)]"
-            aria-hidden
-          />
-
-          <div className="section-shell relative z-10 flex min-h-[740px] items-end pb-16 pt-32 sm:min-h-[780px] sm:pb-20 lg:min-h-[820px] lg:pb-24">
-            <div className="max-w-[47rem] text-white">
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-white/70">
-                Pricing &middot; GTM &middot; Unit Economics
+          <div className="section-shell relative flex items-center pb-9 pt-[216px] sm:min-h-[620px] sm:pb-16 sm:pt-32 lg:min-h-[clamp(660px,54vw,840px)] lg:pb-20 lg:pt-40">
+            <div className="text-white sm:w-[60%] lg:max-w-[41rem]">
+              <p className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 sm:block">
+                Sarah Zou, PhD &middot; Economist &amp; operator
               </p>
               <h1
                 id="home-hero-title"
-                className="mt-6 max-w-[44rem] font-serif-playfair text-white"
+                className="max-w-[30rem] font-serif-playfair text-[clamp(2rem,9.2vw,2.6rem)] text-white sm:mt-6 sm:max-w-none sm:text-[clamp(2.4rem,4.55vw,4.25rem)]"
               >
-                Commercial clarity for complex technical products.
+                Pricing and packaging for AI infrastructure, APIs and data platforms.
               </h1>
-              <p className="mt-7 max-w-[36rem] text-[17px] leading-[1.75] text-white/[0.82] sm:text-[19px]">
-                I help AI-infrastructure, API, and data-platform founders make pricing, packaging,
-                and growth decisions they can defend - to buyers, teams, and investors.
+              <p className="mt-4 max-w-[31rem] text-[16px] leading-[1.55] text-white/90 sm:mt-6 sm:text-[18px] sm:leading-[1.7]">
+                I help founders choose what to charge for, set usage limits and protect margins as
+                customers grow.
               </p>
-              <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+              <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-8">
                 <Link
                   href={PRIMARY_CTA_HREF}
-                  className="group inline-flex items-center gap-2 border-b border-white pb-1 text-[15px] font-medium text-white transition-colors hover:border-white/[0.55] hover:text-white/80"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-control bg-page px-5 py-3 text-[15px] font-semibold text-ink transition-colors hover:bg-white focus-visible:outline-offset-4"
                 >
-                  Request a free diagnostic note
+                  Request a free pricing note
                   <ArrowRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                     aria-hidden
@@ -266,34 +216,52 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/consulting"
-                  className="border-b border-white/40 pb-1 text-[15px] text-white/75 transition-colors hover:border-white hover:text-white"
+                  className="inline-flex min-h-11 items-center text-[15px] font-medium text-white underline decoration-white/60 underline-offset-8 hover:decoration-white"
                 >
-                  Explore the practice
+                  View services and fees
                 </Link>
               </div>
             </div>
           </div>
-
-          <p className="absolute bottom-6 right-8 z-10 hidden border-t border-white/25 pt-3 text-[11px] uppercase tracking-[0.16em] text-white/[0.55] xl:block">
-            Sarah Zou, PhD &middot; Independent economist and operator
-          </p>
         </section>
 
-        <section className="border-b border-border-soft">
-          <div className="section-shell grid gap-10 py-20 sm:py-24 lg:grid-cols-[0.55fr_1.45fr] lg:gap-20 lg:py-32">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-text-subtle">
-              The practice
-            </p>
-            <div className="max-w-[48rem]">
-              <h2 className="font-serif-playfair text-ink">
-                Economist discipline. Operator context. Advice built for the commercial realities of
-                deep technology.
+        <section className="border-b border-border-soft" aria-labelledby="free-note-title">
+          <div className="section-shell grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="kicker-accent">Free pricing note</p>
+              <h2 id="free-note-title" className="mt-4">
+                One question, one page.
               </h2>
-              <p className="mt-7 max-w-[42rem] text-[16px] leading-[1.85] text-text-muted sm:text-[17px]">
-                Independent commercial strategy for founders navigating consumption-shaped pricing,
-                uncertain cost floors, and technical buying journeys. Every engagement ends with a
-                clear recommendation, the tradeoffs named, and a practical path forward.
+              <p className="mt-5 max-w-[30rem] copy">
+                Send me the pricing decision you’re weighing. In 1–2 business days, I’ll email you
+                what stands out, a useful comparison and one step to try. No call or purchase
+                required.
               </p>
+              <Link href={PRIMARY_CTA_HREF} className="display-link mt-5 min-h-11">
+                Send my question <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <div className="border-t border-border pt-9 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+              <p className="kicker">Illustrative example</p>
+              <h3 className="mt-4 font-serif-playfair text-[27px] font-medium leading-tight tracking-normal sm:text-[30px]">
+                “{samplePricingNote.question}”
+              </h3>
+              <p className="mt-4 text-[16px] leading-[1.7] text-text-muted">
+                About seven points came from better contribution margins. The rest depends on
+                volume. I’d test the discount at the minimum usage the buyer will commit to.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-6">
+                {/* Native links preserve the section when Next has prefetched the page without a hash. */}
+                <a href={samplePricingNote.href} className="display-link min-h-11">
+                  Read the sample note <ArrowRight className="h-4 w-4" aria-hidden />
+                </a>
+                <a
+                  href={samplePricingNote.calculation}
+                  className="text-link inline-flex min-h-11 items-center"
+                >
+                  See the calculation
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -370,33 +338,27 @@ export default function Home() {
 
             <div className="px-5 py-20 sm:px-7 sm:py-24 lg:px-16 lg:py-28 xl:px-20">
               <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/[0.55]">
-                Start here
+                Paid engagement
               </p>
-              <h2 className="mt-5 font-serif-playfair text-white">
-                The Commercial Architecture Diagnostic
-              </h2>
-              <p className="mt-7 max-w-[35rem] text-[16px] leading-[1.8] text-white/70 sm:text-[17px]">
-                A focused two-week engagement for the pricing, packaging, or unit-economics decision
-                currently constraining growth. Built for consumption- and capability-shaped
-                economics, not generic per-seat SaaS.
+              <h2 className="mt-5 font-serif-playfair text-white">The {diagnostic.name}</h2>
+              <p className="mt-6 max-w-[35rem] text-[16px] leading-[1.8] text-white/80 sm:text-[17px]">
+                I’ll review your costs and how customers use your product, then recommend a pricing
+                and packaging model your team can put into practice.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <Link
-                  href={PRIMARY_CTA_HREF}
-                  className="group inline-flex items-center gap-2 border-b border-white pb-1 text-[15px] font-medium text-white"
-                >
-                  Request a free diagnostic note
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden
-                  />
-                </Link>
-                <span className="text-[13px] uppercase tracking-[0.14em] text-white/[0.45]">
-                  Two weeks &middot; $9,500 fixed fee
-                </span>
-              </div>
+              <p className="mt-7 font-serif-playfair text-[28px]">
+                {diagnostic.fee} fixed fee &middot; {diagnostic.duration}
+              </p>
+              <p className="mt-2 max-w-[32rem] text-[15px] leading-[1.7] text-white/80">
+                {buildCredit}
+              </p>
+              <a
+                href={diagnostic.href}
+                className="display-link mt-5 min-h-11 text-white hover:text-brand-soft"
+              >
+                Explore the paid diagnostic <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
 
-              <ol className="mt-12 border-t border-white/[0.18]">
+              <ol className="mt-8 border-t border-white/[0.18]">
                 {engagementOutputs.map((item, index) => (
                   <li
                     key={item}
@@ -417,7 +379,7 @@ export default function Home() {
           <div className="section-shell py-20 sm:py-24 lg:py-32">
             <div className="grid gap-10 border-b border-border-soft pb-14 lg:grid-cols-[0.55fr_1.45fr] lg:gap-20">
               <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-text-subtle">
-                Decisions, not deliverables
+                Decisions I help with
               </p>
               <h2 className="max-w-[45rem] font-serif-playfair text-ink">
                 The commercial layer should be as carefully engineered as the product.
@@ -456,7 +418,7 @@ export default function Home() {
                 Why this practice
               </p>
               <h2 className="mt-5 font-serif-playfair text-ink">
-                Operator context, not outside advice.
+                I work through these decisions as an operator.
               </h2>
               <figure className="mt-10">
                 <div className="relative aspect-[3/2] overflow-hidden">
@@ -518,7 +480,7 @@ export default function Home() {
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <div>
-                          <p className="text-[17px] font-medium text-ink">{item.label}</p>
+                          <p className="text-[17px] font-medium text-ink">{item.name}</p>
                           <p className="mt-2 max-w-[38rem] text-[15px] leading-[1.7] text-text-muted">
                             {item.sub}
                           </p>
@@ -547,11 +509,8 @@ export default function Home() {
                   The methodology is open.
                 </h2>
                 <p className="mt-6 max-w-[39rem] text-[16px] leading-[1.8] text-text-muted">
-                  Read the frameworks before hiring me - or instead of hiring me. The work should be
-                  useful on its own.
-                </p>
-                <p className="mt-2 text-[13px] leading-[1.65] text-text-subtle">
-                  Fifty percent is credited toward a deeper engagement booked within thirty days.
+                  Explore the models, compare pricing options and bring a specific question back to
+                  your team.
                 </p>
               </div>
             </div>
@@ -608,7 +567,7 @@ export default function Home() {
                   href={PRIMARY_CTA_HREF}
                   className="group inline-flex items-center gap-2 border-b border-ink pb-1 text-[15px] font-medium text-ink"
                 >
-                  Request a free diagnostic note
+                  Request a free pricing note
                   <ArrowRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                     aria-hidden

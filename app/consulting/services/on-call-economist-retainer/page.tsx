@@ -2,14 +2,23 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Metadata } from 'next'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
-import FAQSection from './FAQSection'
-import { generateServiceWithOffersJsonLd, generateBreadcrumbJsonLd } from '@/lib/generateJsonLd'
+import FAQSection, { faqs } from './FAQSection'
+import { advisory, diagnostic, growthBuild, pricingBuild } from '@/lib/consultingOffers'
+import { SITE_BASE_URL } from '@/lib/seo'
+import {
+  generateServiceWithOffersJsonLd,
+  generateBreadcrumbJsonLd,
+  generateFAQJsonLd,
+} from '@/lib/generateJsonLd'
 import { outlineButton, primaryButtonLg } from '@/lib/brandStyles'
 
+const SERVICE_URL = `${SITE_BASE_URL}${advisory.href}`
+const title = `${advisory.name} for Infrastructure & Data-Platform Founders | Sarah Zou`
+const description = `${advisory.name} for AI infrastructure, API and data platform founders. Get ${advisory.duration} guidance on pricing, forecasting and board reporting.`
+
 export const metadata: Metadata = {
-  title: 'Ongoing Advisory for Infrastructure & Data-Platform Founders | Sarah Zou',
-  description:
-    'Ongoing advisory for AI-infrastructure, API, and data-platform founders: pricing moves, forward models, cost-floor analysis, and board-facing economics on a monthly cadence.',
+  title,
+  description,
   robots: {
     index: true,
     follow: true,
@@ -21,25 +30,11 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: 'https://sarahzou.com/consulting/services/on-call-economist-retainer',
-  },
-  openGraph: {
-    title: 'Ongoing Advisory for Infrastructure & Data-Platform Founders | Sarah Zou',
-    description:
-      'Ongoing advisory for AI-infrastructure, API, and data-platform founders: pricing moves, forward models, cost-floor analysis, and board-facing economics on a monthly cadence.',
-    type: 'website',
-    url: 'https://sarahzou.com/consulting/services/on-call-economist-retainer',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Ongoing Advisory for Infrastructure & Data-Platform Founders | Sarah Zou',
-    description:
-      'Ongoing advisory for AI-infrastructure, API, and data-platform founders: pricing moves, forward models, cost-floor analysis, and board-facing economics on a monthly cadence.',
-  },
+  alternates: { canonical: SERVICE_URL },
+  openGraph: { title, description, type: 'website', url: SERVICE_URL },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-const SERVICE_URL = 'https://sarahzou.com/consulting/services/on-call-economist-retainer'
 const PRIMARY_CTA_HREF = '/diagnostic-note'
 const CONSULT_CTA_HREF = '/book'
 const SECONDARY_CTA_HREF = '#pricing'
@@ -154,19 +149,24 @@ const SCOPE_AREAS = [
 
 export default function FractionalChiefEconomistRetainer() {
   const serviceJsonLd = generateServiceWithOffersJsonLd({
-    name: 'Ongoing Advisory',
-    description:
-      'Ongoing advisory across pricing moves, forward models, cost-floor analysis, and board-facing economics for infrastructure and data-platform founders.',
+    name: advisory.name,
+    description,
     url: SERVICE_URL,
-    offers: [{ name: 'Ongoing Advisory', price: 9000, description: 'Monthly cadence across pricing moves, forward models, and board-facing economics.' }],
+    offers: [
+      {
+        name: advisory.name,
+        price: advisory.price,
+        description: `Monthly advisory fee with a ${advisory.minimum}.`,
+      },
+    ],
   })
 
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
     { name: 'Home', url: '/' },
     { name: 'Consulting', url: '/consulting' },
     {
-      name: 'Ongoing Advisory',
-      url: '/consulting/services/on-call-economist-retainer',
+      name: advisory.name,
+      url: advisory.href,
     },
   ])
 
@@ -206,7 +206,7 @@ export default function FractionalChiefEconomistRetainer() {
             />
             <div className="section-shell relative z-10 flex min-h-[760px] items-center pb-16 pt-32 sm:pb-20 sm:pt-36 lg:min-h-[820px] lg:pb-24 lg:pt-40">
               <div className="max-w-[48rem]">
-                <span className="kicker-accent">Ongoing Advisory</span>
+                <span className="kicker-accent">{advisory.name}</span>
                 <h1 id="ongoing-advisory-hero-title" className="mt-5 font-serif-playfair text-ink">
                   Commercial strategy at operating cadence
                 </h1>
@@ -217,19 +217,18 @@ export default function FractionalChiefEconomistRetainer() {
                   stage.
                 </p>
                 <p className="meta-note mt-6">
-                  Most teams start with a free diagnostic note or a Build. Ongoing advisory clients get
-                  priority access and a dedicated monthly cadence.
+                  You’ll have priority access. A {advisory.minimum} applies.
                 </p>
                 <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
                   <Link
                     href={PRIMARY_CTA_HREF}
                     className={`${primaryButtonLg} w-full max-w-[360px] sm:w-auto`}
                   >
-                    Request a free diagnostic note
+                    Request a free pricing note
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                   <Link href={SECONDARY_CTA_HREF} className="display-link">
-                    See plans and pricing
+                    See fees and terms
                   </Link>
                 </div>
                 <dl className="mt-14 grid max-w-3xl grid-cols-1 gap-x-10 gap-y-6 border-t border-border-soft pt-8 text-left sm:grid-cols-3">
@@ -241,12 +240,14 @@ export default function FractionalChiefEconomistRetainer() {
                   </div>
                   <div>
                     <dt className="kicker-muted">Engagement type</dt>
-                    <dd className="mt-2 text-[15px] leading-[1.55] text-ink">Ongoing monthly</dd>
+                    <dd className="mt-2 text-[15px] leading-[1.55] text-ink">
+                      {advisory.durationLabel}
+                    </dd>
                   </div>
                   <div>
                     <dt className="kicker-muted">Monthly fee</dt>
                     <dd className="mt-2 text-[15px] font-semibold leading-[1.55] text-brand-ink">
-                      $9,000/month
+                      {advisory.fee}/month
                     </dd>
                   </div>
                 </dl>
@@ -302,8 +303,7 @@ export default function FractionalChiefEconomistRetainer() {
                     ))}
                   </ul>
                   <p className="mt-6 border-t border-border-soft pt-5 text-[13px] leading-[1.7] text-text-muted">
-                    <strong className="text-ink">Note:</strong> Exact deliverables depend on tier
-                    and active priorities each month.
+                    We agree on priorities each month and adjust the work to the decisions you face.
                   </p>
                 </div>
               </div>
@@ -314,11 +314,30 @@ export default function FractionalChiefEconomistRetainer() {
           <section id="pricing" className="section scroll-mt-24">
             <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
               <div className="mx-auto max-w-3xl text-center">
-                <span className="kicker">Ongoing advisory</span>
+                <span className="kicker">{advisory.name}</span>
                 <h2 className="mt-3 font-serif-playfair">A single monthly engagement</h2>
               </div>
 
-              <div className="mx-auto mt-12 max-w-3xl"><div className="card"><p className="font-serif-playfair text-[42px] font-semibold leading-none text-ink">$9,000/month</p><p className="mt-3 text-[14px] font-semibold text-brand-ink">Three-month minimum. Two client seats at a time.</p><p className="mt-5 text-[15px] leading-[1.7] text-text-muted">Monthly cadence across pricing moves, forward models, and board-facing economics, for teams making commercial decisions weekly or running an active fundraise.</p></div><p className="mt-7 text-center text-[15px] leading-[1.7] text-text-muted">Deeper embedded work — multi-segment monetization, complex cost structures, full fundraise support — is available for a small number of teams. That scope is set by conversation.</p></div>
+              <div className="mx-auto mt-12 max-w-3xl">
+                <div className="card">
+                  <p className="font-serif-playfair text-[42px] font-semibold leading-none text-ink">
+                    {advisory.fee}/month
+                  </p>
+                  <p className="mt-3 text-[14px] font-semibold text-brand-ink">
+                    A {advisory.minimum} applies. {advisory.capacity}
+                  </p>
+                  <p className="mt-5 text-[15px] leading-[1.7] text-text-muted">
+                    Monthly cadence across pricing moves, forward models, and board-facing
+                    economics, for teams making commercial decisions weekly or running an active
+                    fundraise.
+                  </p>
+                </div>
+                <p className="mt-7 text-center text-[15px] leading-[1.7] text-text-muted">
+                  Deeper embedded work — multi-segment monetization, complex cost structures, full
+                  fundraise support — is available for a small number of teams. That scope is set by
+                  conversation.
+                </p>
+              </div>
             </div>
           </section>
 
@@ -448,31 +467,31 @@ export default function FractionalChiefEconomistRetainer() {
                   The Diagnostic and Builds set the foundation. Ongoing advisory keeps it running.
                 </h2>
                 <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.7] text-text-muted sm:text-[17px]">
-                  Many founders start with a free diagnostic note, then the Commercial Architecture
-                  Diagnostic, then a Build when structural work is needed before ongoing advisory.
+                  You can request a free one-page pricing note to start. We can also discuss ongoing
+                  support directly if you already have a pricing model in place.
                 </p>
               </div>
               <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-4">
                 {[
                   {
-                    label: 'Commercial Architecture Diagnostic',
+                    label: diagnostic.name,
                     desc: 'Sets the commercial direction before a deeper engagement.',
-                    href: '/consulting#commercial-architecture-diagnostic',
+                    href: diagnostic.href,
                   },
                   {
-                    label: 'Pricing & Monetization Build',
+                    label: pricingBuild.name,
                     desc: 'Sets the pricing structure, value metric, packaging, and rollout plan.',
-                    href: '/consulting/services/pricing-monetization-sprint',
+                    href: pricingBuild.href,
                   },
                   {
-                    label: 'Growth Economics Build',
+                    label: growthBuild.name,
                     desc: 'Installs the KPI system, unit economics model, and forecasting logic.',
-                    href: '/consulting/services/metrics-experimentation-sprint',
+                    href: growthBuild.href,
                   },
                   {
-                    label: 'Ongoing advisory',
+                    label: advisory.name,
                     desc: 'Keeps the machine honest: iterate pricing, run experiments, maintain forward models, stay investor-ready.',
-                    href: '/consulting/services/on-call-economist-retainer',
+                    href: advisory.href,
                   },
                 ].map((item, idx) => (
                   <div
@@ -484,7 +503,13 @@ export default function FractionalChiefEconomistRetainer() {
                         idx === 3 ? 'text-brand-soft' : 'text-text-subtle'
                       }`}
                     >
-                      {idx === 0 ? 'Diagnostic' : idx === 1 ? 'Build 1' : idx === 2 ? 'Build 2' : 'Ongoing'}
+                      {idx === 0
+                        ? 'Diagnostic'
+                        : idx === 1
+                          ? 'Build 1'
+                          : idx === 2
+                            ? 'Build 2'
+                            : 'Ongoing'}
                     </p>
                     <h3
                       className={`mt-3 font-serif-playfair text-[20px] font-semibold leading-[1.25] ${
@@ -500,7 +525,7 @@ export default function FractionalChiefEconomistRetainer() {
                     >
                       {item.desc}
                     </p>
-                    <Link
+                    <a
                       href={item.href}
                       className={`mt-5 inline-flex items-center gap-1 text-[13px] font-semibold underline underline-offset-4 transition-colors ${
                         idx === 3
@@ -509,7 +534,7 @@ export default function FractionalChiefEconomistRetainer() {
                       }`}
                     >
                       Learn more
-                    </Link>
+                    </a>
                   </div>
                 ))}
               </div>
@@ -537,13 +562,13 @@ export default function FractionalChiefEconomistRetainer() {
                   Ready to explore an ongoing engagement?
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl text-[16px] leading-[1.8] text-text-muted sm:text-[17px]">
-                  Start with a free one-page diagnostic note, or book a 15-min consult to discuss
+                  Start with a free one-page pricing note, or book a 15-min consult to discuss
                   scope, cadence, and whether a retainer is the right fit given your growth stage
                   and commercial complexity.
                 </p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                   <Link href={PRIMARY_CTA_HREF} className={primaryButtonLg}>
-                    Request a free diagnostic note
+                    Request a free pricing note
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                   <Link href={CONSULT_CTA_HREF} className={outlineButton}>
@@ -559,53 +584,12 @@ export default function FractionalChiefEconomistRetainer() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            url: SERVICE_URL,
-            mainEntity: [
-              {
-                '@type': 'Question',
-                name: 'Do I need to complete a Build before starting ongoing advisory?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Not required, but many founders start with the Commercial Architecture Diagnostic and a Build, then move into ongoing advisory to keep the work current.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'What determines whether ongoing advisory is the right format?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Cadence. If the commercial decisions are episodic, a Build is the better structure. If they arrive weekly — pricing exceptions, packaging questions, investor follow-ups, forecast revisions — ongoing advisory is cheaper than rebuilding context every quarter.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'Can we upgrade, downgrade, or pause?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Yes. Plans are flexible as your needs change — for example, ramping up pre-fundraise, stepping down post-launch, or pausing during a quiet quarter.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'What does onboarding look like?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: "Weeks 0–2: scope & access → baseline metrics review → first pricing/test move → first Economist's Board Pack. Most teams are fully up and running by the end of week 2.",
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'Do you work with our existing tools and teams?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Yes. The retainer cadence includes touch points with Marketing/Sales, Product/Data, and Finance/Planning as needed.',
-                },
-              },
-            ],
-          }),
+          __html: JSON.stringify(
+            generateFAQJsonLd({
+              url: SERVICE_URL,
+              faqItems: faqs.map(({ q, a }) => ({ question: q, answer: a })),
+            })
+          ),
         }}
       />
     </>

@@ -29,12 +29,12 @@ export const metadata: Metadata = {
   title:
     'Pricing & Commercial Strategy for AI-Infrastructure & Data-Platform Companies | Sarah Zou',
   description:
-    'Pricing, packaging, and unit-economics strategy for founders of AI-infrastructure, API, and data-platform companies (Seed–Series B). Start with a free one-page diagnostic note.',
+    'Pricing, packaging, and unit-economics strategy for founders of AI-infrastructure, API, and data-platform companies (Seed–Series B). Start with a free one-page pricing note.',
   openGraph: {
     title:
       'Pricing & Commercial Strategy for AI-Infrastructure & Data-Platform Companies | Sarah Zou',
     description:
-      'Pricing, packaging, and unit-economics strategy for founders of AI-infrastructure, API, and data-platform companies (Seed–Series B). Start with a free one-page diagnostic note.',
+      'Pricing, packaging, and unit-economics strategy for founders of AI-infrastructure, API, and data-platform companies (Seed–Series B). Start with a free one-page pricing note.',
     type: 'website',
   },
 }
@@ -76,10 +76,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Script id="gtag-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: CONSENT_BOOTSTRAP }} />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4 focus:text-black">Skip to content</a>
+        <CookieConsentBanner />
         <Navbar />
         <main id="main-content" tabIndex={-1} className="min-h-screen">{children}</main>
         <ConversionTracking />
-        <CookieConsentBanner />
         <Footer />
       </body>
     </html>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { getAllCategories, getConceptBySlug } from '@/lib/mdx'
+import { getAllCategories, getConceptBySlug, getPublishedConceptFileSlugs } from '@/lib/mdx'
 import { FUNDRAISING_WIKI_AREA, PRICING_WIKI_AREA, WIKI_AREAS } from '@/lib/wiki-areas'
 import { WIKI_HUB_CONFIGS } from '@/lib/wiki-hub-data'
 import WikiLicenseFooter from '@/components/wiki/WikiLicenseFooter'
@@ -34,17 +34,13 @@ export default function WikiHubPage() {
       ).length,
     0
   )
-  const fundraisingConceptCount = getConceptBySlug(
-    FUNDRAISING_WIKI_AREA.categorySlug,
-    FUNDRAISING_WIKI_AREA.pillarConceptId!,
-    { includeNonPublished: true }
-  )
-    ? 1
-    : 0
+  const fundraisingConceptCount = getPublishedConceptFileSlugs(
+    FUNDRAISING_WIKI_AREA.categorySlug
+  ).length
 
   const statsByPath: Record<string, string> = {
     [PRICING_WIKI_AREA.basePath]: `${pricingCategories.length} categories · ${pricingConceptCount} concepts`,
-    [FUNDRAISING_WIKI_AREA.basePath]: `${fundraisingConceptCount} guide · expanding library`,
+    [FUNDRAISING_WIKI_AREA.basePath]: `${fundraisingConceptCount} published ${fundraisingConceptCount === 1 ? 'guide' : 'guides'}`,
   }
 
   for (const hub of WIKI_HUB_CONFIGS) {

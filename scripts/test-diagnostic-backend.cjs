@@ -192,6 +192,16 @@ test('diagnostic multipart preserves parsed fields and literal percent signs', (
   assertDiagnosticRow(state)
 })
 
+test('diagnostic accepts a request with just name, email, company and question', () => {
+  const { context, state } = loadScript(diagnosticScript)
+  const { name, email, company, message } = fields
+  const output = context.doPost({ parameter: { name, email, company, message } })
+  assert.equal(result(output).result, 'success')
+  assert.deepEqual(state.rows[0].slice(1), [
+    name, email, company, '', message, '', '', '', 'NEW', '',
+  ])
+})
+
 const invalidDiagnosticCases = [
   ['missing event', undefined],
   ['blank name', { ...fields, name: ' ' }],

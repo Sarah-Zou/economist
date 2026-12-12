@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { getConceptBySlug } from '@/lib/mdx'
 import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 
 type NewsletterIndexLayoutProps = {
@@ -6,6 +9,8 @@ type NewsletterIndexLayoutProps = {
 }
 
 export default function NewsletterIndexLayout({ children }: NewsletterIndexLayoutProps) {
+  const guide = getConceptBySlug('ai-economics', 'ai-unit-economics', { includeNonPublished: true })
+
   return (
     <div className="resource-editorial min-h-screen bg-page text-text">
       {/* Hero */}
@@ -35,47 +40,72 @@ export default function NewsletterIndexLayout({ children }: NewsletterIndexLayou
               id="newsletter-hero-title"
               className="mt-5 max-w-[15ch] font-serif-playfair text-[40px] font-medium leading-[1.06] text-ink sm:text-[clamp(3.25rem,4.8vw,4.5rem)] sm:font-normal sm:text-white"
             >
-              Weekly pricing and monetization thinking for technical founders
+              Pricing research for technical founders
             </h1>
-            <p className="mt-6 max-w-[42rem] text-[17px] leading-[1.75] text-text-muted sm:text-[19px] sm:text-white/80">
-              Research, case studies, frameworks, and pricing judgment you can actually use.
+            <p className="mt-6 max-w-[33rem] text-[17px] leading-[1.75] text-text-muted sm:text-[19px] sm:text-white/90">
+              Selected essays on how infrastructure, hardware and data companies choose what to
+              charge for and protect their margins.
             </p>
-
-            <div className="mt-8 max-w-sm border-t border-border pt-5 sm:border-white/30">
-              <p className="kicker-muted sm:text-white/65">The editorial brief</p>
-              <p className="mt-3 text-[15px] leading-[1.75] text-text-muted sm:text-white/75">
-                Notes on the choices behind the model: what to measure, where the economics break,
-                and how to make the trade-off legible.
-              </p>
-            </div>
+            <a
+              href="https://sarahzou.substack.com"
+              className="mt-7 inline-flex items-center gap-2 border-b border-current pb-1 text-[16px] font-semibold text-brand-ink sm:text-white"
+            >
+              Browse the Substack archive
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
           </div>
         </div>
       </section>
 
+      {guide?.status === 'published' && (
+        <div className="section-shell">
+          <Link
+            href="/wiki/ai-economics/ai-unit-economics"
+            className="group grid items-center gap-4 border-b border-border py-8 md:grid-cols-[auto_1fr_auto] md:gap-12"
+          >
+            <div>
+              <p className="kicker-accent">Related wiki guide</p>
+              {guide.lastUpdated && (
+                <p className="mt-2 text-sm text-text-muted">
+                  Updated{' '}
+                  <time dateTime={guide.lastUpdated}>
+                    {new Date(guide.lastUpdated).toLocaleDateString('en-US', {
+                      dateStyle: 'medium',
+                      timeZone: 'UTC',
+                    })}
+                  </time>
+                </p>
+              )}
+            </div>
+            <div>
+              <h2 className="text-[26px] transition-colors group-hover:text-brand-ink">
+                AI unit economics and gross margins
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-text-muted">
+                Calculate the cost of a successful task and see how much of a margin gain comes from
+                lower costs.
+              </p>
+            </div>
+            <ArrowRight
+              className="h-5 w-5 text-brand-ink transition-transform group-hover:translate-x-1"
+              aria-hidden
+            />
+          </Link>
+        </div>
+      )}
+
       <section>
-        <div className="section-shell grid items-start gap-16 py-20 sm:py-24 lg:grid-cols-[1.35fr_0.65fr] lg:gap-24 lg:py-32">
+        <div className="section-shell grid items-start gap-16 pb-20 pt-12 sm:pb-24 lg:grid-cols-[1.35fr_0.65fr] lg:gap-24 lg:pb-32 lg:pt-16">
           <div className="min-w-0">
             <div className="mb-8">
-              <p className="kicker-muted">Selected writing</p>
-              <h2 className="mt-3 font-serif-playfair">Latest research notes</h2>
+              <h2 className="font-serif-playfair">Selected research notes</h2>
             </div>
             {children}
           </div>
 
           <aside className="border-t border-border pt-6 lg:sticky lg:top-24">
-            <p className="kicker-accent">The weekly letter</p>
-            <h2 className="mt-4 font-serif-playfair text-ink">
-              A sharper view on pricing, growth, and monetization.
-            </h2>
-            <ul className="mt-7 border-y border-border-soft py-4 text-[14px] leading-[1.7] text-text-muted">
-              <li className="border-b border-border-soft py-3">
-                Pricing research, experiments, and benchmarks
-              </li>
-              <li className="border-b border-border-soft py-3">
-                Real commercial cases from technical companies
-              </li>
-              <li className="py-3">Frameworks designed for an operating decision</li>
-            </ul>
+            <p className="kicker-accent">Newsletter</p>
+            <h2 className="mt-4 font-serif-playfair text-ink">Get new essays by email</h2>
             <div className="mt-6 overflow-hidden bg-white">
               <iframe
                 src="https://sarahzou.substack.com/embed"

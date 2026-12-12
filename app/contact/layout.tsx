@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
   title: "Contact Sarah Zou | Pricing & Commercial Strategy for Infrastructure & Data Platforms",
-  description: "Get in touch about pricing, commercial strategy, and unit economics for infrastructure and data-platform companies. Request a free one-page diagnostic note or book a consult.",
+  description: "Get in touch about pricing, commercial strategy, and unit economics for infrastructure and data-platform companies. Request a free one-page pricing note or book a consult.",
   robots: {
     index: true,
     follow: true,
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Contact Sarah Zou | Pricing & Commercial Strategy for Infrastructure & Data Platforms",
-    description: "Get in touch about pricing, commercial strategy, and unit economics for infrastructure and data-platform companies. Request a free one-page diagnostic note or book a consult.",
+    description: "Get in touch about pricing, commercial strategy, and unit economics for infrastructure and data-platform companies. Request a free one-page pricing note or book a consult.",
     type: "website",
     url: "https://sarahzou.com/contact",
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact Sarah Zou | Pricing & Commercial Strategy for Infrastructure & Data Platforms",
-    description: "Get in touch about pricing, commercial strategy, and unit economics for infrastructure and data-platform companies. Request a free one-page diagnostic note or book a consult.",
+    description: "Get in touch about pricing, commercial strategy, and unit economics for infrastructure and data-platform companies. Request a free one-page pricing note or book a consult.",
   },
 };
 

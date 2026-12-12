@@ -12,7 +12,7 @@ Expanded index of citation-ready pages on sarahzou.com. Each Wiki concept includ
 
 ### Home
 URL: https://sarahzou.com
-Pricing, packaging, and unit-economics strategy for founders of AI-infrastructure, API, and data-platform companies (Seed–Series B). Start with a free one-page diagnostic note.
+Pricing, packaging, and unit-economics strategy for founders of AI-infrastructure, API, and data-platform companies (Seed–Series B). Start with a free one-page pricing note.
 
 ### About Sarah Zou
 URL: https://sarahzou.com/about
@@ -20,11 +20,11 @@ PhD economist and COO of an infrastructure data platform, advising founders of A
 
 ### Consulting
 URL: https://sarahzou.com/consulting
-The Commercial Architecture Diagnostic — a two-week, fixed-fee ($9,500) engagement on pricing, packaging, or unit economics — plus fixed-fee Builds and ongoing advisory. Starts with a free one-page diagnostic note.
+Current fees, timelines and scope for the Commercial Architecture Diagnostic, fixed-fee Builds and ongoing advisory. A free one-page pricing note is available separately.
 
-### Free Pricing Diagnostic Note
+### Free Pricing Note
 URL: https://sarahzou.com/diagnostic-note
-Request a free one-page diagnostic note on your pricing: the specific gap, a pattern from comparable infrastructure companies, and one concrete thing to do this week. The low-risk entry point to the Commercial Architecture Diagnostic.
+Request a free one-page pricing note with a specific gap, a pattern from comparable infrastructure companies and one concrete thing to do this week.
 
 ### Business Strategy Wiki
 URL: https://sarahzou.com/wiki
@@ -36,7 +36,7 @@ Citation-ready encyclopedia of SaaS pricing and monetization concepts with TL;DR
 
 ### Free Tools & Resources
 URL: https://sarahzou.com/free-tools
-Free pricing tools for founders including the Pricing Model Matchmaker, Startup Monetization Roadmap, and links to the wiki and newsletter.
+Open resources for founders, including the business strategy wiki, pricing and fundraising guides, and selected research notes.
 
 ### Newsletter
 URL: https://sarahzou.com/newsletter
@@ -50,7 +50,7 @@ Bootstrapping and venture capital are different systems for financing risk: one 
 
 ### Convertible Notes: Conversion, Interest, and Founder Dilution
 URL: https://sarahzou.com/fundraising/convertible-notes
-A convertible note is startup debt that usually converts into equity at a later financing; principal, accrued interest, the cap or discount, and the capitalization definition determine the shares issued.
+A convertible note is startup debt that usually converts into equity at a later financing; principal, accrued interest, the cap or discount, and the capitalization definition determine the shares issued — and the conversion price determines a liquidation preference nobody negotiated.
 
 ### Dilution and Cap Tables: Model Startup Ownership Correctly
 URL: https://sarahzou.com/fundraising/dilution-cap-tables
@@ -507,5 +507,5 @@ URL: https://sarahzou.com/newsletter/why-fractional-economist
 Why SaaS startups are hiring fractional chief economists and how they drive growth, pricing, and investor narrative.
 
 ---
-Generated: 2026-08-24
+Generated: 2026-12-12
 Total wiki concepts: 110

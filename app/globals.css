@@ -22,7 +22,7 @@
     --color-ink: #13212a;
     --color-text: #26363e;
     --color-text-muted: #54646e;
-    --color-text-subtle: #7f8b93;
+    --color-text-subtle: #586872;
 
     /* Surfaces — warm ivory */
     --color-page: #f6f3ed;
@@ -341,7 +341,7 @@
   .input,
   .textarea,
   .select-input {
-    @apply w-full rounded-control border border-border-soft bg-white px-4 py-3 text-[15px] leading-[1.55] text-text shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out placeholder:text-text-subtle focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand sm:text-[16px];
+    @apply w-full rounded-control border border-border-soft bg-white px-4 py-3 text-[16px] leading-[1.55] text-text shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out placeholder:text-text-subtle focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand;
   }
 
   .textarea {

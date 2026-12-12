@@ -47,7 +47,7 @@ const Footer = () => {
               href="/diagnostic-note"
               className="mt-7 inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-ink transition-colors hover:text-brand-dark"
             >
-              Request a free diagnostic note
+              Request a free pricing note
             </Link>
           </div>
 
@@ -83,7 +83,7 @@ const Footer = () => {
           <div className="md:text-right">
             <p className="kicker-muted mb-4 md:text-right">Contact</p>
             <p className="mb-5 text-[14px] leading-[1.7] text-text-muted md:ml-auto md:max-w-[14rem]">
-              The fastest path is a free one-page diagnostic note.
+              The fastest path is a free one-page pricing note.
             </p>
             <div className="flex items-center gap-3 md:justify-end">
               <Link

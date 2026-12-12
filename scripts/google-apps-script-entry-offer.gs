@@ -242,7 +242,7 @@ I'll be in touch shortly.
 
   GmailApp.sendEmail(
     p.email,
-    'Re: Free pricing diagnostic note — ' + firstName,
+    'Re: Free pricing note — ' + firstName,
     body,
     { from: CONFIG.FROM_EMAIL, name: CONFIG.FROM_NAME, replyTo: CONFIG.FROM_EMAIL }
   );

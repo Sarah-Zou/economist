@@ -1,8 +1,14 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
+import { getNewsletterPageCanonical } from '@/lib/newsletter-pagination'
+
+const title = 'Newsletter | Pricing & Monetization Insights | Sarah Zou'
+const description =
+  'Selected essays on pricing, packaging and unit economics for technical founders. Browse Sarah Zou’s research notes and Substack archive.'
+const canonical = getNewsletterPageCanonical(1)
 
 export const metadata: Metadata = {
-  title: "Tech Startup Economics Newsletter | Pricing & Growth Insights | Sarah Zou",
-  description: "Weekly insights on pricing strategies, metrics analysis, and growth optimization for early-stage tech startups. Join 2,000+ founders getting actionable economic insights for their business.",
+  title,
+  description,
   robots: {
     index: true,
     follow: true,
@@ -14,33 +20,11 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: "https://sarahzou.com/newsletter",
-  },
-  openGraph: {
-    title: "Tech Startup Economics Newsletter | Pricing & Growth Insights | Sarah Zou",
-    description: "Weekly insights on pricing strategies, metrics analysis, and growth optimization for early-stage tech startups. Join 2,000+ founders getting actionable economic insights for their business.",
-    type: "website",
-    url: "https://sarahzou.com/newsletter",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tech Startup Economics Newsletter | Pricing & Growth Insights | Sarah Zou",
-    description: "Weekly insights on pricing strategies, metrics analysis, and growth optimization for early-stage tech startups. Join 2,000+ founders getting actionable economic insights for their business.",
-  },
-};
-
-export default function NewsletterLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return children
+  alternates: { canonical },
+  openGraph: { title, description, type: 'website', url: canonical },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-
-
-
-
-
-
+export default function NewsletterLayout({ children }: { children: React.ReactNode }) {
+  return children
+}

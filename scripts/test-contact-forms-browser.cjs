@@ -191,9 +191,20 @@ async function testDiagnostic(page, mocks) {
       label
     )
   }
+  // A founder can also clear optional details and submit just the four required fields.
+  await fill(page, '#dn-pricing-url', '')
+  await page.select('#dn-stage', '')
+  await page.select('#dn-category', '')
+  assert.equal(await page.$eval('form', (form) => form.checkValidity()), true)
   const success = mocks.next({ body: { result: 'success' } })
   await page.click(submit)
-  await success.seen
+  const submitted = await success.seen
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(submitted.body)), {
+    ...fields,
+    pricing_url: '',
+    stage: '',
+    category: '',
+  })
   await page.waitForFunction(() => document.body.textContent.includes('Request received'))
   assert.equal(await page.$('#dn-email'), null, 'Confirmed success replaces the form')
   assert.notEqual(firstRequest.url, '', 'A deployment URL must be present')

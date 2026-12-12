@@ -2,14 +2,23 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Metadata } from 'next'
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react'
-import FAQSection from './FAQSection'
-import { generateServiceWithOffersJsonLd, generateBreadcrumbJsonLd } from '@/lib/generateJsonLd'
+import FAQSection, { faqs } from './FAQSection'
+import { diagnostic, pricingBuild } from '@/lib/consultingOffers'
+import { SITE_BASE_URL } from '@/lib/seo'
+import {
+  generateServiceWithOffersJsonLd,
+  generateBreadcrumbJsonLd,
+  generateFAQJsonLd,
+} from '@/lib/generateJsonLd'
 import { outlineButton, primaryButtonLg } from '@/lib/brandStyles'
 
+const SERVICE_URL = `${SITE_BASE_URL}${pricingBuild.href}`
+const title = `${pricingBuild.name} for AI-Infrastructure & Data Platforms | Sarah Zou`
+const description = `The ${pricingBuild.name} covers pricing, value metrics, packaging and rollout for infrastructure and data platform founders over ${pricingBuild.duration}.`
+
 export const metadata: Metadata = {
-  title: 'Pricing & Monetization Build for AI-Infrastructure & Data Platforms | Sarah Zou',
-  description:
-    'A fixed-fee Pricing & Monetization Build for infrastructure and data-platform founders: pricing model, value metric, packaging, price logic, and rollout over three to four weeks.',
+  title,
+  description,
   robots: {
     index: true,
     follow: true,
@@ -21,25 +30,11 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: 'https://sarahzou.com/consulting/services/pricing-monetization-sprint',
-  },
-  openGraph: {
-    title: 'Pricing & Monetization Build for AI-Infrastructure & Data Platforms | Sarah Zou',
-    description:
-      'A fixed-fee Pricing & Monetization Build for infrastructure and data-platform founders: pricing model, value metric, packaging, price logic, and rollout over three to four weeks.',
-    type: 'website',
-    url: 'https://sarahzou.com/consulting/services/pricing-monetization-sprint',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Pricing & Monetization Build for AI-Infrastructure & Data Platforms | Sarah Zou',
-    description:
-      'A fixed-fee Pricing & Monetization Build for infrastructure and data-platform founders: pricing model, value metric, packaging, price logic, and rollout over three to four weeks.',
-  },
+  alternates: { canonical: SERVICE_URL },
+  openGraph: { title, description, type: 'website', url: SERVICE_URL },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-const SERVICE_URL = 'https://sarahzou.com/consulting/services/pricing-monetization-sprint'
 const PRIMARY_CTA_HREF = '/diagnostic-note'
 const SECONDARY_CTA_HREF = '#pricing'
 
@@ -170,15 +165,15 @@ const PROCESS_STEPS = [
 
 export default function PricingDiagnosticRevenueBoost() {
   const serviceJsonLd = generateServiceWithOffersJsonLd({
-    name: 'Pricing & Monetization Build',
-    description:
-      'Build a pricing architecture for a technically complex product across model, value metric, packaging, cost-floor logic, and rollout in 1–2 weeks.',
+    name: pricingBuild.name,
+    description,
     url: SERVICE_URL,
     offers: [
       {
-        name: 'Pricing & Monetization Build',
-        price: 22000,
-        description: 'Pricing model, value metric, packaging architecture, price logic, discount guardrails, and rollout plan.',
+        name: pricingBuild.name,
+        price: pricingBuild.price,
+        description:
+          'Pricing model, value metric, packaging architecture, price logic, discount guardrails, and rollout plan.',
       },
     ],
   })
@@ -186,8 +181,8 @@ export default function PricingDiagnosticRevenueBoost() {
     { name: 'Home', url: '/' },
     { name: 'Consulting', url: '/consulting' },
     {
-      name: 'Pricing & Monetization Build',
-      url: '/consulting/services/pricing-monetization-sprint',
+      name: pricingBuild.name,
+      url: pricingBuild.href,
     },
   ])
 
@@ -227,7 +222,7 @@ export default function PricingDiagnosticRevenueBoost() {
             />
             <div className="section-shell relative z-10 flex min-h-[760px] items-center pb-16 pt-32 sm:pb-20 sm:pt-36 lg:min-h-[820px] lg:pb-24 lg:pt-40">
               <div className="max-w-[48rem]">
-                <span className="kicker-accent">Pricing &amp; Monetization Build</span>
+                <span className="kicker-accent">{pricingBuild.name}</span>
                 <h1 id="pricing-build-hero-title" className="mt-5 font-serif-playfair text-ink">
                   Build a pricing architecture your technical buyers can adopt and your investors
                   can underwrite
@@ -239,15 +234,14 @@ export default function PricingDiagnosticRevenueBoost() {
                   frameworks fall short.
                 </p>
                 <p className="meta-note mt-6">
-                  The usual path: a free one-page diagnostic note, then the Commercial Architecture
-                  Diagnostic to set direction, then this Build to construct and roll out the structure.
+                  Start with a free one-page pricing note if you’re deciding which service fits.
                 </p>
                 <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
                   <Link
                     href={PRIMARY_CTA_HREF}
                     className={`${primaryButtonLg} w-full max-w-[360px] sm:w-auto`}
                   >
-                    Request a free diagnostic note
+                    Request a free pricing note
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                   <Link href={SECONDARY_CTA_HREF} className="display-link">
@@ -263,12 +257,14 @@ export default function PricingDiagnosticRevenueBoost() {
                   </div>
                   <div>
                     <dt className="kicker-muted">Typical scope</dt>
-                    <dd className="mt-2 text-[15px] leading-[1.55] text-ink">Three to four weeks</dd>
+                    <dd className="mt-2 text-[15px] leading-[1.55] text-ink">
+                      {pricingBuild.durationLabel}
+                    </dd>
                   </div>
                   <div>
                     <dt className="kicker-muted">Fixed fee</dt>
                     <dd className="mt-2 text-[15px] font-semibold leading-[1.55] text-brand-ink">
-                      $22,000 fixed
+                      {pricingBuild.fee} fixed
                     </dd>
                   </div>
                 </dl>
@@ -337,18 +333,17 @@ export default function PricingDiagnosticRevenueBoost() {
             <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
               <div className="mx-auto max-w-3xl text-center">
                 <span className="kicker">Diagnostic or Build?</span>
-                <h2 className="mt-3 font-serif-playfair">
-                  Most founders start with a free diagnostic note
-                </h2>
+                <h2 className="mt-3 font-serif-playfair">Which engagement fits your decision?</h2>
                 <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.7] text-text-muted sm:text-[17px]">
-                  The free one-page note and the two-week{' '}
-                  <Link
-                    href="/consulting#commercial-architecture-diagnostic"
+                  The paid{' '}
+                  <a
+                    href={diagnostic.href}
                     className="font-semibold text-brand-ink underline decoration-brand/40 underline-offset-4 hover:text-brand-dark"
                   >
-                    Commercial Architecture Diagnostic
-                  </Link>{' '}
-                  set the direction. This Build is where you construct and roll out the full structure.
+                    {diagnostic.name}
+                  </a>{' '}
+                  takes {diagnostic.duration} and resolves a specific question. The Build gives you
+                  the full pricing structure and rollout plan.
                 </p>
               </div>
 
@@ -392,8 +387,11 @@ export default function PricingDiagnosticRevenueBoost() {
               </div>
 
               <p className="mx-auto mt-10 max-w-3xl rounded-card border border-brand/20 bg-brand-soft p-5 text-center text-[14px] font-medium leading-[1.65] text-brand-ink">
-                Not sure yet? Start with a free one-page diagnostic note — you see how I think
-                before anything is paid.
+                Still deciding?{' '}
+                <Link href={PRIMARY_CTA_HREF} className="underline underline-offset-4">
+                  Request a free pricing note
+                </Link>{' '}
+                for my take on one question.
               </p>
             </div>
           </section>
@@ -403,14 +401,13 @@ export default function PricingDiagnosticRevenueBoost() {
             <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
               <div className="mx-auto max-w-3xl text-center">
                 <span className="kicker">Investment</span>
-                <h2 className="mt-3 font-serif-playfair">A single fixed fee of $22,000</h2>
+                <h2 className="mt-3 font-serif-playfair">Fixed fee of {pricingBuild.fee}</h2>
                 <p className="mx-auto mt-5 max-w-3xl text-[16px] leading-[1.7] text-text-muted">
-                  The scope is defined before the engagement begins. Pricing model, value metric,
-                  packaging architecture, price logic, discount guardrails, and a rollout plan —
-                  delivered as one connected structure over three to four weeks.
+                  Over {pricingBuild.duration}, I’ll design your pricing model, value metric,
+                  packages, discount rules and rollout plan. We agree on the scope before work
+                  begins.
                 </p>
               </div>
-
             </div>
           </section>
 
@@ -463,8 +460,7 @@ export default function PricingDiagnosticRevenueBoost() {
                   <span className="kicker">Scope</span>
                   <h2 className="mt-3 font-serif-playfair">What we can work on</h2>
                   <p className="mt-5 max-w-md text-[16px] leading-[1.75] text-text-muted sm:text-[17px]">
-                    The Build is focused on the highest-leverage monetization
-                    decisions.
+                    The Build is focused on the highest-leverage monetization decisions.
                   </p>
                 </div>
                 <ul className="grid gap-x-8 gap-y-0 sm:grid-cols-2">
@@ -514,7 +510,7 @@ export default function PricingDiagnosticRevenueBoost() {
                 ))}
               </div>
               <p className="mx-auto mt-10 inline-flex max-w-fit rounded-full border border-brand/20 bg-brand-soft px-4 py-2 text-center text-[13px] font-semibold text-brand-ink">
-                Typical scope: 1–2 weeks, depending on complexity.
+                Project timeline · {pricingBuild.durationLabel}
               </p>
             </div>
           </section>
@@ -556,12 +552,12 @@ export default function PricingDiagnosticRevenueBoost() {
               <div className="cta-panel">
                 <h2 className="font-serif-playfair text-ink">Ready to build the full structure?</h2>
                 <p className="mx-auto mt-5 max-w-xl text-[16px] leading-[1.8] text-text-muted sm:text-[17px]">
-                  Start with a free one-page diagnostic note. You see how I think before anything is
-                  paid — and we move into the Build intelligently once the direction is set.
+                  Request a free one-page pricing note on a specific question or book a call to
+                  discuss the Build.
                 </p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                   <Link href={PRIMARY_CTA_HREF} className={primaryButtonLg}>
-                    Request a free diagnostic note
+                    Request a free pricing note
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                   <Link href="/book" className={outlineButton}>
@@ -577,53 +573,12 @@ export default function PricingDiagnosticRevenueBoost() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            url: SERVICE_URL,
-            mainEntity: [
-              {
-                '@type': 'Question',
-                name: 'Should I start with the Diagnostic or the Build?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Start with the Diagnostic when the direction is unsettled. Fifty percent of the Diagnostic fee is credited toward this Build when it is booked within thirty days.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'How do I start?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Start with a free one-page diagnostic note on your pricing. You see how I think before anything is paid, and we move into the Build once the direction is clear.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'Will this work if we are pre-revenue?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Yes. In many cases this is the right time to design a first pricing structure before habits, discounting, and exceptions harden.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'What do you need from us to start?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Usually a short intake, product context, current pricing if you have it, and focused founder input on goals, customers, and constraints.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'Can you help after the Build?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Yes. Some founders stop after the Build and execute internally. Others continue into additional support for rollout, testing, or ongoing advisory.',
-                },
-              },
-            ],
-          }),
+          __html: JSON.stringify(
+            generateFAQJsonLd({
+              url: SERVICE_URL,
+              faqItems: faqs.map(({ q, a }) => ({ question: q, answer: a })),
+            })
+          ),
         }}
       />
     </>

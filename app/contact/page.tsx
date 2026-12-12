@@ -6,11 +6,11 @@ import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 const waysToBegin = [
   {
     number: '01',
-    title: 'Request a diagnostic note',
+    title: 'Request a pricing note',
     description:
       'Share the commercial question and receive one specific observation and a practical next move.',
     href: '/diagnostic-note',
-    linkLabel: 'Request a free diagnostic note',
+    linkLabel: 'Request a free pricing note',
     primary: true,
   },
   {

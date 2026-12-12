@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { primaryButton } from '@/lib/brandStyles'
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/analytics'
@@ -17,6 +17,9 @@ export default function ContactForm({
 }: ContactFormProps) {
   const [status, setStatus] = useState({ message: '', show: false })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isReady, setIsReady] = useState(false)
+
+  useEffect(() => setIsReady(true), [])
   const [emailFallback, setEmailFallback] = useState('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -50,7 +53,7 @@ export default function ContactForm({
   }
 
   return (
-    <form id="contact-form" onSubmit={handleSubmit} className="space-y-5">
+    <form id="contact-form" method="post" onSubmit={handleSubmit} className="space-y-5">
       <div hidden aria-hidden="true">
         <label>Leave this empty<input name="website_confirmation" tabIndex={-1} autoComplete="off" /></label>
       </div>
@@ -113,7 +116,7 @@ export default function ContactForm({
         <button
           type="submit"
           id="submit-btn"
-          disabled={isSubmitting}
+          disabled={!isReady || isSubmitting}
           className={cn(primaryButton, 'mt-2 w-full sm:w-auto')}
         >
           {isSubmitting ? 'Sending…' : buttonText}

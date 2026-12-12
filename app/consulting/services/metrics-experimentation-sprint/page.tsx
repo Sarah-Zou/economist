@@ -2,14 +2,23 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Metadata } from 'next'
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react'
-import FAQSection from './FAQSection'
-import { generateServiceWithOffersJsonLd, generateBreadcrumbJsonLd } from '@/lib/generateJsonLd'
+import FAQSection, { faqs } from './FAQSection'
+import { diagnostic, growthBuild } from '@/lib/consultingOffers'
+import { SITE_BASE_URL } from '@/lib/seo'
+import {
+  generateServiceWithOffersJsonLd,
+  generateBreadcrumbJsonLd,
+  generateFAQJsonLd,
+} from '@/lib/generateJsonLd'
 import { outlineButton, primaryButtonLg } from '@/lib/brandStyles'
 
+const SERVICE_URL = `${SITE_BASE_URL}${growthBuild.href}`
+const title = `${growthBuild.name} | Sarah Zou`
+const description = `The ${growthBuild.name} covers unit economics, cost floors, cohort forecasts and a KPI system for your team. The work takes ${growthBuild.duration}.`
+
 export const metadata: Metadata = {
-  title: 'Growth Economics Build | Sarah Zou',
-  description:
-    'A fixed-fee Growth Economics Build for infrastructure and data-platform founders: unit economics model, cost-floor analysis, cohort-based forecasting logic, and a KPI system over three weeks.',
+  title,
+  description,
   robots: {
     index: true,
     follow: true,
@@ -21,25 +30,11 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: 'https://sarahzou.com/consulting/services/metrics-experimentation-sprint',
-  },
-  openGraph: {
-    title: 'Growth Economics Build | Sarah Zou',
-    description:
-      'A fixed-fee Growth Economics Build for infrastructure and data-platform founders: unit economics model, cost-floor analysis, cohort-based forecasting logic, and a KPI system over three weeks.',
-    type: 'website',
-    url: 'https://sarahzou.com/consulting/services/metrics-experimentation-sprint',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Growth Economics Build | Sarah Zou',
-    description:
-      'A fixed-fee Growth Economics Build for infrastructure and data-platform founders: unit economics model, cost-floor analysis, cohort-based forecasting logic, and a KPI system over three weeks.',
-  },
+  alternates: { canonical: SERVICE_URL },
+  openGraph: { title, description, type: 'website', url: SERVICE_URL },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-const SERVICE_URL = 'https://sarahzou.com/consulting/services/metrics-experimentation-sprint'
 const PRIMARY_CTA_HREF = '/diagnostic-note'
 const SECONDARY_CTA_HREF = '#pricing'
 
@@ -158,19 +153,25 @@ const PROCESS_STEPS = [
 
 export default function GrowthEconomicsBuild() {
   const serviceJsonLd = generateServiceWithOffersJsonLd({
-    name: 'Growth Economics Build',
-    description:
-      'A fixed-fee Growth Economics Build for technical founders to build a unit economics model, cost-floor analysis, cohort-based forecasting logic, and KPI system over three weeks.',
+    name: growthBuild.name,
+    description,
     url: SERVICE_URL,
-    offers: [{ name: 'Growth Economics Build', price: 18000, description: 'Unit economics model, cost-floor analysis, cohort-based forecasting logic, and KPI system.' }],
+    offers: [
+      {
+        name: growthBuild.name,
+        price: growthBuild.price,
+        description:
+          'Unit economics model, cost-floor analysis, cohort-based forecasting logic, and KPI system.',
+      },
+    ],
   })
 
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
     { name: 'Home', url: '/' },
     { name: 'Consulting', url: '/consulting' },
     {
-      name: 'Growth Economics Build',
-      url: '/consulting/services/metrics-experimentation-sprint',
+      name: growthBuild.name,
+      url: growthBuild.href,
     },
   ])
 
@@ -210,7 +211,7 @@ export default function GrowthEconomicsBuild() {
             />
             <div className="section-shell relative z-10 flex min-h-[760px] items-center pb-16 pt-32 sm:pb-20 sm:pt-36 lg:min-h-[820px] lg:pb-24 lg:pt-40">
               <div className="max-w-[48rem]">
-                <span className="kicker-accent">Growth Economics Build</span>
+                <span className="kicker-accent">{growthBuild.name}</span>
                 <h1 id="growth-economics-hero-title" className="mt-5 font-serif-playfair text-ink">
                   Build the economics foundation your pricing decisions and fundraising diligence
                   need
@@ -221,15 +222,14 @@ export default function GrowthEconomicsBuild() {
                   logic — built to support pricing decisions and fundraising diligence.
                 </p>
                 <p className="meta-note mt-6">
-                  The usual path: a free one-page diagnostic note, then the Commercial Architecture
-                  Diagnostic to set direction, then this Build to construct the economics foundation.
+                  Start with a free one-page pricing note if you’re deciding which service fits.
                 </p>
                 <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
                   <Link
                     href={PRIMARY_CTA_HREF}
                     className={`${primaryButtonLg} w-full max-w-[360px] sm:w-auto`}
                   >
-                    Request a free diagnostic note
+                    Request a free pricing note
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                   <Link href={SECONDARY_CTA_HREF} className="display-link">
@@ -246,12 +246,14 @@ export default function GrowthEconomicsBuild() {
                   </div>
                   <div>
                     <dt className="kicker-muted">Typical scope</dt>
-                    <dd className="mt-2 text-[15px] leading-[1.55] text-ink">Three weeks</dd>
+                    <dd className="mt-2 text-[15px] leading-[1.55] text-ink">
+                      {growthBuild.durationLabel}
+                    </dd>
                   </div>
                   <div>
                     <dt className="kicker-muted">Fixed fee</dt>
                     <dd className="mt-2 text-[15px] font-semibold leading-[1.55] text-brand-ink">
-                      $18,000 fixed
+                      {growthBuild.fee} fixed
                     </dd>
                   </div>
                 </dl>
@@ -320,18 +322,17 @@ export default function GrowthEconomicsBuild() {
             <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
               <div className="mx-auto max-w-3xl text-center">
                 <span className="kicker">Diagnostic or Build?</span>
-                <h2 className="mt-3 font-serif-playfair">
-                  Most founders start with a free diagnostic note
-                </h2>
+                <h2 className="mt-3 font-serif-playfair">Which engagement fits your decision?</h2>
                 <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.7] text-text-muted sm:text-[17px]">
-                  The free one-page note and the two-week{' '}
-                  <Link
-                    href="/consulting#commercial-architecture-diagnostic"
+                  The paid{' '}
+                  <a
+                    href={diagnostic.href}
                     className="font-semibold text-brand-ink underline decoration-brand/40 underline-offset-4 hover:text-brand-dark"
                   >
-                    Commercial Architecture Diagnostic
-                  </Link>{' '}
-                  set the direction. This Build is where you construct the economics foundation.
+                    {diagnostic.name}
+                  </a>{' '}
+                  takes {diagnostic.duration} and resolves a specific question. The Build gives you
+                  a forecasting model and a system to track the metrics behind it.
                 </p>
               </div>
 
@@ -375,8 +376,11 @@ export default function GrowthEconomicsBuild() {
               </div>
 
               <p className="mx-auto mt-10 max-w-3xl rounded-card border border-brand/20 bg-brand-soft p-5 text-center text-[14px] font-medium leading-[1.65] text-brand-ink">
-                Not sure yet? Start with a free one-page diagnostic note — you see how I think
-                before anything is paid.
+                Still deciding?{' '}
+                <Link href={PRIMARY_CTA_HREF} className="underline underline-offset-4">
+                  Request a free pricing note
+                </Link>{' '}
+                for my take on one question.
               </p>
             </div>
           </section>
@@ -386,14 +390,13 @@ export default function GrowthEconomicsBuild() {
             <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
               <div className="mx-auto max-w-3xl text-center">
                 <span className="kicker">Investment</span>
-                <h2 className="mt-3 font-serif-playfair">A single fixed fee of $18,000</h2>
+                <h2 className="mt-3 font-serif-playfair">Fixed fee of {growthBuild.fee}</h2>
                 <p className="mx-auto mt-5 max-w-3xl text-[16px] leading-[1.7] text-text-muted">
-                  Unit economics model, cost-floor analysis, cohort-based forecasting logic, and a
-                  KPI system your team will actually operate — built over three weeks against a
-                  scope defined before the work begins.
+                  Over {growthBuild.duration}, I’ll model your unit economics and cost floors, build
+                  a cohort forecast and define the metrics your team will track. We agree on the
+                  scope before work begins.
                 </p>
               </div>
-
             </div>
           </section>
 
@@ -446,8 +449,8 @@ export default function GrowthEconomicsBuild() {
                   <span className="kicker">Scope</span>
                   <h2 className="mt-3 font-serif-playfair">What we can work on</h2>
                   <p className="mt-5 max-w-md text-[16px] leading-[1.75] text-text-muted sm:text-[17px]">
-                    The Build focuses on the economics decisions with the
-                    highest leverage for your growth stage.
+                    The Build focuses on the economics decisions with the highest leverage for your
+                    growth stage.
                   </p>
                 </div>
                 <ul className="grid gap-x-8 gap-y-0 sm:grid-cols-2">
@@ -497,7 +500,7 @@ export default function GrowthEconomicsBuild() {
                 ))}
               </div>
               <p className="mx-auto mt-10 inline-flex max-w-fit rounded-full border border-brand/20 bg-brand-soft px-4 py-2 text-center text-[13px] font-semibold text-brand-ink">
-                Typical scope: 1–2 weeks, depending on complexity and data quality.
+                Project timeline · {growthBuild.durationLabel}
               </p>
             </div>
           </section>
@@ -540,12 +543,12 @@ export default function GrowthEconomicsBuild() {
                   Ready to build the economics foundation?
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl text-[16px] leading-[1.8] text-text-muted sm:text-[17px]">
-                  Start with a free one-page diagnostic note. You see how I think before anything is
-                  paid — and we move into the Build intelligently once the direction is set.
+                  Request a free one-page pricing note on a specific question or book a call to
+                  discuss the Build.
                 </p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                   <Link href={PRIMARY_CTA_HREF} className={primaryButtonLg}>
-                    Request a free diagnostic note
+                    Request a free pricing note
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                   <Link href="/book" className={outlineButton}>
@@ -561,53 +564,12 @@ export default function GrowthEconomicsBuild() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            url: SERVICE_URL,
-            mainEntity: [
-              {
-                '@type': 'Question',
-                name: 'Should I start with the Diagnostic or the Build?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Start with the Diagnostic when the direction is unsettled. Fifty percent of the Diagnostic fee is credited toward this Build when it is booked within thirty days.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'How do I start?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Start with a free one-page diagnostic note. You see how I think before anything is paid, and we move into the Build once the direction is clear.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'We have almost no data. Will this still work?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Yes. Part of the Build is installing the right minimal metric system so you can make decisions immediately — before you have perfect data.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'Do I need the Pricing & Monetization Build before this one?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Not necessarily. The two Builds are complementary but independent. Many founders do the Growth Economics Build first to build the unit economics foundation, then use the Pricing & Monetization Build to design the monetization structure on top.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'How long does the Build take?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Three weeks against a scope defined before the work begins.',
-                },
-              },
-            ],
-          }),
+          __html: JSON.stringify(
+            generateFAQJsonLd({
+              url: SERVICE_URL,
+              faqItems: faqs.map(({ q, a }) => ({ question: q, answer: a })),
+            })
+          ),
         }}
       />
     </>

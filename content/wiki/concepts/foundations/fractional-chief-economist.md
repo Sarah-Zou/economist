@@ -6,7 +6,7 @@ oneLiner: 'A fractional chief economist gives a startup part-time access to PhD-
 prereqs: ['Strategic Pricing', 'Usage-Based Pricing']
 tags: ['fractional executive', 'chief economist', 'unit economics', 'AI infrastructure', 'B2B SaaS']
 readingTime: 7
-lastUpdated: '2026-07-19'
+lastUpdated: '2026-12-12'
 owner: 'Dr. Sarah Zou'
 canonical: "https://sarahzou.com/wiki/pricing/foundations/fractional-chief-economist"
 ---
@@ -50,7 +50,7 @@ The three roles are complements. A common pattern at Seed–Series B: a fraction
 
 Fractional executive retainers in the US generally run US$3,000–12,000 per month for CFOs depending on scope and cadence, with lighter advisory arrangements at the low end and embedded multi-day-per-week arrangements at the top ([Pilot, 2026](https://pilot.com/blog/fractional-cfo-cost-guide); [Fractionus, 2026](https://fractionus.com/blog/fractional-executive-cost-us-2026)). Fractional economist retainers price in the same band, since the market rate is set by the seniority and time commitment rather than the discipline.
 
-One public data point from this practice: EconNova's [on-call economist retainer](/consulting/services/on-call-economist-retainer) — ongoing commercial strategy, monetization, and board-facing economics — starts at US$4,000/month.
+For a concrete comparison, see [EconNova’s ongoing advisory fee and minimum commitment](/consulting/services/on-call-economist-retainer#pricing). This engagement covers pricing decisions, financial forecasts and board reporting.
 
 ## When to hire one
 
@@ -78,7 +78,7 @@ When _not_ to hire one: if the need is a single pricing decision (use a fixed-sc
 
 **Q: How much does a fractional chief economist cost?**
 
-**A:** Expect the fractional-executive band: roughly US$3,000 to US$12,000 per month depending on scope and cadence, with light advisory retainers starting around US$4,000 per month.
+**A:** Monthly fees depend on scope and time commitment. The broad market range above covers several kinds of fractional executive work. Compare the minimum term and the decisions your advisor will own alongside the monthly fee.
 
 **Q: How is this different from hiring a pricing consultant?**
 

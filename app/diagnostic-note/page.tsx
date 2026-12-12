@@ -1,54 +1,39 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { diagnostic } from '@/lib/consultingOffers'
+import { samplePricingNote } from '@/lib/pricingNote'
+import { ArrowDown, ArrowRight, ArrowUp } from 'lucide-react'
 import { generateBreadcrumbJsonLd } from '@/lib/generateJsonLd'
 import { OG_IMAGE_HOME } from '@/lib/seo'
 import DiagnosticNoteForm from './DiagnosticNoteForm'
-import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 
-const noteContents = [
+const sampleNote = [
   {
     number: '01',
-    title: 'The specific gap',
-    description: 'The part of the current pricing or commercial logic that deserves attention.',
+    title: 'What changed',
+    description:
+      'The cost of delivering a successful task fell from 3.1¢ to 2.3¢ before fixed costs. After accounting for revenue per task, your contribution margin improved by 7 percentage points.',
   },
   {
     number: '02',
-    title: 'A comparable pattern',
+    title: 'What might reverse',
     description:
-      'A useful way to frame the issue based on how similar infrastructure businesses behave.',
+      'The remaining 0.9 points came from spreading fixed costs over more revenue. If usage falls, you still pay for that capacity and this part of the gain can disappear.',
   },
   {
     number: '03',
-    title: 'One practical move',
-    description: 'A concrete action you can take this week without commissioning a larger project.',
+    title: 'One step this week',
+    description:
+      'Reprice the deal at the minimum volume the buyer will commit to. Include the cost of retries and check that task quality held steady before offering a discount.',
   },
 ]
 
-const processSteps = [
-  {
-    number: '01',
-    title: 'Share the context',
-    description:
-      'Tell me what you are working through and include your pricing page if you have one.',
-  },
-  {
-    number: '02',
-    title: 'I review and write',
-    description:
-      'I look for the underlying commercial issue and prepare a concise one-page response.',
-  },
-  {
-    number: '03',
-    title: 'Use the note',
-    description:
-      'Take the recommendation forward on your own. A larger next step is entirely optional.',
-  },
-]
+const title = 'Free Pricing Note | Sarah Zou, PhD'
+const description =
+  'Ask one pricing question about your AI infrastructure, API or data platform. Get a free one-page pricing note with a practical next step in 1–2 business days.'
 
 export const metadata: Metadata = {
-  title: 'Free Pricing Diagnostic Note | Sarah Zou, PhD',
-  description:
-    'A free one-page diagnostic note on your pricing for AI-infrastructure and data-platform companies—the specific gap, a comparable pattern, and one thing to do this week.',
+  title,
+  description,
   robots: {
     index: true,
     follow: true,
@@ -64,18 +49,16 @@ export const metadata: Metadata = {
     canonical: 'https://sarahzou.com/diagnostic-note',
   },
   openGraph: {
-    title: 'Free Pricing Diagnostic Note | Sarah Zou, PhD',
-    description:
-      'A free one-page diagnostic note: the specific gap, a comparable pattern, and one practical move.',
+    title,
+    description,
     type: 'website',
     url: 'https://sarahzou.com/diagnostic-note',
     images: [OG_IMAGE_HOME],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Pricing Diagnostic Note | Sarah Zou, PhD',
-    description:
-      'A free one-page diagnostic note: the specific gap, a comparable pattern, and one practical move.',
+    title,
+    description,
     images: [OG_IMAGE_HOME],
   },
 }
@@ -83,138 +66,99 @@ export const metadata: Metadata = {
 export default function DiagnosticNotePage() {
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
     { name: 'Home', url: '/' },
-    { name: 'Free Diagnostic Note', url: '/diagnostic-note' },
+    { name: 'Free Pricing Note', url: '/diagnostic-note' },
   ])
 
   return (
     <>
-      <div id="diagnostic-editorial" className="overflow-hidden bg-page text-text">
-        <section
-          className="relative isolate border-b border-border-soft bg-surface min-h-[540px] lg:min-h-[640px]"
-          aria-labelledby="diagnostic-hero-title"
-        >
-          <ResponsiveHeroImage
-            baseName="diagnostic-note-hero"
-            alt="Thoughtful review of a pricing decision"
-            className="object-cover object-[70%_center] lg:object-center"
-            priority
-          />
-          <div
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,243,237,0.98)_0%,rgba(246,243,237,0.85)_45%,rgba(246,243,237,0.3)_75%,rgba(246,243,237,0)_100%)]"
-            aria-hidden
-          />
-          <div
-            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(246,243,237,0.95)_0%,rgba(246,243,237,0)_30%)] sm:hidden"
-            aria-hidden
-          />
-
-          <div className="section-shell relative z-10 grid gap-14 py-20 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-end lg:gap-24 lg:py-28">
-            <div className="max-w-[47rem]">
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-text-subtle">
-                Free · No strings · 1–2 business days
-              </p>
-              <h1 id="diagnostic-hero-title" className="mt-6 font-serif-playfair text-ink">
-                A clear outside view on the pricing decision in front of you.
-              </h1>
-              <p className="mt-7 max-w-[40rem] text-[17px] leading-[1.8] text-text-muted sm:text-[19px]">
-                Share the context and your pricing page. I will send a concise one-page note with
-                the issue I see, a relevant pattern, and one practical next move.
-              </p>
-              <p className="mt-6 text-[13px] leading-[1.7] text-text-subtle">
-                Available to a small number of AI-infrastructure, API, and data-platform companies.
-              </p>
+      <div id="diagnostic-editorial" className="bg-page text-text">
+        <div className="section-shell grid items-start gap-5 pb-14 pt-7 sm:gap-10 sm:py-12 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-6 lg:py-16 xl:gap-x-20">
+          <header>
+            <p className="kicker-accent">One page · 1–2 business days</p>
+            <h1
+              id="diagnostic-hero-title"
+              className="mt-3 font-serif-playfair text-[36px] text-ink sm:text-[clamp(2.5rem,4.4vw,4rem)]"
+            >
+              Request a free pricing note
+            </h1>
+            <p className="mt-4 max-w-[36rem] text-[16px] leading-[1.6] text-text-muted sm:text-[18px]">
+              Ask one pricing question about your AI infrastructure, API or data platform. I’ll
+              email you a useful comparison and one step to try this week.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+              <a href="#request" className="display-link min-h-11 lg:hidden">
+                Start my request <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#sample-note" className="display-link min-h-11">
+                Read a sample <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
+            <p className="mt-2 text-[14px] text-text-muted">No call or purchase required.</p>
+          </header>
 
-            <div className="rounded-[12px] bg-page/85 px-7 py-8 backdrop-blur-[16px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:px-9 sm:py-10 border border-white/40">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-text-subtle">
-                What you receive
-              </p>
-              <div className="mt-5 border-t border-border-soft">
-                {noteContents.map((item) => (
-                  <div
-                    key={item.number}
-                    className="grid grid-cols-[2.5rem_1fr] gap-5 border-b border-border-soft py-5 last:border-b-0"
-                  >
-                    <span className="text-[11px] tracking-[0.14em] text-text-subtle">
+          <section
+            id="request"
+            tabIndex={-1}
+            aria-labelledby="diagnostic-form-title"
+            className="min-w-0 scroll-mt-24 border-t border-border pt-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0 xl:pl-16"
+          >
+            <h2 id="diagnostic-form-title" className="sr-only">
+              Your pricing question and contact details
+            </h2>
+            <DiagnosticNoteForm />
+          </section>
+          <p className="max-w-[31rem] border-t border-border pt-5 text-[14px] leading-[1.7] text-text-muted lg:col-start-1 lg:row-start-2">
+            For a deeper review, the{' '}
+            <a href={diagnostic.href} className="text-ink underline underline-offset-4">
+              {diagnostic.name}
+            </a>{' '}
+            is a separate, optional paid engagement.
+          </p>
+        </div>
+
+        <section
+          id="sample-note"
+          tabIndex={-1}
+          aria-labelledby="diagnostic-process-title"
+          className="scroll-mt-20 bg-ink text-white"
+        >
+          <div className="section-shell py-14 sm:py-20">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-soft">
+              Sample pricing note · Illustrative example
+            </p>
+            <h2 id="diagnostic-process-title" className="mt-5 max-w-[48rem] text-white">
+              {samplePricingNote.question}
+            </h2>
+            <ol className="mt-9 grid border-y border-white/20 lg:grid-cols-3">
+              {sampleNote.map((item) => (
+                <li
+                  key={item.number}
+                  className="border-t border-white/20 py-7 first:border-t-0 lg:border-l lg:border-t-0 lg:px-8 lg:py-9 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+                >
+                  <h3 className="flex items-baseline gap-4 text-[18px] font-medium text-white">
+                    <span
+                      aria-hidden="true"
+                      className="text-[12px] tracking-[0.12em] text-brand-soft"
+                    >
                       {item.number}
                     </span>
-                    <div>
-                      <h2 className="text-[16px] font-medium text-ink">{item.title}</h2>
-                      <p className="mt-2 text-[14px] leading-[1.7] text-text-muted">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="diagnostic-form-title">
-          <div className="section-shell grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.62fr_1.38fr] lg:gap-24 lg:py-32">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-text-subtle">
-                Your request
-              </p>
-              <h2 id="diagnostic-form-title" className="mt-5 font-serif-playfair text-ink">
-                Give me enough context to see the real question.
-              </h2>
-              <p className="mt-6 max-w-[28rem] text-[15px] leading-[1.8] text-text-muted">
-                A few direct sentences are more useful than a polished brief. If you have live
-                pricing, include the link.
-              </p>
-              <figure className="mt-10">
-                <div className="relative aspect-[3/2] overflow-hidden bg-surface">
-                  <Image
-                    src="/images/diagnostic-one-page-review.webp"
-                    alt="A concise one-page analytical review with handwritten annotations"
-                    fill
-                    sizes="(min-width: 1024px) 420px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="mt-4 border-t border-border-subtle pt-3 text-[11px] uppercase tracking-[0.16em] text-text-subtle">
-                  One page, focused on the decision
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className="border-t border-border-soft pt-8">
-              <DiagnosticNoteForm />
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-ink text-white" aria-labelledby="diagnostic-process-title">
-          <div className="section-shell py-20 sm:py-24 lg:py-28">
-            <div className="grid gap-8 border-b border-white/[0.18] pb-10 lg:grid-cols-[0.55fr_1.45fr] lg:gap-20">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/[0.5]">
-                What happens next
-              </p>
-              <h2 id="diagnostic-process-title" className="font-serif-playfair text-white">
-                A simple, useful exchange.
-              </h2>
-            </div>
-
-            <ol className="grid lg:grid-cols-3">
-              {processSteps.map((step, index) => (
-                <li
-                  key={step.number}
-                  className={`py-8 lg:px-8 lg:py-10 ${
-                    index > 0 ? 'border-t border-white/[0.18] lg:border-l lg:border-t-0' : ''
-                  }`}
-                >
-                  <span className="text-[11px] tracking-[0.14em] text-white/[0.4]">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-8 text-[18px] font-medium text-white">{step.title}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.75] text-white/65">
-                    {step.description}
-                  </p>
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-[16px] leading-[1.7] text-white/85">{item.description}</p>
                 </li>
               ))}
             </ol>
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <a href="#request" className="btn-primary">
+                Request a free pricing note <ArrowUp className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={samplePricingNote.calculation}
+                className="display-link min-h-11 text-white hover:text-brand-soft"
+              >
+                See the full calculation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
       </div>

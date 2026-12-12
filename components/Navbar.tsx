@@ -1,5 +1,6 @@
 'use client'
 
+import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { outlineButtonSm } from '@/lib/brandStyles'
@@ -27,15 +28,15 @@ const Navbar = () => {
   const pathname = usePathname()
   const hasOverlayHero = pathname === '/'
   const navLinkClass = `nav-link whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-    hasOverlayHero ? 'text-white/75 hover:text-white' : 'text-text-subtle hover:text-ink'
+    hasOverlayHero ? 'text-white/75 hover:text-white' : 'text-text-muted hover:text-ink'
   }`
 
   return (
     <nav
       className={
         hasOverlayHero
-          ? 'absolute inset-x-0 top-0 z-50 bg-transparent text-white'
-          : 'sticky top-0 z-50 bg-page/94 backdrop-blur-md supports-[backdrop-filter]:bg-page/86'
+          ? 'relative z-50 -mb-[64px] bg-transparent text-white md:-mb-[72px]'
+          : 'sticky top-0 z-50 bg-page'
       }
     >
       <div className="section-shell">
@@ -67,16 +68,11 @@ const Navbar = () => {
             <Link href="/consulting" className={navLinkClass}>
               Work With Me
             </Link>
-            <div className="relative flex items-center group">
-              <Link
-                href="/free-tools"
-                prefetch={false}
-                className={navLinkClass}
-                aria-haspopup="menu"
-              >
+            <div className="group relative flex h-full items-center py-4">
+              <Link href="/free-tools" prefetch={false} className={navLinkClass}>
                 Resources
               </Link>
-              <div className="invisible absolute left-0 top-full mt-4 w-72 rounded-card border border-border-soft bg-white p-2 opacity-0 shadow-elevated transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="invisible absolute left-0 top-full max-h-[calc(100dvh-80px)] w-72 overflow-y-auto rounded-card border border-border-soft bg-white p-2 opacity-0 shadow-elevated transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                 <Link
                   href="/wiki"
                   prefetch={false}
@@ -121,82 +117,83 @@ const Navbar = () => {
                   : `${outlineButtonSm} shadow-none`
               }
             >
-              Request a free diagnostic note
+              Request a free pricing note
             </Link>
           </div>
 
           {/* Mobile toggle */}
-          <details className="group overflow-hidden open:overflow-visible lg:hidden">
+          <details
+            key={pathname}
+            className="lg:hidden"
+            onToggle={(event) => {
+              const menu = event.currentTarget
+              if (menu.open && menu.getBoundingClientRect().top > 20) {
+                menu.closest('nav')?.scrollIntoView({ block: 'start', behavior: 'instant' })
+              }
+            }}
+            onClick={(event) => {
+              if (event.target instanceof Element && event.target.closest('a')) {
+                event.currentTarget.open = false
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.currentTarget.open = false
+                event.currentTarget.querySelector('summary')?.focus()
+              }
+            }}
+          >
             <summary
-              className={`list-none cursor-pointer rounded-[8px] px-3.5 py-2 text-[14px] font-semibold transition-colors ${
+              className={`list-none cursor-pointer rounded-control px-3.5 py-2 text-[14px] font-semibold ${
                 hasOverlayHero
-                  ? 'text-white/80 hover:bg-white/10 hover:text-white'
+                  ? 'text-white hover:bg-white/10'
                   : 'text-text-muted hover:bg-white hover:text-ink'
               }`}
               aria-label="Toggle menu"
             >
               Menu
             </summary>
-            <div className="absolute inset-x-0 top-[64px] border-t border-border-soft bg-page px-5 py-5 shadow-card md:top-[72px]">
-              <div className="space-y-1">
-                <Link
-                  href="/consulting"
-                  className="block rounded-[8px] px-4 py-3 text-[15px] text-text-muted hover:bg-white hover:text-ink"
-                >
-                  Work With Me
-                </Link>
-                <Link
-                  href="/free-tools"
-                  prefetch={false}
-                  className="block rounded-[8px] px-4 py-3 text-[15px] text-text-muted hover:bg-white hover:text-ink"
-                >
+            <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border border-border-soft bg-page p-4 text-ink shadow-card md:max-h-[calc(100dvh-72px)]">
+              <Link
+                href="/diagnostic-note"
+                className="btn btn-md w-full bg-ink text-white hover:bg-brand-ink"
+              >
+                Request a free pricing note
+              </Link>
+              <div className="mt-3">
+                {navLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block rounded-control px-3 py-2.5 text-[15px] font-medium hover:bg-white"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              <details className="group mt-2 border-t border-border-soft pt-2">
+                <summary className="flex cursor-pointer list-none items-center justify-between rounded-control px-3 py-2.5 text-[15px] font-medium hover:bg-white">
                   Resources
-                </Link>
-                <Link
-                  href="/wiki"
-                  prefetch={false}
-                  className="block rounded-[8px] px-8 py-2.5 text-[14px] font-semibold text-text hover:bg-white hover:text-ink"
-                >
-                  Wiki Library
-                </Link>
-                <div className="ml-8 border-l border-border-soft pl-2">
-                  {wikiLinks.map((item) => (
+                  <ChevronDown aria-hidden className="h-4 w-4 group-open:rotate-180" />
+                </summary>
+                <div className="ml-3 border-l border-border pl-2">
+                  {[
+                    { href: '/free-tools', label: 'All resources' },
+                    ...freeResourceLinks,
+                    { href: '/wiki', label: 'Wiki Library' },
+                    ...wikiLinks,
+                  ].map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       prefetch={false}
-                      className="block rounded-[8px] px-4 py-2.5 text-[14px] text-text-muted hover:bg-white hover:text-ink"
+                      className="block rounded-control px-3 py-2.5 text-[14px] text-text-muted hover:bg-white hover:text-ink"
                     >
                       {item.label}
                     </Link>
                   ))}
                 </div>
-                {freeResourceLinks.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    prefetch={false}
-                    className="block rounded-[8px] px-8 py-2.5 text-[14px] text-text-muted hover:bg-white hover:text-ink"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                {navLinks.slice(1).map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="block rounded-[8px] px-4 py-3 text-[15px] text-text-muted hover:bg-white hover:text-ink"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href="/diagnostic-note"
-                className={`${outlineButtonSm} mt-5 flex w-full justify-center text-center`}
-              >
-                Request a free diagnostic note
-              </Link>
+              </details>
             </div>
           </details>
         </div>

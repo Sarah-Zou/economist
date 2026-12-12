@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 import { generateBreadcrumbJsonLd } from '@/lib/generateJsonLd'
+import { WIKI_AREAS } from '@/lib/wiki-areas'
 import ResponsiveHeroImage from '@/components/ResponsiveHeroImage'
 
 export const metadata: Metadata = {
@@ -77,21 +78,26 @@ export default function ResourcesPage() {
           <div className="section-shell relative z-10 flex min-h-[500px] items-center pb-16 pt-32 sm:min-h-[600px] sm:pb-24 sm:pt-40">
             <div className="max-w-[48rem]">
               <p className="kicker-accent">Open resources</p>
-              <h1 id="resources-hero-title" className="mt-6 max-w-[13ch] font-serif-playfair text-ink">
+              <h1
+                id="resources-hero-title"
+                className="mt-6 max-w-[13ch] font-serif-playfair text-ink"
+              >
                 Research and frameworks, available without a gate.
               </h1>
-              <p className="mt-7 max-w-[43rem] text-[17px] leading-[1.85] text-text-muted sm:text-[18px]">
-                Use the library to understand a decision, align a team, or sharpen the question
-                before bringing in outside help.
+              <p className="mt-7 max-w-[34rem] text-[17px] leading-[1.85] text-text-muted sm:text-[18px]">
+                Explore how to price an API, measure AI delivery costs, choose a sales model or
+                estimate dilution before a funding round.
               </p>
-              
-              <div className="mt-10 border-t border-border pt-5 max-w-sm">
-                <p className="kicker-muted">Built for the work before the meeting</p>
-                <p className="mt-3 text-[15px] leading-[1.8] text-text-muted">
-                  Plain-language references for technical founders making pricing, growth, and
-                  financing decisions.
-                </p>
-              </div>
+              <Link
+                href="/wiki"
+                className="group mt-7 inline-flex items-center gap-2 border-b border-brand-ink pb-1 text-[16px] font-semibold text-brand-ink"
+              >
+                Browse all {WIKI_AREAS.length} wiki areas
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
+              </Link>
             </div>
           </div>
         </section>
@@ -143,11 +149,11 @@ export default function ResourcesPage() {
                 A live commercial decision
               </p>
               <h2 className="mt-5 max-w-[42rem] font-serif-playfair !text-white">
-                Need a recommendation rather than another resource?
+                Which pricing decision are you facing?
               </h2>
               <p className="mt-5 max-w-[38rem] text-[15px] leading-[1.8] text-white/65 sm:text-[16px]">
-                Share the decision, the constraint, and the evidence you already have. I&apos;ll
-                return a concise point of view on what to examine next.
+                Share your question and how you charge today. I&apos;ll send a one-page note with
+                the issue I see and a practical next step within 1–2 business days.
               </p>
             </div>
             <div className="lg:text-right">
@@ -155,7 +161,7 @@ export default function ResourcesPage() {
                 href="/diagnostic-note"
                 className="group inline-flex items-center gap-2 border-b border-white/50 pb-1 text-[15px] font-medium text-white"
               >
-                Request a free diagnostic note
+                Request a free pricing note
                 <ArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden

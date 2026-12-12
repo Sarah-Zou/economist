@@ -15,7 +15,7 @@ const CORE_PAGES = [
     url: `${SITE}`,
     title: 'Home',
     summary:
-      'Pricing, packaging, and unit-economics strategy for founders of AI-infrastructure, API, and data-platform companies (Seed–Series B). Start with a free one-page diagnostic note.',
+      'Pricing, packaging, and unit-economics strategy for founders of AI-infrastructure, API, and data-platform companies (Seed–Series B). Start with a free one-page pricing note.',
   },
   {
     url: `${SITE}/about`,
@@ -27,13 +27,13 @@ const CORE_PAGES = [
     url: `${SITE}/consulting`,
     title: 'Consulting',
     summary:
-      'The Commercial Architecture Diagnostic — a two-week, fixed-fee ($9,500) engagement on pricing, packaging, or unit economics — plus fixed-fee Builds and ongoing advisory. Starts with a free one-page diagnostic note.',
+      'Current fees, timelines and scope for the Commercial Architecture Diagnostic, fixed-fee Builds and ongoing advisory. A free one-page pricing note is available separately.',
   },
   {
     url: `${SITE}/diagnostic-note`,
-    title: 'Free Pricing Diagnostic Note',
+    title: 'Free Pricing Note',
     summary:
-      'Request a free one-page diagnostic note on your pricing: the specific gap, a pattern from comparable infrastructure companies, and one concrete thing to do this week. The low-risk entry point to the Commercial Architecture Diagnostic.',
+      'Request a free one-page pricing note with a specific gap, a pattern from comparable infrastructure companies and one concrete thing to do this week.',
   },
   {
     url: `${SITE}/wiki`,
@@ -51,7 +51,7 @@ const CORE_PAGES = [
     url: `${SITE}/free-tools`,
     title: 'Free Tools & Resources',
     summary:
-      'Free pricing tools for founders including the Pricing Model Matchmaker, Startup Monetization Roadmap, and links to the wiki and newsletter.',
+      'Open resources for founders, including the business strategy wiki, pricing and fundraising guides, and selected research notes.',
   },
   {
     url: `${SITE}/newsletter`,

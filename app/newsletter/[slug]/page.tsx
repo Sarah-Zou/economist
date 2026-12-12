@@ -395,7 +395,7 @@ export default async function NewsletterPost({ params: routeParams }: { params: 
                   variant="strong"
                   href="/diagnostic-note"
                   copy={articleConfig.worksheetCtaCopy}
-                  buttonLabel="Request a free diagnostic note"
+                  buttonLabel="Request a free pricing note"
                 />
               )}
             </section>

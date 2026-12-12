@@ -21,7 +21,11 @@ export default function ConversionTracking() {
       const url = new URL(link.href, window.location.origin)
       if (url.origin !== window.location.origin) return
 
-      const eventName = conversionRoutes[url.pathname.replace(/\/$/, '') || '/']
+      const path = url.pathname.replace(/\/$/, '') || '/'
+      const eventName =
+        path === '/diagnostic-note' && url.hash === '#sample-note'
+          ? 'pricing_note_sample_click'
+          : conversionRoutes[path]
       if (!eventName) return
 
       trackEvent(eventName, {

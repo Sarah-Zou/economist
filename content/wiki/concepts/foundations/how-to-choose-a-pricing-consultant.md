@@ -6,7 +6,7 @@ oneLiner: "Choosing a pricing consultant means matching the type of advisor — 
 prereqs: ["Value-Based Pricing", "Pricing Metric (Value Metric)", "Usage-Based Pricing"]
 tags: ["AI infrastructure", "APIs", "usage-based pricing", "consulting", "B2B SaaS"]
 readingTime: 8
-lastUpdated: "2026-07-19"
+lastUpdated: "2026-12-12"
 owner: "Dr. Sarah Zou"
 canonical: "https://sarahzou.com/wiki/pricing/foundations/how-to-choose-a-pricing-consultant"
 ---
@@ -72,7 +72,7 @@ Favor engagements with a cheap first step — a diagnostic, an audit, a paid wor
 
 Broad market shapes, as of 2026: billing-platform guidance is free (and priced into the platform); independent specialists typically run fixed-fee projects in the low five figures; boutique agencies run higher five figures; global firms run six figures and up. Retainer-based fractional advice generally starts at a few thousand dollars per month — comparable to other fractional executive roles ([Pilot, fractional CFO cost guide](https://pilot.com/blog/fractional-cfo-cost-guide)).
 
-For calibration, one public data point from this practice: EconNova's [Commercial Architecture Diagnostic](/consulting) — a two-week, fixed-fee audit of pricing, packaging, and unit economics for AI-infrastructure, API, and data-platform companies — is US$6,000 and starts with a free one-page diagnostic note.
+For a concrete comparison, see the [scope and current fixed fee for EconNova’s Commercial Architecture Diagnostic](/consulting#commercial-architecture-diagnostic). The review focuses on a specific pricing, packaging or unit economics decision.
 
 ## Common mistakes
 

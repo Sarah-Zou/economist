@@ -49,6 +49,21 @@ export interface WikiConceptArticlePageOptions {
 
 const SITE_ORIGIN = 'https://sarahzou.com'
 
+// Native anchors preserve fragments when the static export has prefetched the same page.
+function isPageLink(href?: string) {
+  return href?.startsWith('/') && !href.includes('#')
+}
+
+const pricingQuestions: Record<string, string> = {
+  'ai-unit-economics': 'Does your price cover the cost of retries and human review?',
+  'how-to-choose-a-pricing-consultant': 'Want to see how I would approach your pricing question?',
+  'fractional-chief-economist': 'Which pricing decision would you ask an economist to review first?',
+  'usage-based-pricing': 'How much usage should you include before customers pay for overages?',
+  'pricing-metric-value-metric': 'Should you charge per user, API call or completed task?',
+  'credits-drawdown-model': 'How many credits should each workload use?',
+  packaging: 'Which features belong in the base plan and which deserve a paid upgrade?',
+}
+
 function resolveWikiArea(wikiArea?: WikiAreaConfig): WikiAreaConfig {
   return wikiArea ?? PRICING_WIKI_AREA
 }
@@ -264,7 +279,7 @@ function SnapshotMarkdown({ markdown }: { markdown: string }) {
         a: ({ node, href, ...props }: any) => {
           const className =
             'font-medium text-brand-ink underline decoration-border underline-offset-2'
-          return href?.startsWith('/') ? (
+          return isPageLink(href) ? (
             <Link href={href} className={className} {...props} />
           ) : (
             <a
@@ -679,6 +694,7 @@ export default async function WikiConceptArticlePage({
       notFound()
     }
     const pagePath = resolvePagePath({ categorySlug, conceptSlug, wikiArea: resolvedWikiArea })
+    const pricingQuestion = pricingQuestions[conceptSlug]
     const hasContent = conceptData !== null
 
     // Extract headings for table of contents (only first level - h2)
@@ -974,7 +990,7 @@ export default async function WikiConceptArticlePage({
                             />
                           ),
                           a: ({ node, href, ...props }: any) => {
-                            const isInternalLink = href?.startsWith('/')
+                            const isInternalLink = isPageLink(href)
                             if (isInternalLink && href) {
                               return (
                                 <Link
@@ -1050,6 +1066,19 @@ export default async function WikiConceptArticlePage({
                           <div key="after-snapshot-content-no-intermediate">
                             <WikiMarkdownHtml markdown={beforeFAQ} />
                           </div>
+                        )}
+
+                        {pricingQuestion && (
+                          <aside className="not-prose mt-10 border-l-2 border-brand pl-5 print:hidden">
+                            <p className="text-[16px] leading-[1.65] text-ink">{pricingQuestion}</p>
+                            <Link
+                              href="/diagnostic-note"
+                              className="mt-2 inline-flex items-center gap-2 text-[15px] font-semibold text-brand-ink underline underline-offset-4"
+                            >
+                              Request a free pricing note
+                              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                            </Link>
+                          </aside>
                         )}
 
                         {/* Key Facts Section */}
@@ -1166,7 +1195,7 @@ export default async function WikiConceptArticlePage({
                                       />
                                     ),
                                     a: ({ node, href, ...props }: any) => {
-                                      const isInternalLink = href?.startsWith('/')
+                                      const isInternalLink = isPageLink(href)
                                       if (isInternalLink && href) {
                                         return (
                                           <Link
@@ -1234,7 +1263,7 @@ export default async function WikiConceptArticlePage({
                                               <strong className="font-bold text-text" {...props} />
                                             ),
                                             a: ({ node, href, ...props }: any) => {
-                                              const isInternalLink = href?.startsWith('/')
+                                              const isInternalLink = isPageLink(href)
                                               if (isInternalLink && href) {
                                                 return (
                                                   <Link
@@ -1293,7 +1322,7 @@ export default async function WikiConceptArticlePage({
                                       />
                                     ),
                                     a: ({ node, href, ...props }: any) => {
-                                      const isInternalLink = href?.startsWith('/')
+                                      const isInternalLink = isPageLink(href)
                                       if (isInternalLink && href) {
                                         return (
                                           <Link
@@ -1530,7 +1559,7 @@ export default async function WikiConceptArticlePage({
                                           <strong className="font-semibold text-text" {...props} />
                                         ),
                                         a: ({ node, href, ...props }) => {
-                                          const isInternalLink = href?.startsWith('/')
+                                          const isInternalLink = isPageLink(href)
                                           if (isInternalLink && href) {
                                             return (
                                               <Link
